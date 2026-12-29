@@ -123,8 +123,8 @@ theorem small {w q n : ℕ} (hq : q + 1 < w) {c : ℕ → ℤ} (hc : ∀ i < n, 
   rw [eN] at ck
   have two : 2 ^ (q + 1) ≤ 2 ^ w := Nat.pow_le_pow_right (by norm_num) (by omega)
   have p1 : 0 < 2 ^ (q + 1) := by positivity
-  have hm := mask (w := w) (m := 2 ^ w - 2 ^ (q + 1)) (h := 2 ^ (w - 1)) (by have : 0 < 2 ^ w := by positivity
-                                                                        omega)
+  have mw : 2 ^ w - 2 ^ (q + 1) < 2 ^ w := by omega
+  have hm := mask (w := w) (m := 2 ^ w - 2 ^ (q + 1)) (h := 2 ^ (w - 1)) mw
     (Nat.pow_lt_pow_right (by norm_num) (by omega)) n d hd' ck
   intro i hi
   obtain ⟨a, b⟩ := top (by omega : q + 1 < w) (hd' i hi) (hm i hi)
@@ -167,7 +167,9 @@ lemma n1_mul (P R : Q) : n1 (P * R) ≤ n1 P * n1 R := by
   have e : P * R = ∑ a ∈ P.support, ∑ b ∈ R.support, monomial (a + b) (P.coeff a * R.coeff b) := by
     conv_lhs => rw [as_sum P, as_sum R, Finset.sum_mul_sum]
     simp only [monomial_mul]
-  rw [e, n1, n1, Finset.sum_mul_sum] 
+  have e2 : n1 P * n1 R = ∑ a ∈ P.support, ∑ b ∈ R.support, (P.coeff a).natAbs * (R.coeff b).natAbs := by
+    unfold n1; rw [Finset.sum_mul_sum]
+  rw [e, e2]
   refine (n1_sum _ _).trans (Finset.sum_le_sum fun a _ => (n1_sum _ _).trans (Finset.sum_le_sum fun b _ => ?_))
   exact (n1_monomial _ _).trans (by rw [Int.natAbs_mul])
 

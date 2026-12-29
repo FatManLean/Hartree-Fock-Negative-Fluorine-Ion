@@ -117,7 +117,7 @@ theorem Good.small {R : Lay} {P : Q} {N : ℤ} {D : Fin 4 → ℕ} {K q : ℕ} (
   have inj : Set.InjOn (fun e : Fin 4 →₀ ℕ => R.code e) P.support := fun a ha b hb k =>
     DFunLike.coe_injective (code_inj (lt a ha) (lt b hb) k)
   -- coefficient sequence
-  let c : ℕ → ℤ := fun i => ∑ e ∈ P.support with R.code e = i, P.coeff e
+  let c : ℕ → ℤ := fun i => ∑ e ∈ P.support.filter (fun e : Fin 4 →₀ ℕ => R.code e = i), P.coeff e
   have cs : ∀ e ∈ P.support, c (R.code e) = P.coeff e := fun e he => by
     simp only [c]
     rw [Finset.sum_eq_single_of_mem e (by simp [he])]
