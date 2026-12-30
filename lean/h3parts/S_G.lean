@@ -71,15 +71,14 @@ structure SP.Ok (P : SP) : Prop where
   cg : P.cg = rep 112 (2 ^ P.bg) 15
   C2 : P.C2 = ∑ j ∈ range P.q0, P.cg * (2 ^ (112 * 27)) ^ j
 
+lemma mono_aux {N K A B C D E F h H : ℕ} (hH : h ≤ H) : N * (K + A * ((h + 1) * B + C) + D + E + F) ≤ N * (K + A * ((H + 1) * B + C) + D + E + F) := by gcongr
 /-- the numeric conditions depend monotonically on the width -/
 lemma fitq_mono {N n AB H h q KA KG KT kb dA dG dT : ℕ} (f : FitQ (cuS N n AB H) q KA KG KT kb dA dG dT) (h0 : 0 < h) (hH : h ≤ H) : FitQ (cuS N n AB h) q KA KG KT kb dA dG dT := by
   obtain ⟨g, g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12⟩ := f
   refine ⟨?_, g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, h0⟩
   obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15⟩ := g
   refine ⟨a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, ?_, a15⟩
-  refine lt_of_le_of_lt ?_ a14
-  show N * (KT + 2 ^ (34 + 10) * ((h + 1) * (12 * (12 * 2 ^ 40)) + (12 + 1) * 2 ^ 40) + _ + _ + _) + _ ≤ N * (KT + 2 ^ (34 + 10) * ((H + 1) * (12 * (12 * 2 ^ 40)) + (12 + 1) * 2 ^ 40) + _ + _ + _) + _
-  gcongr
+  exact lt_of_le_of_lt (mono_aux hH) a14
 
 /-- **check and test of a cell** -/
 def cellB (O : OD) (P : SP) (C : CI) (bl : List ℕ) (BT bm DA : ℕ) (er V : List ℕ) : Bool :=

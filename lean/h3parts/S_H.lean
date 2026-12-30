@@ -24,7 +24,11 @@ theorem jcS_sound {P : SP} {h h' : ℕ} {V V' : List ℕ} {d d' : ℕ → ℕ �
   unfold jcS at ck
   rw [eV, eV'] at ck
   exact jc_sound (c := cuS P.N P.n P.AB h) (c' := cuS P.N P.n P.AB h') (show 0 < 112 by norm_num) (show 12 < 27 by norm_num) rfl rfl rfl rfl rfl rfl (show (12 + 2) * 2 ^ (40 + 1) < 2 ^ 112 by norm_num) (show Even 12 by decide)
-    (V := nlt V) (V' := nlt V') a1 b1 a3 b3 rfl ck
+    (V := nlt V) (V' := nlt V') a1 b1 a3 b3 rfl (by
+      have e1 : (cuS P.N P.n P.AB h).p / 2 + 1 = 7 := by show 12 / 2 + 1 = 7; norm_num
+      have e2 : (cuS P.N P.n P.AB h).p / 2 = 6 := by show 12 / 2 = 6; norm_num
+      have e3 : (cuS P.N P.n P.AB h).u = 112 * 27 := rfl
+      rw [e1, e2, e3]; exact ck)
 
 /-- data of one cell -/
 structure CD where
@@ -56,8 +60,9 @@ theorem chain_cert {O : OD} {R : OR} (hO : O.Ok R) {P : SP} (hP : P.Ok) (nc : P.
   let c : ℕ → UC := fun k => cuS P.N P.n P.AB (cd k).C.h
   have hh : ∀ k < M, (0 : ℝ) < (cd k).C.h := fun k hk => by exact_mod_cast (by have := h2 k hk; omega : 0 < (cd k).C.h)
   have mo : ∀ k < M, ρ (k + 1) ≤ ρ k := fun k hk => by
-    rw [hs k hk]; exact mul_le_of_le_one_right (hρ k hk.le).le (by have := hh k hk; have : 0 ≤ 1 / ((cd k).C.h : ℝ) := by positivity
-                                                                    linarith)
+    have p1 := hh k hk
+    have p2 : 0 ≤ 1 / ((cd k).C.h : ℝ) := by positivity
+    rw [hs k hk]; exact mul_le_of_le_one_right (hρ k hk.le).le (by linarith)
   have xo : ∀ k < M, ((cd k).C.h : ℝ) * (ρ k / ρ k - 1) = 0 := fun k hk => by rw [div_self (hρ k hk.le).ne']; ring
   have xi : ∀ k < M, ((cd k).C.h : ℝ) * (ρ (k + 1) / ρ k - 1) = -1 := fun k hk => by
     rw [hs k hk, mul_div_cancel_left₀ _ (hρ k hk.le).ne']; have := (hh k hk).ne'; field_simp; ring
