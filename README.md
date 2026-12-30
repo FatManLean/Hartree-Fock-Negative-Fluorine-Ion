@@ -34,7 +34,9 @@ parts to the site.
   - the recursion for the angular integrals of the point charge and its error bound in whole-number arithmetic (`HR.mc_rec`, `PU.vs_err`);
   - the bound for the high degrees when part of the angular kinetic energy carries the point charge (`HR.hpot_kin`, `HR.pen_wts`).
   - the matrix of the point charge through powers of r/y (`HR.ms_gp'`), all rows of a cell from one list of functions (`PU.rowF_ok`), and cells
-    joined to one certificate (`PU.jc_sound`, `PU.glue`).
+    joined to one certificate (`PU.jc_sound`, `PU.glue`);
+  - if the test passes on a cell, the matrix inequality holds there for the true sector matrix of the operator (`HR.Mx_sc`, `PU.cell_sec`), provided the
+    listed functions and constants are correct for that cell.
 - **Tested in Lean's kernel, but not yet linked to the true operator:** the cell test passes on every interval of radii at three distances
   (0.02, 0.3 and 1) in the sector m = 0. The numbers fed to the test come from kernel functions that are only partly proved correct.
 - **Floating point only, not a proof:** with a better choice of the free weights, one program finds the one-electron inequality satisfied with a larger
@@ -47,7 +49,7 @@ parts to the site.
 ## What is in this repository
 
 - [`src/`](src): the site's Lean statement (`S.lean`), the reduction (`R1.lean`), and the proofs of H1 and H2. The workflow in `.github/` compiles them with Mathlib
-- [`wip/`](wip): the Lean files for H3 so far. The 121 files listed in [`wip/VERIFIED.md`](wip/VERIFIED.md) were checked on December 30 with the official Lean 4.33.1 and
+- [`wip/`](wip): the Lean files for H3 so far. The 123 files listed in [`wip/VERIFIED.md`](wip/VERIFIED.md) were checked on December 30 with the official Lean 4.33.1 and
   the real Mathlib modules they use, with no proofs skipped: no errors, no `sorry`, standard axioms only. `wip/order` gives the compile order
 - [`cert/`](cert): the programs that search for the H3 certificate, and their data (floating point, not a proof). `cert/kernel/` holds the newest version, which writes the
   whole numbers for the test in Lean's kernel. These programs contain fixed folder names from the machine they run on
