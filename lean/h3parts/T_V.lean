@@ -37,14 +37,14 @@ theorem cell_sec {c : UC} {m L q q0 KA KG KT kb dA dG dT : ℕ} (hmL : m ≤ L) 
     {S s1 s2 BI : ℕ} (hS : S = 6 + (2 * L + 1)) (hs : s1 + s2 = 2 * c.s + c.e) {φ : ℕ → ℝ → ℝ} {Ns : ℕ → ℤ} {Nn Bs δs : ℕ → ℕ} (hφ : ∀ t < S, Mo c.w (dA + 1) s1 (φ t) (Ns t) (Bs t) (δs t))
     (hN : ∀ t < S, (Nn t : ℤ) = Ns t + BI)
     -- rows
-    {RL : ℕ → RW} {cm : ℕ → ℕ → ℕ → ℤ} {k b : ℕ → ℕ} {ε : ℕ} (hR : ∀ i < c.n, (RL i).Ok c.w c.Dx c.N S BI i (cm i) (k i)) (hcm : ∀ i < c.n, ∀ t < S, ∀ j < c.N, |2 ^ s2 * (if j < c.n then HR.muc m L t i j else 0) - cm i t j| ≤ ε)
+    {RL : ℕ → RW} {cm : ℕ → ℕ → ℕ → ℤ} {k b ε : ℕ → ℕ} (hR : ∀ i < c.n, (RL i).Ok c.w c.Dx c.N S BI i (cm i) (k i)) (hcm : ∀ i < c.n, ∀ t < S, ∀ j < c.N, |2 ^ s2 * (if j < c.n then HR.muc m L t i j else 0) - cm i t j| ≤ ε t)
     {β : ℕ → ℝ} (hk : ∀ i < c.n, 2 ^ (s1 + s2) * HR.kac m L i = k i) (hb : ∀ i < c.n, 2 ^ s2 * β i = b i)
     -- couplings
     {fg : ℕ → ℝ → ℝ} {g : ℕ → ℤ} {al : ℕ → ℕ} {bg DG : ℕ} (hg : ∀ a < q, Mo c.w (dG + 1) (c.s + c.e) (fg a) (g a) KG DG) (hal : ∀ a < q, al a < q0) (hq0 : q0 ≤ c.n) (hbg : KG ≤ 2 ^ bg)
     -- numbers of the test
     {K V er : ℕ → ℕ} {DA C2 cg : ℕ} (hcg : cg = rep c.w (2 ^ bg) (dG + 1)) (hC2 : C2 = ∑ j ∈ range q0, cg * (2 ^ (c.w * c.Dx)) ^ j) (hK : ∀ i < c.n, K i ≤ kb)
     (bA : ∀ i < c.n, ∀ j < c.N, ∑ t ∈ range S, (cm i t j).natAbs * Bs t + (if j = i then k i + b i * Bs (RL i).jb else 0) ≤ KA)
-    (bD : ∀ i < c.n, ∀ j < c.N, ∑ t ∈ range S, ((cm i t j).natAbs * δs t + ε * (Bs t + δs t)) + (if j = i then b i * δs (RL i).jb else 0) ≤ DA)
+    (bD : ∀ i < c.n, ∀ j < c.N, ∑ t ∈ range S, ((cm i t j).natAbs * δs t + ε t * (Bs t + δs t)) + (if j = i then b i * δs (RL i).jb else 0) ≤ DA)
     (bud : ∀ i < c.N, c.N * (DA + (c.p + 1) * 2 ^ c.b * (q * DG + q * DG)) ≤ er i)
     (ck : ucv c C2 cg q (lst c.n K) (lst c.N V) (lst q fun a => tn (ia (im (Int.ofNat (Nat.pow 2 (Nat.mul (Nat.mul c.w c.Dx) (al a)))) (g a)) (Int.ofNat C2)))
       (lst c.N fun i => if i < q0 then lst q (fun a => tn (ia (if al a = i then g a else 0) (Int.ofNat cg))) else [])
@@ -72,7 +72,7 @@ theorem cell_sec {c : UC} {m L q q0 KA KG KT kb dA dG dT : ℕ} (hmL : m ≤ L) 
     by_cases h : i < c.n
     · simp only [if_pos h]
       rw [← hs]
-      exact (anF_mo (r := i) (N := c.N) q1 hφ (jb0 i h) (μ := μ i) (cm := cm i) (ε := fun _ _ => ε) (hcm i h) (hk i h) (hb i h) hj).mono (bA i h j hj) (bD i h j hj)
+      exact (anF_mo (r := i) (N := c.N) q1 hφ (jb0 i h) (μ := μ i) (cm := cm i) (ε := fun t _ => ε t) (hcm i h) (hk i h) (hb i h) hj).mono (bA i h j hj) (bD i h j hj)
     · simp only [if_neg h]; exact (Mo.zero _ _ _).mono (Nat.zero_le _) le_rfl
   have row : ∀ r < c.N, (((if r < c.n then rowF BI (lst S Nn) (RL r) (b r) else c.AB : ℕ)) : ℤ) = ∑ j ∈ range c.N, anM S c.n cm Ns k b (fun i => (RL i).jb) r j * ((2 : ℤ) ^ c.u) ^ j + c.AB := fun r hr => by
     by_cases h : r < c.n
