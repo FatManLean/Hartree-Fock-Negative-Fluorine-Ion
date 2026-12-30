@@ -54,11 +54,12 @@ class Operator:
         for n in range(nmax,-1,-1):
             cp=[];cn=[]
             for z in zs:
-                v=0
+                p=q=0
                 for g,T in enumerate(f):
-                    a=round(Q(sum(Q(a_) for a_,n_,z_ in T if n_==n and int(round(z_*128))==z))*(1<<SA));BA=max(BA,abs(a));v+=a<<(WD*DD*g)
-                v_=[(v>>(WD*DD*g))&((1<<(WD*DD))-1) for g in range(m)] if v>=0 else [((-v)>>(WD*DD*g))&((1<<(WD*DD))-1) for g in range(m)]
-                cp.append(v if v>0 else 0);cn.append(-v if v<0 else 0)
+                    a=round(Q(sum(Q(a_) for a_,n_,z_ in T if n_==n and int(round(z_*128))==z))*(1<<SA));BA=max(BA,abs(a))
+                    if a>0: p+=a<<(WD*DD*g)
+                    else: q+=(-a)<<(WD*DD*g)
+                cp.append(p);cn.append(q)
             rows.append('⟨pkS [%s], pkS [%s], pkL [%s], pkL [%s]⟩'%(sp(sum(cn),m),sp(sum(cp),m),', '.join(sp(x,m) for x in cp),', '.join(sp(x,m) for x in cn)))
         s.info[k]=(len(rows),len(zs),BA);return '⟨%d, %s, %s⟩'%(DD*m,ll([s.zl.index(z) for z in zs]),ll(rows))
     def text(s,nm,sc,b=(74,68,74,76)):
