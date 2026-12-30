@@ -14,11 +14,9 @@ def e0L (s n i : ℕ) : List ℤ := mp (fun k => Bool.rec (motive := fun _ => �
 /-- angular table of one row: the lists over the columns for all orders -/
 def tbR (s nc J : ℕ) (A : List ℤ) (i : ℕ) : List (List ℤ) :=
   (fun v => tT' (Nat.pow 2 s) A (fun v => mp (fun z => iq z (Nat.pow 2 (Nat.sub s 34))) (tk nc v)) J 0 v (tS (Nat.pow 2 s) A v)) (e0L s (Nat.add nc J) i)
-/-- row `i` from its table -/
-def rwG (m nc n AB BI kk jb i : ℕ) (tb : List (List ℤ)) : RW :=
-  (fun cp cn sh => ⟨Nat.add (Nat.add AB (Nat.mul BI (sN cn))) (Nat.mul kk sh), Nat.mul BI (sN cp), cp, cn, sh, jb⟩)
-    (app (mp (fun t => prF (mp (fun j => cmA m nc i t j) (io n 0))) (io 6 0)) (mp (fun x => prF (neL x)) tb))
-    (app (mp (fun t => prF (neL (mp (fun j => cmA m nc i t j) (io n 0)))) (io 6 0)) (mp prF tb)) (Nat.pow (Nat.pow 2 3024) i)
+/-- row from the lists of the positive and negative parts -/
+def mkR (AB BI kk jb i : ℕ) (cp cn : List ℕ) : RW :=
+  (fun sh => ⟨Nat.add (Nat.add AB (Nat.mul BI (sN cn))) (Nat.mul kk sh), Nat.mul BI (sN cp), cp, cn, sh, jb⟩) (Nat.pow (Nat.pow 2 3024) i)
 /-- all entries of a table are small -/
 def tbk (tb : List (List ℤ)) : Bool := List.rec (motive := fun _ => Bool) true (fun l _ ih => and (List.rec (motive := fun _ => Bool) true (fun z _ ih => and (Nat.ble (ab z) 34359738368) ih) l) ih) tb
 /-- square roots for the recursion -/

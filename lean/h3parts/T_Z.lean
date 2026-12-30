@@ -70,7 +70,7 @@ end
 
 /-- `r² W`: two functions of the family `C`, the second divided by `r`, and a polynomial -/
 def wM (b e p h : ℕ) (ri ep : List ℤ) (NC : ℤ) : MD :=
-  mn MCu (madd (mpl MCu ep) (cvM (madd (fG 48 b e 0 NC) (mm MCe (fG 48 b e 1 NC) (mi MCe (RM p h) (mpl MCe ri) (rlo p h))))))
+  mn MCu (madd (mpl MCu ep) (cvM (madd (fG 96 b e 0 NC) (mm MCe (fG 96 b e 1 NC) (mi MCe (RM p h) (mpl MCe ri) (rlo p h))))))
 /-- the first six functions and the powers -/
 def phM (P0 P1 P2 W : MD) (tl : List MD) : List MD :=
   (fun hs hp => P0 :: P1 :: P2 :: W :: madd W (mz (Int.negSucc 0) (madd (mr MCu (Int.ofNat 183251937963) 40 hs) (mr MCu (Int.ofNat 989560464999) 40 hp))) ::
@@ -114,12 +114,12 @@ theorem phM_is {P0 P1 P2 W : MD} {tl : List MD} {p0 p1 p2 w : ℝ → ℝ} {tr :
     rw [c1, c3, c4]; unfold phR cc1; ring
   | k + 6 => exact ht k
 
-theorem wM_is {b e p h n1 n3 : ℕ} (hn1 : n1 ≤ 24) (hn3 : n3 ≤ 24) {ri ep : ℕ → ℤ} {NC : ℤ} {G : ℕ → ℝ → ℝ} {q : ℕ} (hC : Fm 176 24 q 2 60 G NC b e) (hq : q ≤ 24) (hb : b < 2 ^ 175) (hh : 0 < h) {ρ : ℝ} (r0 : 0 < ρ) (hp : |2 ^ 60 * ρ - p| ≤ 1) :
+theorem wM_is {b e p h n1 n3 : ℕ} (hn1 : n1 ≤ 24) (hn3 : n3 ≤ 24) {ri ep : ℕ → ℤ} {NC : ℤ} {G : ℕ → ℝ → ℝ} {q mm : ℕ} (hC : Fm 176 24 q mm 60 G NC b e) (hmm : 96 = 24 * mm) (hm1 : 1 < mm) (hq : q ≤ 24) (hb : b < 2 ^ 175) (hh : 0 < h) {ρ : ℝ} (r0 : 0 < ρ) (hp : |2 ^ 60 * ρ - p| ≤ 1) :
     MCu.Is (fun x => (∑ i ∈ range n3, (ep i : ℝ) * x ^ i) / 2 ^ 44 + (G 0 x + G 1 x * (ρ * (1 + x / h))⁻¹)) (wM b e p h (lst n1 ri) (lst n3 ep) NC) := by
   have T : MCe.Is (fun x => ρ * (1 + x / h)) (RM p h) := rad_is MCe_ok hh hp
   have I := mi_is MCe_ok T (mpl_sh (c := MCe) hn1 ri) (r0 := rlo p h) fun x hx => rlo_le hh r0 hp hx
-  have g0 := fG_is hC hq hb (T := 48) rfl (g := 0) (by norm_num)
-  have g1 := fG_is hC hq hb (T := 48) rfl (g := 1) (by norm_num)
+  have g0 := fG_is hC hq hb (T := 96) hmm (g := 0) (by omega)
+  have g1 := fG_is hC hq hb (T := 96) hmm (g := 1) hm1
   exact mn_is MCu_ok (madd_is (mpl_sh (c := MCu) hn3 ep) (cvM_is (madd_is g0 (mm_is MCe_ok g1 I))))
 
 /-- couplings: rank functions scaled by `z / 2^e` -/

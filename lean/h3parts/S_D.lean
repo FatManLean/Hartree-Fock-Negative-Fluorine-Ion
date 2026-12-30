@@ -87,7 +87,8 @@ def cmF (m nc s : ℕ) (α : ℕ → ℤ) (i t j : ℕ) : ℤ :=
   if t < 6 then cmA m nc i t j else if i < nc ∧ j < nc then -(iq (vs (2 ^ s) α (evI s i) (t - 6) j) (2 ^ (s - 34))) else 0
 
 theorem cmF_err {m L s n : ℕ} {α : ℕ → ℤ} (hα : ∀ i, |2 ^ s * HR.aq m (m + i) - α i| ≤ 1) (hn : 3 * L ≤ n) (hs : 3 * 6 ^ n ≤ 2 ^ s) (s34 : 34 ≤ s) (hs' : 3 * 6 ^ (2 * L) ≤ 2 ^ (s - 34)) {i t j : ℕ} (ht : t < 6 + (2 * L + 1)) :
-    |2 ^ 34 * HR.muc m L t i j - (cmF m (L + 1 - m) s α i t j : ℝ)| ≤ ((epS 2 t : ℕ) : ℝ) := by
+    |2 ^ 34 * HR.muc m L t i j - (cmF m (L + 1 - m) s α i t j : ℝ)| ≤ ((epS L 2 t : ℕ) : ℝ) := by
+  have htS : t < S0 L := ht
   unfold HR.muc cmF epS
   by_cases h3 : t < 3
   · have h6 : t < 6 := by omega
@@ -102,7 +103,7 @@ theorem cmF_err {m L s n : ℕ} {α : ℕ → ℤ} (hα : ∀ i, |2 ^ s * HR.aq 
     · unfold cmA
       simp only [if_neg h3, if_pos h6]
       split_ifs <;> norm_num
-    · simp only [if_neg h3, if_neg h6]
+    · simp only [if_neg h3, if_neg h6, if_pos htS]
       by_cases h : i < L + 1 - m ∧ j < L + 1 - m
       · simp only [if_pos h]
         have := tab_err (s := s) (m := m) (n := n) (t := t - 6) (i := i) (j := j) hα hs s34 ((Nat.mul_le_mul_left 3 (Nat.pow_le_pow_right (by norm_num) (by omega))).trans hs') (by omega)
