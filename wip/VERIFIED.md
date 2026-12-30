@@ -132,11 +132,13 @@ The line `import Mathlib` was replaced by the list of modules in `HFM.lean`, so 
 | T_V | e7adc45ac6974c12 | Classical.choice, Quot.sound, propext |
 | T_W | 75c0963e8c4c70d4 | Classical.choice, Quot.sound, propext |
 | T_X | d2c7bb40dc00305a | Classical.choice, Quot.sound, propext |
-| T_Y | df4cccd6b6ab3cf4 | Classical.choice, Quot.sound, propext |
-| T_Z | c116bac028417090 | Classical.choice, Quot.sound, propext |
-| S_A | 3c625bc8ec2cdc47 | Classical.choice, Quot.sound, propext |
+| T_Y | 3be16dd952aff8d4 | Classical.choice, Quot.sound, propext |
+| T_Z | c2c10008e0f4226c | Classical.choice, Quot.sound, propext |
+| S_A | f80272c4bb62700b | Classical.choice, Quot.sound, propext |
 | S_B | 8c92462fa587b9f0 | Classical.choice, Quot.sound, propext |
-| S_C | 6516f969528215db | Classical.choice, Quot.sound, propext |
+| S_C | db18aa2c136ed150 | Classical.choice, Quot.sound, propext |
 | S_D | 99446e564d244c80 | Classical.choice, Quot.sound, propext |
 | S_E | b04a83a5b15dd770 | Classical.choice, Quot.sound, propext |
 | S_F | 31a0ea0545013b23 | Classical.choice, Quot.sound, propext |
+| S_G | ce72f3b8559070d5 | Classical.choice, Quot.sound, propext |
+| S_H | 196780c341f76287 | Classical.choice, Quot.sound, propext |

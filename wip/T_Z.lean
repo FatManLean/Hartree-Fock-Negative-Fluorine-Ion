@@ -114,13 +114,13 @@ theorem phM_is {P0 P1 P2 W : MD} {tl : List MD} {p0 p1 p2 w : ℝ → ℝ} {tr :
     rw [c1, c3, c4]; unfold phR cc1; ring
   | k + 6 => exact ht k
 
-theorem wM_is {b e p h : ℕ} {ri ep : ℕ → ℤ} {NC : ℤ} {G : ℕ → ℝ → ℝ} {q : ℕ} (hC : Fm 176 24 q 2 60 G NC b e) (hq : q ≤ 24) (hb : b < 2 ^ 175) (hh : 0 < h) {ρ : ℝ} (r0 : 0 < ρ) (hp : |2 ^ 60 * ρ - p| ≤ 1) :
-    MCu.Is (fun x => (∑ i ∈ range 24, (ep i : ℝ) * x ^ i) / 2 ^ 44 + (G 0 x + G 1 x * (ρ * (1 + x / h))⁻¹)) (wM b e p h (lst 24 ri) (lst 24 ep) NC) := by
+theorem wM_is {b e p h n1 n3 : ℕ} (hn1 : n1 ≤ 24) (hn3 : n3 ≤ 24) {ri ep : ℕ → ℤ} {NC : ℤ} {G : ℕ → ℝ → ℝ} {q : ℕ} (hC : Fm 176 24 q 2 60 G NC b e) (hq : q ≤ 24) (hb : b < 2 ^ 175) (hh : 0 < h) {ρ : ℝ} (r0 : 0 < ρ) (hp : |2 ^ 60 * ρ - p| ≤ 1) :
+    MCu.Is (fun x => (∑ i ∈ range n3, (ep i : ℝ) * x ^ i) / 2 ^ 44 + (G 0 x + G 1 x * (ρ * (1 + x / h))⁻¹)) (wM b e p h (lst n1 ri) (lst n3 ep) NC) := by
   have T : MCe.Is (fun x => ρ * (1 + x / h)) (RM p h) := rad_is MCe_ok hh hp
-  have I := mi_is MCe_ok T (mpl_is (c := MCe) ri) (r0 := rlo p h) fun x hx => rlo_le hh r0 hp hx
+  have I := mi_is MCe_ok T (mpl_sh (c := MCe) hn1 ri) (r0 := rlo p h) fun x hx => rlo_le hh r0 hp hx
   have g0 := fG_is hC hq hb (T := 48) rfl (g := 0) (by norm_num)
   have g1 := fG_is hC hq hb (T := 48) rfl (g := 1) (by norm_num)
-  exact mn_is MCu_ok (madd_is (mpl_is (c := MCu) ep) (cvM_is (madd_is g0 (mm_is MCe_ok g1 I))))
+  exact mn_is MCu_ok (madd_is (mpl_sh (c := MCu) hn3 ep) (cvM_is (madd_is g0 (mm_is MCe_ok g1 I))))
 
 /-- couplings: rank functions scaled by `z / 2^e` -/
 def gM (sc : List (ℕ × ℕ)) (gl : List MD) : List MD := zp (fun s m => mr MCg (Int.ofNat s.1) s.2 m) sc gl

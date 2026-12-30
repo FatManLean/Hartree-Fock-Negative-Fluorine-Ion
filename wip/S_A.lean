@@ -87,16 +87,16 @@ structure OD.Ok (O : OD) (R : OR) : Prop where
   s2 : ∀ a < 9, (R.sc a).2 ≤ 44
 
 /-- the functions of a cell -/
-def CI.fn (C : CI) (R : OR) (nK : ℕ) (ep : ℕ → ℤ) (ρ τ : ℝ) : ℕ → ℝ → ℝ :=
+def CI.fn (C : CI) (R : OR) (nK n3 : ℕ) (ep : ℕ → ℤ) (ρ τ : ℝ) : ℕ → ℝ → ℝ :=
   phR (fun x => R.A (ρ * (1 + x / C.h)) 0) (fun x => R.A (ρ * (1 + x / C.h)) 1) (fun x => R.B (ρ * (1 + x / C.h)) 0)
-    (fun x => (∑ i ∈ range 24, (ep i : ℝ) * x ^ i) / 2 ^ 44 + (R.C (ρ * (1 + x / C.h)) 0 + R.C (ρ * (1 + x / C.h)) 1 * (ρ * (1 + x / C.h))⁻¹)) (tlR C.inn τ C.h C.yh nK)
+    (fun x => (∑ i ∈ range n3, (ep i : ℝ) * x ^ i) / 2 ^ 44 + (R.C (ρ * (1 + x / C.h)) 0 + R.C (ρ * (1 + x / C.h)) 1 * (ρ * (1 + x / C.h))⁻¹)) (tlR C.inn τ C.h C.yh nK)
 
 lemma allm_app {BE dE : ℕ} {l : List MD} {i : ℕ} {ix : List ℕ} (h : allm BE dE l (i :: ix) = true) : okm BE dE (nlm l i) = true ∧ allm BE dE l ix = true :=
   (Bool.and_eq_true_iff).1 (show and (okm BE dE (nlm l i)) (allm BE dE l ix) = true from h)
 
-theorem CI.data {C : CI} {O : OD} {R : OR} (hO : O.Ok R) {nK B0 BT d0 KG DG : ℕ} (ck : C.okc O nK B0 BT d0 KG DG = true) (hh : 0 < C.h) {ri ti ep : ℕ → ℤ} (e1 : C.ri = lst 24 ri) (e2 : C.ti = lst 14 ti) (e3 : C.ep = lst 24 ep)
+theorem CI.data {C : CI} {O : OD} {R : OR} (hO : O.Ok R) {nK B0 BT d0 KG DG : ℕ} (ck : C.okc O nK B0 BT d0 KG DG = true) (hh : 0 < C.h) {n1 n2 n3 : ℕ} (hn1 : n1 ≤ 24) (hn2 : n2 ≤ 14) (hn3 : n3 ≤ 24) {ri ti ep : ℕ → ℤ} (e1 : C.ri = lst n1 ri) (e2 : C.ti = lst n2 ti) (e3 : C.ep = lst n3 ep)
     {ρ τ : ℝ} (r0 : 0 < ρ) (t0 : 0 < τ) (hp : |2 ^ 60 * ρ - C.p| ≤ 1) (ht : |2 ^ 44 * τ - C.t| ≤ 1) :
-    (∀ t < 6 + nK, Mo 112 24 44 (C.fn R nK ep ρ τ t) (nlm (C.ph O nK) t).N (if t = 3 ∨ t = 4 ∨ t = 5 then B0 else BT) d0) ∧
+    (∀ t < 6 + nK, Mo 112 24 44 (C.fn R nK n3 ep ρ τ t) (nlm (C.ph O nK) t).N (if t = 3 ∨ t = 4 ∨ t = 5 then B0 else BT) d0) ∧
       ∀ a < 9, Mo 112 15 44 (fun x => R.G a (ρ * (1 + x / C.h))) (nlm (C.gl O) a).N KG DG := by
   unfold CI.okc at ck
   simp only [Bool.and_eq_true] at ck
@@ -128,7 +128,7 @@ theorem CI.data {C : CI} {O : OD} {R : OR} (hO : O.Ok R) {nK B0 BT d0 KG DG : �
   have a1' := hO.A1
   have b1' := hO.B1
   have P := phM_is (mn_is MCu_ok (fO_is FA la a2.b1 (T := 144) rfl (g := 0) (by norm_num))) (mn_is MCu_ok (fO_is FA la a2.b1 (T := 144) rfl (g := 1) (by norm_num))) (mn_is MCu_ok (fO_is FB lb b2.b1 (T := 72) rfl (g := 0) (by norm_num)))
-    (wM_is (ri := ri) (ep := ep) FC lc c2.b1 hh r0 hp) (tlM_is (inn := C.inn) (yh := C.yh) (n := nK) (P := ti) hh t0 ht)
+    (wM_is hn1 hn3 (ri := ri) (ep := ep) FC lc c2.b1 hh r0 hp) (tlM_is hn2 (inn := C.inn) (yh := C.yh) (n := nK) (P := ti) hh t0 ht)
   rw [← e1, ← e2, ← e3] at P
   constructor
   · obtain ⟨m0, k5⟩ := allm_app k5
