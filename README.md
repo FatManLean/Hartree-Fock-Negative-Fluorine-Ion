@@ -521,3 +521,4 @@ EARLIER n3 numbers without that correction are INVALID.
 - New since 12:35: T_N..T_T confirmed and pushed; T_U (Mx_sc: true sector matrix through powers of r/y) confirmed; T_V (cell_sec: kernel test true => Riccati inequality for the TRUE sector matrix) local OK, real library running.
 - NEXT LEAN: concrete data for the operator (exponentials, potentials, loss polynomial, zone constants) -> cell_sec -> jc_sound/glue -> sector_lowU; penalty condition on cells; near/far zones; outer field; node theorem; interpolation in y; cost integral; reference energy; assembly.
 - License of the own repo: Apache 2.0 (user's decision, 1:12 PM Dec 30).
+- DOI of v1.0.0: 10.5281/zenodo.25805340 (Zenodo switch is on; a new GitHub release makes a new version; the user must press Publish, this session cannot create releases).
