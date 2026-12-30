@@ -1,7 +1,7 @@
 """second-order loss of the interpolation between neighbouring distances, as a local potential, divided by delta^2"""
-import pickle,numpy as np
-fun,_=pickle.load(open(__import__('os').environ.get('OPD','/home/claude/certp')+'/fun.pkl','rb'))
-T=open(__import__('os').environ.get('OPD','/home/claude/certp')+'/data.txt').read().split();k=T.index('z');n=int(T[k+1]);z=np.array([float(x) for x in T[k+2:k+2+n]]);k=T.index('tau');tau=np.array(T[k+1:k+1+n*n],float).reshape(n,n)
+import os,numpy as np,opdata
+fun=opdata.load()
+z=np.array(fun['z']);tau=fun['tau'].copy();_b=[np.array([[fun['b0'][0],fun['b0'][1]],[fun['b0'][1],fun['b0'][2]]]),np.array([fun['b1']])]
 import os
 for A,a,b in(((.009,4,12),(.004,.25,1)) if os.environ.get('BP') else ()):
     w=np.where(z==a,-A,np.where(z==b,A,0));tau[:,0]+=w;tau[0,:]-=w
@@ -16,7 +16,7 @@ ex=0;gain=0
 for i,g in ((0,1),(1,1),(2,3)):
     psi=ev(fun['P%d'%i],r)/r;p2=d2(psi);ex=ex+(1 if i<2 else 1)*(abs(psi)*Y(abs(p2))+abs(p2)*Y(abs(psi)))*(1 if i<2 else 3**.5)
 # rank terms |p><g|+h.c.+b|p><p|: loss 1/4 Q(l1-l2), positive part as a local potential (int|psi|)|psi|
-P=lambda T:1.5*ev(T,r)+D(ev(T,r));I1=lambda f:np.trapezoid(f*r,lr);_b=pickle.load(open(__import__('os').environ.get('OPD','/home/claude/certp')+'/fun.pkl','rb'))[1]
+P=lambda T:1.5*ev(T,r)+D(ev(T,r));I1=lambda f:np.trapezoid(f*r,lr)
 def rank(B,ps,gs):
     F=np.array([P(fun[q]) for q in ps+gs]);k=len(ps);G=np.array([[I1(x*y) for y in F] for x in F]);Q=np.zeros((2*k,2*k));Q[:k,:k]=B;Q[:k,k:]=np.eye(k);Q[k:,:k]=np.eye(k)
     w,U=np.linalg.eigh(G);S=U@np.diag(np.sqrt(np.maximum(w,0)))@U.T;e,V=np.linalg.eigh(S@Q@S);Si=np.linalg.pinv(S);t=0
@@ -43,10 +43,9 @@ if __name__=='__main__':
     for y in (.02,.1,.2,.5,1,1.75,3,6,12,19): print('tau y=%-4g'%y,ip(etau(y)),' sum',ip(np.maximum(0,eW+etau(y))+ex))
 
 def tabname(y):
-    """file name of the loss table: contains a hash of the operator and of the switches, so a table of another operator is never used"""
-    import hashlib,os
-    d=os.path.dirname(os.path.abspath(__file__));h=hashlib.md5()
-    for f in ('fun.pkl','data.txt','data_r.txt'): h.update(open(os.environ.get('OPD',d)+'/'+f,'rb').read())
-    h.update(open(d+'/eps.py','rb').read())
+    """file of the loss table: the name contains a hash of the operator and of the switches"""
+    import hashlib
+    os.makedirs(opdata.CACHE,exist_ok=True);h=hashlib.md5()
+    for f in (os.path.join(opdata.opdir(),'data_r.txt'),os.path.abspath(__file__)): h.update(open(f,'rb').read())
     for k in ('RK','LA','BP'): h.update(('%s=%s;'%(k,os.environ.get(k,''))).encode())
-    return '/tmp/pe_%s_%.10g'%(h.hexdigest()[:12],y)
+    return os.path.join(opdata.CACHE,'loss_%s_%.10g'%(h.hexdigest()[:12],y))
