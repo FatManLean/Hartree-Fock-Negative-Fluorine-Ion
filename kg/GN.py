@@ -23,6 +23,8 @@ structure GC where
   E : Nat
   HH : Nat
 def Bi : Nat := 1099511627776
+/-- scale between the entries and the residual -/
+def Fs : Nat := 17592186044416
 def colN (M V i : Nat) : Nat := Nat.land (Nat.shiftRight V (Nat.mul 3024 i)) M
 /-- one order: `Vr` rows known up to order `o`; `Gn` = couplings with the sign changed, shifted by `cg`; `Gq` = the same by rows (empty list: none) -/
 def gord (c : GC) (h : Nat) (Kl As Gn : List Nat) (Gq : List (List Nat)) (mg : List Nat) (o : Nat) (Vr : List Nat) : List Nat :=
@@ -30,14 +32,14 @@ def gord (c : GC) (h : Nat) (Kl As Gn : List Nat) (Gq : List (List Nat)) (mg : L
     zp (fun f G => f G) (zp (fun f x => f x) (zp (fun f x => f x) (zp (fun f x => f x) (mp
       (fun i V X A G => 
           Nat.add V (Nat.shiftLeft (Nat.sub (Nat.land (Nat.shiftRight (Nat.mul
-             (Nat.sub (Nat.add (cf o c.Jm (Nat.sub (Nat.add (Nat.add X c.HH) (Bool.rec (motive := fun _ => Nat) V 0 (Nat.blt i c.n))) (Nat.add A (Nat.add (Nat.mul o V) (Nat.mod V c.Wn)))))
+             (Nat.sub (Nat.add (cf o c.Jm (Nat.sub (Nat.add (Nat.add X c.HH) (Bool.rec (motive := fun _ => Nat) (Nat.mul Fs V) 0 (Nat.blt i c.n))) (Nat.add A (Nat.mul Fs (Nat.add (Nat.mul o V) (Nat.mod V c.Wn))))))
                  (List.rec (motive := fun _ => Nat) kp (fun _ _ _ => Nat.add kp (Nat.add (cf o c.Jm (dot G Va)) (Nat.mul cz c.J1))) G))
-               (Nat.add (Nat.add (Nat.add (Bool.rec (motive := fun _ => Nat) (Nat.mul Bi c.J1) 0 (Nat.blt i c.n)) (Nat.mul (Nat.mul Bi (colN c.M be i)) c.J1)) (Nat.mul (Nat.mul c.cg (colN c.M ze i)) c.J3))
+               (Nat.add (Nat.add (Nat.add (Bool.rec (motive := fun _ => Nat) (Nat.mul (Nat.mul Fs Bi) c.J1) 0 (Nat.blt i c.n)) (Nat.mul (Nat.mul Bi (colN c.M be i)) c.J1)) (Nat.mul (Nat.mul c.cg (colN c.M ze i)) c.J3))
                  (List.rec (motive := fun _ => Nat) nb (fun _ _ _ => Nat.add nb (Nat.add (Nat.mul (Nat.mul Bi (colN c.M g1 i)) c.J1) (Nat.mul c.cg ze))) G)))
              rec) 108) c.Jm) kd) (Nat.mul 112 o1)))
         (io c.N 0)) Vr) (dl (pl (Nat.add c.n c.a)) 3024 c.M (app Bk Gn) Vr)) As) Gq)
-      (Nat.add (Nat.mul (Nat.add (Nat.add (Nat.sub (Nat.pow 2 116) (Nat.pow 2 110)) (Nat.div (Nat.pow 2 107) rec)) (Nat.add (Nat.mul (Nat.mul o1 (Nat.mul Bi Bi)) c.kap) (Nat.mul Bi o))) c.J1)
-         (Nat.add (Nat.mul Bi c.J2) (Nat.mul (Nat.mul (Nat.mul o1 c.a) (Nat.mul c.cg Bi)) c.J3)))
+      (Nat.add (Nat.mul (Nat.add (Nat.add (Nat.sub (Nat.pow 2 116) (Nat.pow 2 110)) (Nat.div (Nat.pow 2 107) rec)) (Nat.add (Nat.mul (Nat.mul o1 (Nat.mul Bi Bi)) c.kap) (Nat.mul (Nat.mul Fs Bi) o))) c.J1)
+         (Nat.add (Nat.mul (Nat.mul Fs Bi) c.J2) (Nat.mul (Nat.mul (Nat.mul o1 c.a) (Nat.mul c.cg Bi)) c.J3)))
       (Nat.mul (Nat.mul o1 c.a) (Nat.mul c.cg Bi)) (Nat.mul (Nat.sub (Nat.mul 256 rec) Bi) c.J1) (Nat.add (Nat.mul Bi be) (Nat.mul Bi g1)))
     (cf o c.Jm (Nat.mul (sN Bk) c.E)) (cf o c.Jm (Nat.mul (sN Va) c.E)) (cf o c.Jm (Nat.mul (sN Gn) c.E)) (Nat.div (Nat.pow 2 64) (Nat.mul h (Nat.succ o))) (Nat.succ o))
   (zp Nat.mul Kl (tk c.n Vr)) (tk c.a (dp c.n Vr))

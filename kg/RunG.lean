@@ -1,6 +1,6 @@
 import Lean
 import OPX
-import KF
+import GF
 open Lean Meta Elab PU PK
 def lg (s : String) : IO Unit := do
   let h ← IO.FS.Handle.mk "/home/claude/kg/rung.log" .append
@@ -38,6 +38,8 @@ def pk (l : List Nat) : Nat := List.rec (motive := fun _ => Nat) 0 (fun a _ ih =
 def PU.asY (O : OD) (P : SP) (D : CD) (Rl : List RW) : Nat := frc (2 * P.L + 1) fun nK => frc P.m fun m => frc (b0S m) fun b0 => frc (nbS m) fun nb => frc (qS m) fun q => frc P.C2 fun C2 => frc P.cg fun cg => frc P.BI fun BI => datF O D.C nK b0 nb fun xs ph gl => rowL BI Rl D.bl ph fun As =>
   frL (lstK q fun a => tn (ia (im (Int.ofNat (Nat.pow 2 (Nat.mul (Nat.mul 112 27) (alS m a)))) (giS m a gl).N) (Int.ofNat C2))) fun Gb => frL (lstK q fun a => tn (ia (if alS m a = 0 then (giS m a gl).N else 0) (Int.ofNat cg))) fun G0 =>
   frL (lstK q fun a => tn (ia (if alS m a = 1 then (giS m a gl).N else 0) (Int.ofNat cg))) fun G1 => pk (app As (app Gb (app G0 G1)))
+def PU.gnY (c : GC) (h : Nat) (Kl As Gb : List Nat) (Gq : List (List Nat)) (mg : List Nat) (S : List Nat) (C2 cG : Nat) : Nat := gnF c h Kl As Gb Gq mg S C2 cG pk
+def PU.okX (O : OD) (P : SP) (D : CD) : Nat := frc (2 * P.L + 1) fun nK => frc P.m fun m => frc (b0S m) fun b0 => frc (nbS m) fun nb => datF O D.C nK b0 nb fun xs ph gl => frL (app (mp (fun m : MD => m.B) ph) (app (mp (fun m : MD => m.d) ph) (app (mp (fun m : MD => m.B) gl) (app (mp (fun m : MD => m.d) gl) (app (mp (fun m : MD => m.B) xs) (mp (fun m : MD => m.d) xs)))))) pk
 def PU.mgX (P : SP) (m : List Nat) : List Nat := zp (fun i x => Nat.mul x (Nat.pow 2 (Nat.mul 3024 i))) (io P.N 0) m
 def PU.nxX (P : SP) (Jm : Nat) (V : List Nat) : List Nat := mp (fun V => Nat.sub (ev0 112 Jm (io 7 0 |> mp (fun i => Nat.mul 2 i)) V) (ev0 112 Jm (io 6 0 |> mp (fun i => Nat.succ (Nat.mul 2 i))) V)) V
 def PU.rlX (P : SP) (v : Bool) (i : Nat) : RW := RLF P v i fun R => R
@@ -82,7 +84,7 @@ def run (i1 every : Nat) : CoreM Unit := do
     let Gq := ((List.range N).map fun r => if r < q0 then (if r == 0 then g0 else g1) else mkL tN #[]).toArray
     let mg ← fP N (mkApp2 (mkConst ``PU.mgX) P mg)
     let c2 ← cpu; lg s!"coupl {(c2-c1)/1000}"
-    let V ← fP N ((mkAppN (mkConst ``PU.gnV) #[G, fld ``PU.CI.h (fld ``PU.CD.C D), Kl, As, Gb, mkL tLN Gq, mg, mkL tN S, fld ``PU.SP.C2 P, fld ``PU.SP.cg P]))
+    let V := mkL tN (upk (natv (← fN (mkAppN (mkConst ``PU.gnY) #[G, fld ``PU.CI.h (fld ``PU.CD.C D), Kl, As, Gb, mkL tLN Gq, mg, mkL tN S, fld ``PU.SP.C2 P, fld ``PU.SP.cg P]))) N)
     let mut vl := V; let mut s := ""
     for _ in [0:3] do
       let v := natv vl.appFn!.appArg!; s := s ++ s!"[{v.log2}] " ++ toString ((List.range 6).map fun o => ((((v >>> (112*o)) &&& (2^112-1)) : Nat) : Int) - 2^40) ++ "\n"; vl := vl.appArg!
@@ -90,6 +92,9 @@ def run (i1 every : Nat) : CoreM Unit := do
     lg s!"S0 {(natv S[0]!) &&& (2^112-1)} As0 {((natv As.appFn!.appArg!) &&& (2^112-1)).log2}"
     let c3 ← cpu; lg s!"gen {(c3-c2)/1000}"
     let ok ← wh (mkAppN (mkConst ``PU.cellB) #[O, P, fld ``PU.CD.C D, fld ``PU.CD.bl D, fld ``PU.CD.BT D, fld ``PU.CD.bm D, fld ``PU.CD.DA D, fld ``PU.CD.er D, V])
+    if i == 0 then
+      let b := upk (natv (← fN (mkApp3 (mkConst ``PU.okX) O P D))) 400
+      lg s!"bounds {(b.toList.map fun e => (natv e).log2)}"
     let c4 ← cpu; lg s!"check {(c4-c3)/1000}"
     S := upk (natv (← fN (mkApp (mkConst ``pk) (mkApp3 (mkConst ``PU.nxX) P Jm V)))) N
     ta := ta + (c1-c0); tg := tg + (c3-c2); tt := tt + (c4-c3)

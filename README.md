@@ -544,3 +544,14 @@ USER'S ORDER (2:52 PM, supersedes "stop Lean"): same strategy, three tasks: (1) 
 - LEAN next: S_O.sec_low (draft with one sorry), then the sum over sectors.
 - far.py RESULT so far: the l=0 numbers (about -1892) are a BUG in the test (the innermost basis function does not vanish at r=2e-4, so -9/r is not balanced), not a result.  Fix: drop the first basis function or set it linear in r.  l=1 with the charge at the origin: .0389, and it stays positive up to about .6 percent lost kinetic share (y0 <= .0015 by the 4*y0 bound).  Large-Y numbers must be redone.
 - main now also has the converted programs of cert/kernel.  Autosave and check-in are OFF.
+
+## 6:32 PM ET Dec 30: kernel generator (folder /home/claude/kg, backed up by checkpoint.sh)
+- extract.py -> KD2.lean (all proved kernel functions, for timing), GN.py -> GN.lean (new generator), KF.lean (forced evaluation: frc/frI/frM/frL/datF/rowL/RLA), kx.py y m delta OUT.lean (exact exporter, format of cellB), RunG.lean (timing, log rung.log), RunP.lean (parts).
+- FOUND: the proved functions (CI.ph, RLf, cellB...) are lazy, the kernel recomputes shared numbers: data of one cell 46 s or worse.  With forced evaluation: .19 s (no sources), .5-.6 s (with), rows .16 s, row constants 1.5 s once per sector (y=.3, m=0, N=42).  Needs lemmas frc_eq etc. and a cellB variant with literal rows.
+- GN: 5 s per cell and still wrong: row 0 differs from the float program from order 1 on (rows 1, 2 agree at order 1).  gnV must be written with forced evaluation (frL for every order).  Bias rule: (o+1)*a*cg*B once; coupling rows need the 15-digit cg (P.cg).
+- Fit.N43: at most 43 states; m=0 with sources needs 46 from L=15 (y>=.64).
+- far.py corrected: one block y>=20 lowest value +.0055, 16: -.018; y->0 block up to about .0015 (l=1).  Float, one program.
+- Status report PDF sent to the user (/home/claude/report).
+
+- (Dec 30, 6:47 PM ET) TIMING: use the OFFICIAL Lean (kg/lo.sh compile into kg/of, kg/ro.sh run); local build has no GMP.  Kernel tables look numbers up by the LOWEST 64 BITS: numbers with equal low digits collide and get compared in full. frcT / frH (TF.lean) put a mark into the lowest 64 bits -> generator 5.4 -> 1.8 s, main test ucvF .1 s.
+- GN bug fixed (factor Fs=2^44 for S-terms; replay dbg.py).  FIRST CELL y=.3 m=0 PASSES ucvF (RunT.py -> RunT.lean, runt.log; t5=1).  Side conditions failing: KG/DG (coupling bound), DA, er: coupling error 9*2^tA (tA=40 far too loose) and |S|<=13*2^40 bound; wants rescaled accumulators (list sc) or a sharper bound for S.
