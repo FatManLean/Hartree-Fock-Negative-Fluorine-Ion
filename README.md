@@ -532,3 +532,15 @@ EARLIER n3 numbers without that correction are INVALID.
 - After S_O: near zone r <= .001, far zone r >= 12, outer field for y >= 5, interpolation in y with the loss, e(y) and its integral, y -> 0 and y -> infinity, reference energy, final assembly.
 - Compute: about 240 distances (one program, float). Kernel time per distance not yet measured with sources for all m; it may need several nested submissions.
 - H3 is OPEN.
+
+## 3:01 PM ET Dec 30: PAUSED BY THE USER (usage limit). Resume only when the user says so.
+USER'S ORDER (2:52 PM, supersedes "stop Lean"): same strategy, three tasks: (1) cert/kernel without local paths, run the generator for all distances and sectors, export whole numbers, total cost below .0208; (2) Lean: rational data => PU.CI.data and the operator in HR.h3_of_points, all sectors and distances, also y >= 4.3; (3) src/H3.lean, lake build.
+- Told him: .0182 vs .0208 is one float program, y < 4.3, one hole orientation; still missing in Lean: end zones, step between distances, very small/large y, cost for all orientations, reference energy.
+- TASK 1 so far: in cert/kernel new opdata.py (loader), chain.py (= chain3 without local paths; multiplier now cut to r in [.012,20], MB=1e-5), cost.py, scan_far.py, eps.py cleaned, ops/{q,s}/data_r.txt + weights.json. Checked: costs agree with the old numbers (y=.3: .001786, .000753, .000591 for m=0,1,2, operator s). NOT yet converted: p2.py, cost3.py, costall.py, cmp2.py, mkdefs.py, export.py, certc.cpp, nodec.py, sweep/tune/t3/dmax2 (delete the superseded ones; a new exporter is needed anyway).
+- y >= 4.3 WITHOUT the outer field passes with more partial waves (m=0, delta .02, float, one program): y=5 L=22; y=6 L=28; y=8 L=28 with KP=100 (penalty weights) or L=34 with KP=3.  Fails: y=8 L=22, y=5 L=14/16.  So L about 3y+4 with KP~100.  Alternative: outer field (HR.node_field is proved) with L=17.
+- Kernel time guess (not measured): about 28 h for y < 4.3 with the present generator; anchors + interpolation in ln y needed.
+- far.py (proto/p2): radial test for one block y >= Y with the field and one block y in [0,y0] (charge at 0, kinetic share lost 4*y0 by Hardy).  Output so far is above/below in the log; rerun if empty.
+- Hole orientations: the cost is an affine function of two invariants of v (parts of v x v with S=1,L=0 / S=1,L=2 / S=0,L=1), so three orientations determine all (derived on paper, not checked).
+- LEAN next: S_O.sec_low (draft with one sorry), then the sum over sectors.
+- far.py RESULT so far: the l=0 numbers (about -1892) are a BUG in the test (the innermost basis function does not vanish at r=2e-4, so -9/r is not balanced), not a result.  Fix: drop the first basis function or set it linear in r.  l=1 with the charge at the origin: .0389, and it stays positive up to about .6 percent lost kinetic share (y0 <= .0015 by the 4*y0 bound).  Large-Y numbers must be redone.
+- main now also has the converted programs of cert/kernel.  Autosave and check-in are OFF.
