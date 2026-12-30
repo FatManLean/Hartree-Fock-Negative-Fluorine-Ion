@@ -41,12 +41,12 @@ parts to the site.
     listed functions and constants are correct for that cell;
   - whole families of sums `a r^n e^(-z r)` from literal lists, with the exponentials computed by a chain of products (`PU.exS_is`, `PU.FL.is`);
   - a check of the data of one cell: if it passes, all potentials and couplings on the cell are correct within the stated errors (`PU.CI.data`);
-  - if the check and the test of a cell pass, the inequality holds on that cell for the true operator (`PU.cell_true`);
+  - if the check and the test of a cell pass, the inequality holds on that cell for the true operator, including its linear terms (`PU.cell_true`);
   - the constants of every angular sector, computed in the kernel, are correct (`PU.secOk`);
   - a chain of cells whose checks pass, with matching ends, is one certificate for the true operator (`PU.cellB_sound`, `PU.chain_cert`);
   - the penalties for the angular channels that are left out are large enough (`HR.pen_all`, `HR.pen_near`), so the density of the kept sectors is
     below the true density (`HR.dens_away`, `HR.dens_near`);
-  - a kernel check with whole numbers that proves these penalties sufficient on a whole cell (`PU.penB_is`).
+  - a kernel check with whole numbers that proves these penalties sufficient on a whole cell (`PU.penB_is`), and one that covers the two cells next to the point charge (`PU.nearB_is`).
 - **Tested in Lean's kernel, but not yet linked to the true operator:** the cell test passes on every interval of radii at three distances
   (0.02, 0.3 and 1) in the sector m = 0. The numbers fed to the test come from kernel functions that are only partly proved correct.
 - **Floating point only, not a proof:** with a better choice of the free weights, one program finds the one-electron inequality satisfied with a larger
@@ -59,7 +59,7 @@ parts to the site.
 ## What is in this repository
 
 - [`src/`](src): the site's Lean statement (`S.lean`), the reduction (`R1.lean`), and the proofs of H1 and H2. The workflow in `.github/` compiles them with Mathlib
-- [`wip/`](wip): the Lean files for H3 so far. The 139 files listed in [`wip/VERIFIED.md`](wip/VERIFIED.md) were checked on December 30 with the official Lean 4.33.1 and
+- [`wip/`](wip): the Lean files for H3 so far. The 140 files listed in [`wip/VERIFIED.md`](wip/VERIFIED.md) were checked on December 30 with the official Lean 4.33.1 and
   the real Mathlib modules they use, with no proofs skipped: no errors, no `sorry`, standard axioms only. `wip/order` gives the compile order
 - [`cert/`](cert): the programs that search for the H3 certificate, and their data (floating point, not a proof). `cert/kernel/` holds the newest version, which writes the
   whole numbers for the test in Lean's kernel. These programs contain fixed folder names from the machine they run on

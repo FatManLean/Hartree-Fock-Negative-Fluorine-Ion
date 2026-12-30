@@ -46,12 +46,12 @@ theorem chain_cert {O : OD} {R : OR} (hO : O.Ok R) {P : SP} (hP : P.Ok) (nc : P.
     (hp : ∀ k < M, |2 ^ 60 * ρ k - (cd k).C.p| ≤ 1) (ht : ∀ k < M, |2 ^ 44 * (ρ k / y) - (cd k).C.t| ≤ 1) (s1 : ∀ k < M, (cd k).C.inn = true → ρ k ≤ y) (s2 : ∀ k < M, (cd k).C.inn = false → y ≤ ρ (k + 1))
     {W R1 R2 q2 lam : ℝ → ℝ} {bp : ℝ → ℕ → ℝ} (hR1 : ∀ r, 0 < r → R.A r 0 = r ^ 2 * (√(4 * Real.pi) * R1 r)) (hR2 : ∀ r, 0 < r → R.A r 1 = r ^ 2 * (√(4 * Real.pi) * R2 r))
     (hq2 : ∀ r, 0 < r → R.B r 0 = r ^ 2 * (√(4 * Real.pi) * (q2 r / √3)))
-    (hW : ∀ k < M, ∀ x ∈ Set.Icc (-1 : ℝ) 0, (cd k).C.fL R P.L (ρ k) (ρ k / y) 3 x ≤ (ρ k * (1 + x / (cd k).C.h)) ^ 2 * W (ρ k * (1 + x / (cd k).C.h)))
+    (hW : ∀ k < M, ∀ x ∈ Set.Icc (-1 : ℝ) 0, (cd k).C.fL R P.m P.L (ρ k) (ρ k / y) 3 x ≤ (ρ k * (1 + x / (cd k).C.h)) ^ 2 * W (ρ k * (1 + x / (cd k).C.h)))
     (hbp : ∀ k < M, ∀ x ∈ Set.Icc (-1 : ℝ) 0, ∀ i < P.L + 1 - P.m, (ρ k * (1 + x / (cd k).C.h)) ^ 2 * bp (ρ k * (1 + x / (cd k).C.h)) (P.m + i) ≤
-      nlt (cd k).bl i / 2 ^ 34 * (cd k).C.fL R P.L (ρ k) (ρ k / y) (P.RL (cd k).C.inn i).jb x)
+      nlt (cd k).bl i / 2 ^ 34 * (cd k).C.fL R P.m P.L (ρ k) (ρ k / y) (P.RL (cd k).C.inn i).jb x)
     (hl : ∀ k < M, ∀ r ∈ Set.Ioo (ρ (k + 1)) (ρ k), lam r = (cd k).C.yh / 2 ^ 43 / y) {κ : ℝ → Fin P.n → ℝ} (hκ : ∀ r i, 1 / κ r i = KlS P.m P.L i / 2 ^ 10) :
     ∃ (U : HU.UCert (Fin P.n ⊕ Fin (qS P.m)) (HU.Ab (fun r (i j : Fin P.n) => HR.Mx P.m P.L r 1 (W r) (R1 r) (R2 r) (q2 r) (lam r) (HR.gp P.L r y) (bp r) (HR.eI P.m P.L (i.cast hP.S.hn)) (HR.eI P.m P.L (j.cast hP.S.hn)))
-        (fun _ _ (_ : Fin (qS P.m)) => 0)) (HU.Gb (FS R P.m P.n)) HU.eb (HU.Kb κ)) (d : ℕ → ℕ → ℕ → ℕ), U.n = M ∧ (∀ k ≤ M, U.ρ k = ρ (M - k)) ∧ (∀ k < M, VDig P (cd k).C.h (V k) (d k)) ∧
+        (NS P.m P.L (qaS P.m) (fun v => lbS (b0S P.m + v)) (srS R P.m) (k := qS P.m))) (HU.Gb (FS R P.m P.n)) HU.eb (HU.Kb κ)) (d : ℕ → ℕ → ℕ → ℕ), U.n = M ∧ (∀ k ≤ M, U.ρ k = ρ (M - k)) ∧ (∀ k < M, VDig P (cd k).C.h (V k) (d k)) ∧
       (∀ i j, U.S 0 (ρ M) i j = SV P (d (M - 1)) (ix P.n i) (ix P.n j) (-1)) ∧ ∀ i j, U.S (M - 1) (ρ 0) i j = SV P (d 0) (ix P.n i) (ix P.n j) 0 := by
   have H := fun k (hk : k < M) => cellB_sound hO hP (ck k hk) hy (hρ k hk.le) (hp k hk) (ht k hk) (s1 k hk) (fun h => by rw [← hs k hk]; exact s2 k hk h) hR1 hR2 hq2 (hW k hk) (hbp k hk) hκ nc
   have h2 : ∀ k < M, 2 ≤ (cd k).C.h := fun k hk => (H k hk).1
@@ -81,8 +81,8 @@ theorem chain_cert {O : OD} {R : OR} (hO : O.Ok R) {P : SP} (hP : P.Ok) (nc : P.
       have : r ∈ Set.Ioo (ρ (M - k)) (ρ (M - (k + 1))) := hr
       rwa [show M - k = M - 1 - k + 1 by omega, show M - (k + 1) = M - 1 - k by omega] at this
     have q := d5 (M - 1 - k) kk r ⟨by rw [← hs _ kk]; exact hr'.1.le, hr'.2.le⟩ z
-    have e : HU.Ab (fun r (i j : Fin P.n) => HR.Mx P.m P.L r 1 (W r) (R1 r) (R2 r) (q2 r) (lam r) (HR.gp P.L r y) (bp r) (HR.eI P.m P.L (i.cast hP.S.hn)) (HR.eI P.m P.L (j.cast hP.S.hn))) (fun _ _ (_ : Fin (qS P.m)) => 0) r =
-        HU.Ab (fun r (i j : Fin P.n) => HR.Mx P.m P.L r 1 (W r) (R1 r) (R2 r) (q2 r) ((cd (M - 1 - k)).C.yh / 2 ^ 43 / y) (HR.gp P.L r y) (bp r) (HR.eI P.m P.L (i.cast hP.S.hn)) (HR.eI P.m P.L (j.cast hP.S.hn))) (fun _ _ (_ : Fin (qS P.m)) => 0) r := by
+    have e : HU.Ab (fun r (i j : Fin P.n) => HR.Mx P.m P.L r 1 (W r) (R1 r) (R2 r) (q2 r) (lam r) (HR.gp P.L r y) (bp r) (HR.eI P.m P.L (i.cast hP.S.hn)) (HR.eI P.m P.L (j.cast hP.S.hn))) (NS P.m P.L (qaS P.m) (fun v => lbS (b0S P.m + v)) (srS R P.m) (k := qS P.m)) r =
+        HU.Ab (fun r (i j : Fin P.n) => HR.Mx P.m P.L r 1 (W r) (R1 r) (R2 r) (q2 r) ((cd (M - 1 - k)).C.yh / 2 ^ 43 / y) (HR.gp P.L r y) (bp r) (HR.eI P.m P.L (i.cast hP.S.hn)) (HR.eI P.m P.L (j.cast hP.S.hn))) (NS P.m P.L (qaS P.m) (fun v => lbS (b0S P.m + v)) (srS R P.m) (k := qS P.m)) r := by
       funext i j
       rcases i with i | i <;> rcases j with j | j
       · show r ^ 2 * HR.Mx _ _ _ _ _ _ _ _ (lam r) _ _ _ _ = _
