@@ -1,5 +1,7 @@
 # Hartree-Fock binding of the fluoride ion (F⁻)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25805340.svg)](https://doi.org/10.5281/zenodo.25805340)
+
 **Question:** does unrestricted Hartree-Fock theory bind any negative atomic ion? Precisely: is there a whole number N ≥ 2 such that, for a nucleus of
 charge N − 1, the lowest Hartree-Fock energy of N electrons is attained?
 This is the open problem [hartree-fock-binds-a-negative-atomic-ion](https://lefttosolve.com/chemistry/p/hartree-fock-binds-a-negative-atomic-ion)
@@ -43,7 +45,8 @@ parts to the site.
   - the constants of every angular sector, computed in the kernel, are correct (`PU.secOk`);
   - a chain of cells whose checks pass, with matching ends, is one certificate for the true operator (`PU.cellB_sound`, `PU.chain_cert`);
   - the penalties for the angular channels that are left out are large enough (`HR.pen_all`, `HR.pen_near`), so the density of the kept sectors is
-    below the true density (`HR.dens_away`, `HR.dens_near`).
+    below the true density (`HR.dens_away`, `HR.dens_near`);
+  - a kernel check with whole numbers that proves these penalties sufficient on a whole cell (`PU.penB_is`).
 - **Tested in Lean's kernel, but not yet linked to the true operator:** the cell test passes on every interval of radii at three distances
   (0.02, 0.3 and 1) in the sector m = 0. The numbers fed to the test come from kernel functions that are only partly proved correct.
 - **Floating point only, not a proof:** with a better choice of the free weights, one program finds the one-electron inequality satisfied with a larger
@@ -56,13 +59,18 @@ parts to the site.
 ## What is in this repository
 
 - [`src/`](src): the site's Lean statement (`S.lean`), the reduction (`R1.lean`), and the proofs of H1 and H2. The workflow in `.github/` compiles them with Mathlib
-- [`wip/`](wip): the Lean files for H3 so far. The 137 files listed in [`wip/VERIFIED.md`](wip/VERIFIED.md) were checked on December 30 with the official Lean 4.33.1 and
+- [`wip/`](wip): the Lean files for H3 so far. The 139 files listed in [`wip/VERIFIED.md`](wip/VERIFIED.md) were checked on December 30 with the official Lean 4.33.1 and
   the real Mathlib modules they use, with no proofs skipped: no errors, no `sorry`, standard axioms only. `wip/order` gives the compile order
 - [`cert/`](cert): the programs that search for the H3 certificate, and their data (floating point, not a proof). `cert/kernel/` holds the newest version, which writes the
   whole numbers for the test in Lean's kernel. These programs contain fixed folder names from the machine they run on
 - [`paper/`](paper): the write-up ([`writeup.pdf`](paper/writeup.pdf)) with proofs of the reductions and the numerical tables, and short notes
 - [`code/`](code): the exact certificate for H2 and the first numerics
 - branch [`h3-checkpoints`](https://github.com/FatManLean/Hartree-Fock-Negative-Fluorine-Ion/tree/h3-checkpoints): automatic backup of all working files, including unfinished ones
+
+## Citation
+
+FatManLean, *Hartree-Fock binding of the fluoride ion F⁻: Lean 4 proofs of a reduction, of H1 and of H2, and progress on H3*, version 1.0.0, Zenodo, December 30, 2026.
+[doi.org/10.5281/zenodo.25805340](https://doi.org/10.5281/zenodo.25805340). This DOI belongs to version 1.0.0. The files on this page may be newer.
 
 ## License
 
