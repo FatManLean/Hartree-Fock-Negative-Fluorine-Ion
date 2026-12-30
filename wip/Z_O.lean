@@ -12,19 +12,19 @@ noncomputable def P : ℕ → ℝ[X]
   | 1 => X
   | n + 2 => C (((2 * n + 3 : ℕ) : ℝ) / ((n + 2 : ℕ) : ℝ)) * (X * P (n + 1)) - C (((n + 1 : ℕ) : ℝ) / ((n + 2 : ℕ) : ℝ)) * P n
 
-lemma P_rec (n : ℕ) : ((n : ℝ[X]) + 2) * P (n + 2) = (2 * n + 3) * (X * P (n + 1)) - (n + 1) * P n := by
+lemma P_rec (n : ℕ) : ((n : ℝ[X]) + 2) * P (n + 2) = (2 * (n : ℝ[X]) + 3) * (X * P (n + 1)) - ((n : ℝ[X]) + 1) * P n := by
   have h : ((n + 2 : ℕ) : ℝ) ≠ 0 := by positivity
-  have e : ((n : ℝ[X]) + 2) = C ((n + 2 : ℕ) : ℝ) := by push_cast; simp
-  have e1 : ((2 : ℝ[X]) * n + 3) = C ((2 * n + 3 : ℕ) : ℝ) := by push_cast; simp
-  have e2 : ((n : ℝ[X]) + 1) = C ((n + 1 : ℕ) : ℝ) := by push_cast; simp
+  have e : ((n : ℝ[X]) + 2) = C ((n + 2 : ℕ) : ℝ) := by rw [C_eq_natCast]; push_cast; ring
+  have e1 : ((2 : ℝ[X]) * n + 3) = C ((2 * n + 3 : ℕ) : ℝ) := by rw [C_eq_natCast]; push_cast; ring
+  have e2 : ((n : ℝ[X]) + 1) = C ((n + 1 : ℕ) : ℝ) := by rw [C_eq_natCast]; push_cast; ring
   rw [P, e, e1, e2, mul_sub, ← mul_assoc, ← mul_assoc (C _) (C _) (P n), ← C_mul, ← C_mul, mul_div_cancel₀ _ h, mul_div_cancel₀ _ h]
 
 lemma cn (n : ℕ) : ((n : ℝ[X]) + 2) ≠ 0 := by
   have : ((n + 2 : ℕ) : ℝ[X]) ≠ 0 := by exact_mod_cast (by omega : n + 2 ≠ 0)
   simpa using this
 
-lemma dP (n : ℕ) : derivative (P (n + 1)) = X * derivative (P n) + (n + 1) * P n ∧
-    X * derivative (P (n + 1)) = derivative (P n) + (n + 1) * P (n + 1) := by
+lemma dP (n : ℕ) : derivative (P (n + 1)) = X * derivative (P n) + ((n : ℝ[X]) + 1) * P n ∧
+    X * derivative (P (n + 1)) = derivative (P n) + ((n : ℝ[X]) + 1) * P (n + 1) := by
   induction n with
   | zero => simp [P]
   | succ n ih =>
@@ -34,9 +34,9 @@ lemma dP (n : ℕ) : derivative (P (n + 1)) = X * derivative (P n) + (n + 1) * P
     simp only [derivative_mul, derivative_sub, derivative_add, derivative_natCast, derivative_ofNat, derivative_one, derivative_X, zero_mul, add_zero,
       zero_add, one_mul, mul_zero] at dr
     have c := cn n
-    have a : derivative (P (n + 2)) = X * derivative (P (n + 1)) + (n + 2) * P (n + 1) := by
+    have a : derivative (P (n + 2)) = X * derivative (P (n + 1)) + ((n : ℝ[X]) + 2) * P (n + 1) := by
       apply mul_left_cancel₀ c
-      linear_combination dr - (n + 1 : ℝ[X]) * h2
+      linear_combination dr + ((n : ℝ[X]) + 1) * h2
     push_cast
     constructor
     · rw [show n + 1 + 1 = n + 2 from rfl, a]; ring
@@ -44,18 +44,18 @@ lemma dP (n : ℕ) : derivative (P (n + 1)) = X * derivative (P n) + (n + 1) * P
       linear_combination X * a + X * h2 - h1 - r
 
 /-- `P'_{n+2} - P'_n = (2n+3) P_{n+1}` -/
-lemma dP_diff (n : ℕ) : derivative (P (n + 2)) - derivative (P n) = (2 * n + 3) * P (n + 1) := by
+lemma dP_diff (n : ℕ) : derivative (P (n + 2)) - derivative (P n) = (2 * (n : ℝ[X]) + 3) * P (n + 1) := by
   have h1 := (dP (n + 1)).1; have h2 := (dP n).2
   push_cast at h1
   rw [show n + 1 + 1 = n + 2 from rfl] at h1
   linear_combination h1 + h2
 
 /-- Legendre's differential equation -/
-lemma ode (n : ℕ) : derivative ((1 - X ^ 2) * derivative (P n)) = -((n : ℝ[X]) * (n + 1)) * P n := by
+lemma ode (n : ℕ) : derivative ((1 - X ^ 2) * derivative (P n)) = -((n : ℝ[X]) * ((n : ℝ[X]) + 1)) * P n := by
   rcases n with _ | n
   · simp [P]
   · obtain ⟨h1, h2⟩ := dP n
-    have e : (1 - X ^ 2) * derivative (P (n + 1)) = (n + 1) * (P n - X * P (n + 1)) := by linear_combination h1 - X * h2
+    have e : (1 - X ^ 2) * derivative (P (n + 1)) = ((n : ℝ[X]) + 1) * (P n - X * P (n + 1)) := by linear_combination h1 - X * h2
     rw [e]
     simp only [derivative_mul, derivative_sub, derivative_add, derivative_natCast, derivative_one, derivative_X, zero_mul, add_zero, zero_add, one_mul]
     push_cast
@@ -189,7 +189,7 @@ lemma int_mul (q : ℝ[X]) : IntervalIntegrable (fun z => q.eval z * R r s z) Me
 
 lemma M_rec (hr : 0 < r) (hs : r < s) (k : ℕ) :
     ((k : ℝ) + 5 / 2) * M r s (k + 2) = (2 * k + 3) * ((r ^ 2 + s ^ 2) / (2 * r * s)) * M r s (k + 1) - (k + 1 / 2) * M r s k := by
-  have hrs : 2 * r * s ≠ 0 := by have := mul_pos hr (hr.trans hs); positivity
+  have hrs : 2 * r * s ≠ 0 := by have := hr.trans hs; positivity
   -- integration by parts
   have dz : ∀ z ∈ Set.uIcc (-1 : ℝ) 1, HasDerivAt (fun z => ((P (k + 2) - P k).eval z) * R r s z)
       ((derivative (P (k + 2) - P k)).eval z * R r s z + (P (k + 2) - P k).eval z * (-(r * s) / R r s z)) z := fun z hz => by
@@ -197,7 +197,7 @@ lemma M_rec (hr : 0 < r) (hs : r < s) (k : ℕ) :
     exact ((P (k + 2) - P k).hasDerivAt z).mul (R_der hr hs hz.2)
   have i1 : IntervalIntegrable (fun z => (P (k + 2) - P k).eval z * (-(r * s) / R r s z)) MeasureTheory.volume (-1) 1 := by
     refine ((int_inv hr hs (P (k + 2) - P k)).const_mul (-(r * s))).congr ?_
-    exact Filter.Eventually.of_forall fun z _ => by simp only [div_eq_mul_inv]; ring
+    exact fun z _ => by simp only [div_eq_mul_inv]; ring
   have parts := integral_eq_sub_of_hasDerivAt dz ((int_mul (derivative (P (k + 2) - P k))).add i1)
   have b0 : (P (k + 2) - P k).eval 1 = 0 := by rw [eval_sub, (P_one (k + 1)).2, (P_one k).1, sub_self]
   have b1 : (P (k + 2) - P k).eval (-1) = 0 := by rw [eval_sub, (P_neg (k + 1)).2, (P_neg k).1, pow_succ, pow_succ]; ring
@@ -236,8 +236,12 @@ lemma M_rec (hr : 0 < r) (hs : r < s) (k : ℕ) :
     rw [eq_div_iff hrs, ← e4]; ring
   rw [e5] at e3
   have e6 : (2 * (k : ℝ) + 3) * (∫ z in (-1 : ℝ)..1, (P (k + 1)).eval z * R r s z) = r * s * (M r s (k + 2) - M r s k) := by linarith
-  field_simp at e3 ⊢
-  linarith
+  have e7 : 2 * r * s * (((k : ℝ) + 2) * M r s (k + 2)) = (2 * k + 3) * ((r ^ 2 + s ^ 2) * M r s (k + 1) - ∫ z in (-1 : ℝ)..1, (P (k + 1)).eval z * R r s z) - 2 * r * s * ((k + 1) * M r s k) := by
+    rw [e3]; field_simp
+  have e8 : 2 * r * s * ((2 * k + 3) * ((r ^ 2 + s ^ 2) / (2 * r * s)) * M r s (k + 1)) = (2 * k + 3) * (r ^ 2 + s ^ 2) * M r s (k + 1) := by field_simp
+  apply mul_left_cancel₀ hrs
+  rw [mul_sub, e8]
+  linear_combination e7 - e6
 
 lemma M_zero (hr : 0 < r) (hs : r < s) : M r s 0 = 2 / s := by
   have s0 := hr.trans hs
