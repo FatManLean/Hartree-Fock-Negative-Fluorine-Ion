@@ -59,5 +59,4 @@ parts to the site.
 
 ## License
 
-[CC BY 4.0](LICENSE), author FatManLean: free to share and adapt with credit. One exception: the problem statement `src/S.lean` comes from Left to Solve and keeps its
-Apache 2.0 license.
+[Apache License 2.0](LICENSE). Copyright 2026 FatManLean. The problem statement `src/S.lean` comes from Left to Solve and is under the same license.
