@@ -522,3 +522,13 @@ EARLIER n3 numbers without that correction are INVALID.
 - NEXT LEAN: concrete data for the operator (exponentials, potentials, loss polynomial, zone constants) -> cell_sec -> jc_sound/glue -> sector_lowU; penalty condition on cells; near/far zones; outer field; node theorem; interpolation in y; cost integral; reference energy; assembly.
 - License of the own repo: Apache 2.0 (user's decision, 1:12 PM Dec 30).
 - DOI of v1.0.0: 10.5281/zenodo.25805340 (Zenodo switch is on; a new GitHub release makes a new version; the user must press Publish, this session cannot create releases).
+
+## 2:47 PM ET Dec 30: PAUSED BY THE USER ("Pause and save")
+- Resume only when the user says so. After a stop: /home/claude/resume.sh.
+- main = 6528e68: 140 files confirmed with the real library, push verified. Sources (linear terms) are now constant states of the same certificate: T_V, T_Z, S_A..S_H changed, S_I..S_M unchanged and re-confirmed.
+- S_N (HR.BM, HR.sr_bm: sector densities are bounded and measurable) confirmed with the real library and pushed: main = 060d648, 141 files.
+- S_O = DRAFT with one sorry in PU.sec_low (one real sector: certificate => bound with accumulators acS and sources lnS). Only the lemmas before it are done. Next: finish sec_low with HU.sector_lowU (e = eI, kpv = 1/2 or 1, hs from acS_deriv, hN from NS/lnS_pt), then sum over sectors = version of HR.all_low that allows finitely many excluded radii (r = y and the cell edges).
+- Penalty b(r) for the node: indicator of the OPEN cell times beta*power/r^2, zero at the edges, so chain_cert's hbp holds on closed cells and nothing there has to change.
+- After S_O: near zone r <= .001, far zone r >= 12, outer field for y >= 5, interpolation in y with the loss, e(y) and its integral, y -> 0 and y -> infinity, reference energy, final assembly.
+- Compute: about 240 distances (one program, float). Kernel time per distance not yet measured with sources for all m; it may need several nested submissions.
+- H3 is OPEN.
