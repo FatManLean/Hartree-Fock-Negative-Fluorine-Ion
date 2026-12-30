@@ -11,3 +11,6 @@ shift -0.010 infeasible at 13 of 54 [np.float64(0.1612), np.float64(0.2), np.flo
    it 1 t+ 0.00826 val 0.473660 dec/mu 217686.08 h 0.350 lam 2e+02
    it 2 t+ 0.00849 val 0.549677 dec/mu 19105.31 h 0.350 lam 2e+02
    it 3 t+ 0.00861 val 0.556356 dec/mu 10763.27 h 0.350 lam 2e+02
+   it 4 t+ 0.00869 val 0.560119 dec/mu 6516.25 h 0.350 lam 2e+02
+   it 5 t+ 0.00874 val 0.562398 dec/mu 3875.09 h 0.350 lam 2e+02
+  phase1 shift -0.00126 dm 3875.1 lam 1e-03 892s 13:07
