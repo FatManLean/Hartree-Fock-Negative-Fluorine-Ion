@@ -148,6 +148,7 @@ def penB (m L K Y : ℕ) (C : CI) (m5 : MD) (bl : List ℕ) (P : PD) : Bool :=
 /-- the coefficients of the penalties -/
 def btF (bl : List ℕ) (m l : ℕ) : ℝ := if nlt bl (l - m) = 0 then 1 else nlt bl (l - m) / 2 ^ 34
 
+set_option maxHeartbeats 1600000 in
 theorem penB_is {m L K Y : ℕ} {C : CI} {m5 : MD} {bl : List ℕ} {P : PD} (mL : m ≤ L) (ck : penB m L K Y C m5 bl P = true) (hK : L + 2 ≤ K) {f : ℝ → ℝ} (h5 : MCu.Is f m5) (hY : 0 < Y) {ρ : ℝ} (hρ : 0 < ρ) (hp : |2 ^ 60 * ρ - C.p| ≤ 1)
     (ht : |2 ^ 44 * (ρ / (Y / 2 ^ 43)) - C.t| ≤ 1) {W : ℝ → ℝ} {x : ℝ} (hx : x ∈ Set.Icc (-1 : ℝ) 0) (hW : f x ≤ (ρ * (1 + x / C.h)) ^ 2 * W (ρ * (1 + x / C.h))) :
     0 < ρ * (1 + x / C.h) ∧ ρ * (1 + x / C.h) ≠ Y / 2 ^ 43 ∧ (∀ l, 0 < btF bl m l) ∧
@@ -184,6 +185,9 @@ theorem penB_is {m L K Y : ℕ} {C : CI} {m5 : MD} {bl : List ℕ} {P : PD} (mL 
   have V44 : (vV C : ℝ) < 2 ^ 44 := by exact_mod_cast (show vV C < 2 ^ 44 from Nat.le_of_ble_eq_true k7)
   have p44 : (0 : ℝ) < 2 ^ 44 := by positivity
   have v1 : (vV C : ℝ) / 2 ^ 44 < 1 := by rw [div_lt_one p44]; exact V44
+  have np44 : 0 < Nat.pow 2 44 := Nat.pow_pos (by norm_num)
+  have c44 : ((Nat.pow 2 44 : ℕ) : ℝ) = 2 ^ 44 := by rw [Nat.pow_eq, Nat.cast_pow, Nat.cast_ofNat]
+  have ta : T ≤ ((Nat.succ C.t : ℕ) : ℝ) / ((Nat.pow 2 44 : ℕ) : ℝ) := by rw [c44, le_div_iff₀ p44, Nat.cast_succ]; exact t1
   -- position relative to the charge
   have side : (C.inn = true → T < 1 ∧ T ≤ vV C / 2 ^ 44) ∧ (C.inn = false → 1 < T1 ∧ (1 : ℕ) ≤ C.t ∧ (C.h * 2 ^ 44 : ℝ) < (C.t - 1) * (C.h - 1) ∧ 1 / T1 ≤ vV C / 2 ^ 44) := by
     constructor
@@ -202,7 +206,7 @@ theorem penB_is {m L K Y : ℕ} {C : CI} {m5 : MD} {bl : List ℕ} {P : PD} (mL 
       have a' : (C.h * 2 ^ 44 : ℝ) < (C.t - 1) * (C.h - 1) := by
         have := (Nat.cast_lt (α := ℝ)).2 a
         rw [Nat.cast_mul, Nat.cast_mul, hs1, Nat.cast_sub ct] at this
-        push_cast at this; exact this
+        norm_num at this ⊢; exact this
       have hm : (0 : ℝ) < C.h - 1 := by linarith
       have q : (C.t - 1) * (C.h - 1) ≤ T1 * (C.h * 2 ^ 44) := by
         have : T1 * (C.h * 2 ^ 44) = T * 2 ^ 44 * (C.h - 1) := by rw [hT1]; field_simp
@@ -237,7 +241,7 @@ theorem penB_is {m L K Y : ℕ} {C : CI} {m5 : MD} {bl : List ℕ} {P : PD} (mL 
   have Sg1 : HR.Sg m L K (btF bl m) (Y / 2 ^ 43) (vV C / 2 ^ 44) ≤ P.Gn / 2 ^ 44 := by
     have tb := tgB_ge (q := ((vV C : ℝ) / 2 ^ 44) ^ 2) (by positivity) qv Q44 P.ds (L + 2 - m)
     rw [Nat.eq_of_beq_eq_true k9] at tb
-    have g := sgF_ge (m := m) v0 le_rfl qv Q44 hK (by omega) (L + 1 - m) (nlt bl) m (tgB (qQ C) P.ds (L + 2 - m)) 0 (by omega) le_rfl bn tb (btF bl m) (fun k a b => absurd b (by omega))
+    have g := sgF_ge (Y := Y) (m := m) v0 le_rfl qv Q44 hK (by omega) (L + 1 - m) (nlt bl) m (tgB (qQ C) P.ds (L + 2 - m)) 0 (by omega) le_rfl bn tb (btF bl m) (fun k a b => absurd b (by omega))
       (fun i hi => by unfold btF; rw [Nat.add_sub_cancel_left, if_neg (bn i hi).ne']) (by simp)
     have e : bl = lst (L + 1 - m) (nlt bl) := by conv_lhs => rw [list_lst bl, nb]
     rw [← e] at g
@@ -289,16 +293,16 @@ theorem penB_is {m L K Y : ℕ} {C : CI} {m5 : MD} {bl : List ℕ} {P : PD} (mL 
         cases e : C.inn
         · obtain ⟨a1, a2, a3, -⟩ := side.2 e
           have tb : (2 : ℝ) ^ 44 < C.t - 1 := by nlinarith
-          have tb' : 2 ^ 44 < C.t - 1 := by have : ((2 ^ 44 : ℕ) : ℝ) < ((C.t - 1 : ℕ) : ℝ) := by rw [Nat.cast_sub a2]; push_cast; exact tb
+          have tb' : 2 ^ 44 < C.t - 1 := by have : ((2 ^ 44 : ℕ) : ℝ) < ((C.t - 1 : ℕ) : ℝ) := by rw [Nat.cast_sub a2, Nat.cast_pow]; norm_num at tb ⊢; exact tb
                                             exact_mod_cast this
-          refine awC_ge (Nat.sub_pos_of_lt tb') (by positivity) T0 (by rw [le_div_iff₀ (by positivity)]; push_cast; exact t1) ?_
+          refine awC_ge (Nat.sub_pos_of_lt tb') np44 T0 ta ?_
           have T1' : 1 < T := a1.trans_le (mul_le_of_le_one_right T0.le (by linarith))
           show (((C.t - 1 - 2 ^ 44 : ℕ)) : ℝ) / ((2 ^ 44 : ℕ) : ℝ) ≤ _
           rw [abs_of_pos (by linarith), Nat.cast_sub tb'.le, Nat.cast_sub a2, div_le_iff₀ (by positivity)]
           push_cast; linarith
         · obtain ⟨a1, -⟩ := side.1 e
           have lt : C.t + 1 < 2 ^ 44 := by have := k5; unfold sideB at this; rw [e] at this; exact Nat.le_of_ble_eq_true this
-          refine awC_ge (Nat.sub_pos_of_lt lt) (by positivity) T0 (by rw [le_div_iff₀ (by positivity)]; push_cast; exact t1) ?_
+          refine awC_ge (Nat.sub_pos_of_lt lt) np44 T0 ta ?_
           show (((2 ^ 44 - (C.t + 1) : ℕ)) : ℝ) / ((2 ^ 44 : ℕ) : ℝ) ≤ _
           rw [abs_of_neg (by linarith), Nat.cast_sub lt.le, div_le_iff₀ (by positivity)]
           push_cast; linarith
@@ -314,7 +318,7 @@ theorem penB_is {m L K Y : ℕ} {C : CI} {m5 : MD} {bl : List ℕ} {P : PD} (mL 
           have lt : C.h * 2 ^ 44 < (C.t - 1) * (C.h - 1) := by have := k5; unfold sideB at this; rw [e] at this; exact Nat.le_of_ble_eq_true this
           refine awC_ge (Nat.sub_pos_of_lt lt) hp0 T1p ?_ ?_
           · show T1 ≤ (((C.t + 1) * (C.h - 1) : ℕ) : ℝ) / ((C.h * 2 ^ 44 : ℕ) : ℝ)
-            rw [le_div_iff₀ (by exact_mod_cast hp0), Nat.cast_mul, hs1]; push_cast; exact up
+            rw [le_div_iff₀ (by exact_mod_cast hp0), Nat.cast_mul (C.t + 1), hs1]; push_cast; linarith [up]
           · show ((((C.t - 1) * (C.h - 1) - C.h * 2 ^ 44 : ℕ)) : ℝ) / ((C.h * 2 ^ 44 : ℕ) : ℝ) ≤ _
             rw [abs_of_pos (by linarith), Nat.cast_sub lt.le, div_le_iff₀ (by exact_mod_cast hp0), Nat.cast_mul, hs1, Nat.cast_sub a2]
             push_cast
@@ -328,7 +332,7 @@ theorem penB_is {m L K Y : ℕ} {C : CI} {m5 : MD} {bl : List ℕ} {P : PD} (mL 
               _ = _ := Nat.mul_comm _ _
           refine awC_ge (Nat.sub_pos_of_lt lt) hp0 T1p ?_ ?_
           · show T1 ≤ (((C.t + 1) * (C.h - 1) : ℕ) : ℝ) / ((C.h * 2 ^ 44 : ℕ) : ℝ)
-            rw [le_div_iff₀ (by exact_mod_cast hp0), Nat.cast_mul, hs1]; push_cast; exact up
+            rw [le_div_iff₀ (by exact_mod_cast hp0), Nat.cast_mul (C.t + 1), hs1]; push_cast; linarith [up]
           · have T11 : T1 < 1 := lt_of_le_of_lt (mul_le_of_le_one_right T0.le (by linarith)) a1
             show (((C.h * 2 ^ 44 - (C.t + 1) * (C.h - 1) : ℕ)) : ℝ) / ((C.h * 2 ^ 44 : ℕ) : ℝ) ≤ _
             rw [abs_of_neg (by linarith), Nat.cast_sub lt.le, div_le_iff₀ (by exact_mod_cast hp0), Nat.cast_mul ((C.t + 1)), hs1]
