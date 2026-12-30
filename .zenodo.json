@@ -1,0 +1,23 @@
+{
+  "title": "Hartree-Fock binding of the fluoride ion F-: Lean 4 proofs of a reduction, of H1 and of H2, and progress on H3",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "FatManLean"
+    }
+  ],
+  "language": "eng",
+  "keywords": [
+    "Hartree-Fock",
+    "fluoride ion",
+    "negative ions",
+    "atomic binding",
+    "Lean 4",
+    "Mathlib",
+    "formal proof",
+    "quantum chemistry"
+  ],
+  "description": "<p>Does unrestricted Hartree-Fock theory bind a negative atomic ion? This repository works on the fluoride ion (10 electrons, nuclear charge 9) with the Lean 4 proof assistant and Mathlib.</p><p>Proved in Lean, with the standard axioms only: the reduction of the question to three statements H1, H2 and H3; H1 (strict binding gives a minimiser); H2 (the energy of F- is at most -99.4593 hartree).</p><p><strong>H3 is open:</strong> that the energy of the neutral atom is at least -99.4592 hartree is not proved, so the question itself is not solved here. The Lean files, the certificate programs and the write-up for H3 are included as work in progress.</p>"
+}
