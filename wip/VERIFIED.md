@@ -1,6 +1,6 @@
 # H3 files checked with the real library (no proofs skipped)
 
-Date: December 30, 2026 (finished 9:38 AM ET). Lean 4.33.1, official release binary. Every Mathlib module the files use was built from source
+Date: December 30, 2026 (last file finished before 10:44 AM ET). Lean 4.33.1, official release binary. Every Mathlib module the files use was built from source
 (about 3,590 modules, `mathlib` version of `lean-toolchain`/`lakefile.toml` here), then every file below in this order. No errors, no `sorry`.
 
 The line `import Mathlib` was replaced by the list of modules in `HFM.lean`, so that the rest of Mathlib did not have to be built.
@@ -116,3 +116,6 @@ The line `import Mathlib` was replaced by the list of modules in `HFM.lean`, so 
 | T_F | e36b03a39ce78182 | Classical.choice, Quot.sound, propext |
 | T_G | 61babb7ed5a0c574 | Classical.choice, Quot.sound, propext |
 | T_H | 9e4b53c0470ee09e | Classical.choice, Quot.sound, propext |
+| T_I | f87710031e760d1c | Classical.choice, Quot.sound, propext |
+| T_J | fbea8c290ea22b96 | Classical.choice, Quot.sound, propext |
+| T_K | 9f828e382b495627 | Classical.choice, Quot.sound, propext |
