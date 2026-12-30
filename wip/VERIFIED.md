@@ -1,6 +1,6 @@
 # H3 files checked with the real library (no proofs skipped)
 
-Date: December 30, 2026 (finished 8:31 AM ET). Lean 4.33.1, official release binary. Every Mathlib module the files use was built from source
+Date: December 30, 2026 (finished 9:38 AM ET). Lean 4.33.1, official release binary. Every Mathlib module the files use was built from source
 (about 3,590 modules, `mathlib` version of `lean-toolchain`/`lakefile.toml` here), then every file below in this order. No errors, no `sorry`.
 
 The line `import Mathlib` was replaced by the list of modules in `HFM.lean`, so that the rest of Mathlib did not have to be built.
@@ -108,3 +108,11 @@ The line `import Mathlib` was replaced by the list of modules in `HFM.lean`, so 
 | U_Q | 4d1a97dba96bdbd5 | Classical.choice, Quot.sound, propext |
 | U_R | abc7e72e756253b7 | Classical.choice, Quot.sound, propext |
 | U_S | d4e142f26143c524 | Classical.choice, Quot.sound, propext |
+| T_A | 6f944edb885235d4 | Classical.choice, Quot.sound, propext |
+| T_B | 67b7272ddde79152 | Classical.choice, Quot.sound, propext |
+| T_C | 16b8fad21a25ca0b | Classical.choice, Quot.sound, propext |
+| T_D | 07a41c4d935636b2 | Classical.choice, Quot.sound, propext |
+| T_E | c0faaf81955c2e9c | Classical.choice, Quot.sound, propext |
+| T_F | e36b03a39ce78182 | Classical.choice, Quot.sound, propext |
+| T_G | 61babb7ed5a0c574 | Classical.choice, Quot.sound, propext |
+| T_H | 9e4b53c0470ee09e | Classical.choice, Quot.sound, propext |

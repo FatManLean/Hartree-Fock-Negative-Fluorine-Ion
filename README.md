@@ -21,6 +21,8 @@
   - a positive certificate for the coupled radial equations bounds the energy of one angular sector from below (`HU.UCert.bound`, `HU.sector_lowU`);
   - a fast test, run by Lean's kernel on large whole numbers, that proves such a certificate on one interval of radii (`PU.uck_sound`, `PU.cell_ok`);
   - passing the test on neighbouring intervals gives one certificate over the whole range (`PU.jck_sound`, `PU.mk_cert`).
+  - a second, stronger cell test that also covers the integral terms of the operator (`PU.ucw_sound`, `PU.cell_go`);
+  - evaluation of sums `a r^n e^(-z r)` on whole intervals with proved error bounds (`PU.mx_is`, `PU.ho_ok`).
 - **Floating point only, not a proof:** with the current operator, one program finds the one-electron inequality satisfied at 147 distances
   between 0.01 and 20 except near 0.15-0.20 and at 10.1. Finer spacing works at the distances tried near 0.15-0.20.
 - **Tried and failed:** several shorter ways to verify the two-electron inequality. One used an inequality that is false in general, the others
@@ -30,7 +32,7 @@
 
 - `paper/`: the write-up, with proofs of the reductions and the numerical tables
 - `code/`: the exact certificate and the numerics
-- `wip/`: the Lean files for H3 so far. The 101 files listed in `wip/VERIFIED.md` were checked on December 30 with the official Lean 4.33.1 and
+- `wip/`: the Lean files for H3 so far. The 109 files listed in `wip/VERIFIED.md` were checked on December 30 with the official Lean 4.33.1 and
   the real Mathlib modules they use, with no proofs skipped: no errors, no `sorry`, standard axioms only
 - `cert/`: the program that searches for the certificate, and its data (floating point, not a proof)
 - `src/`: the site's Lean statement, the reduction, and the proofs of H1 and H2, compiled by the workflow on this branch
