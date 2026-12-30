@@ -71,7 +71,7 @@ lemma sum_eps {n εT B0 BT d0 : ℕ} : ∑ t ∈ range (6 + n), epS εT t * ((if
 /-- **meaning of the test for the true operator**: `W` may be larger and the penalties `bp` smaller than the values used in the test -/
 theorem cell_true {m L n N AB BI εT CM km : ℕ} {RL : Bool → ℕ → RW} (hS : SecOk m L n N AB BI RL εT CM km) {O : OD} {R : OR} (hO : O.Ok R) {C : CI} {B0 BT d0 KG DG : ℕ}
     (ckd : C.okc O (2 * L + 1) B0 BT d0 KG DG = true) {KA KT : ℕ} (hf : FitQ (cuS N n AB C.h) (qS m) KA KG KT 2048 23 14 26) (hKA : KA < 2 ^ 110) (h2 : 2 ≤ C.h)
-    {ri ti ep : ℕ → ℤ} (e1 : C.ri = lst 24 ri) (e2 : C.ti = lst 14 ti) (e3 : C.ep = lst 24 ep) (hB : B0 ≤ 2 ^ 111 ∧ BT ≤ 2 ^ 111) {bg : ℕ} (hbg : KG ≤ 2 ^ bg)
+    {n1 n2 n3 : ℕ} (hn1 : n1 ≤ 24) (hn2 : n2 ≤ 14) (hn3 : n3 ≤ 24) {ri ti ep : ℕ → ℤ} (e1 : C.ri = lst n1 ri) (e2 : C.ti = lst n2 ti) (e3 : C.ep = lst n3 ep) (hB : B0 ≤ 2 ^ 111 ∧ BT ≤ 2 ^ 111) {bg : ℕ} (hbg : KG ≤ 2 ^ bg)
     {b : ℕ → ℕ} {bm : ℕ} (hb : ∀ i < L + 1 - m, b i ≤ bm) (b0 : ∀ i, L + 1 - m ≤ i → b i = 0) (n1 : 2 ^ 34 * B0 + CM * BT + (km + bm * BT) ≤ KA)
     {DA : ℕ} (hDA : 2 ^ 34 * d0 + CM * d0 + (3 + (2 * L + 1) * εT) * (BT + d0) + bm * d0 ≤ DA) {V er : ℕ → ℕ} (bud : ∀ i < N, N * (DA + 13 * 2 ^ 40 * (qS m * DG + qS m * DG)) ≤ er i)
     {q0 C2 cg : ℕ} (hq0 : q0 ≤ n) (hal : ∀ a < qS m, alS m a < q0) (hcg : cg = rep 112 (2 ^ bg) 15) (hC2 : C2 = ∑ j ∈ range q0, cg * (2 ^ (112 * 27)) ^ j)
@@ -81,8 +81,8 @@ theorem cell_true {m L n N AB BI εT CM km : ℕ} {RL : Bool → ℕ → RW} (hS
     {y ρ : ℝ} (hy : 0 < y) (hρ : 0 < ρ) (hp : |2 ^ 60 * ρ - C.p| ≤ 1) (ht : |2 ^ 44 * (ρ / y) - C.t| ≤ 1) (s1 : C.inn = true → ρ ≤ y) (s2 : C.inn = false → y ≤ ρ * (1 - 1 / C.h))
     {W R1 R2 q2 : ℝ → ℝ} {bp : ℝ → ℕ → ℝ} (hR1 : ∀ r, 0 < r → R.A r 0 = r ^ 2 * (√(4 * Real.pi) * R1 r)) (hR2 : ∀ r, 0 < r → R.A r 1 = r ^ 2 * (√(4 * Real.pi) * R2 r))
     (hq2 : ∀ r, 0 < r → R.B r 0 = r ^ 2 * (√(4 * Real.pi) * (q2 r / √3)))
-    (hW : ∀ x ∈ Set.Icc (-1 : ℝ) 0, C.fn R (2 * L + 1) ep ρ (ρ / y) 3 x ≤ (ρ * (1 + x / C.h)) ^ 2 * W (ρ * (1 + x / C.h)))
-    (hbp : ∀ x ∈ Set.Icc (-1 : ℝ) 0, ∀ i < L + 1 - m, (ρ * (1 + x / C.h)) ^ 2 * bp (ρ * (1 + x / C.h)) (m + i) ≤ b i / 2 ^ 34 * C.fn R (2 * L + 1) ep ρ (ρ / y) (RL C.inn i).jb x)
+    (hW : ∀ x ∈ Set.Icc (-1 : ℝ) 0, C.fn R (2 * L + 1) n3 ep ρ (ρ / y) 3 x ≤ (ρ * (1 + x / C.h)) ^ 2 * W (ρ * (1 + x / C.h)))
+    (hbp : ∀ x ∈ Set.Icc (-1 : ℝ) 0, ∀ i < L + 1 - m, (ρ * (1 + x / C.h)) ^ 2 * bp (ρ * (1 + x / C.h)) (m + i) ≤ b i / 2 ^ 34 * C.fn R (2 * L + 1) n3 ep ρ (ρ / y) (RL C.inn i).jb x)
     {κ : ℝ → Fin n → ℝ} (hκ : ∀ r i, 1 / κ r i = KlS m L i / 2 ^ 10) :
     ∃ d : ℕ → ℕ → ℕ, (∀ a < 13, ∀ j < N * N, d a j < 2 ^ 41) ∧ (∀ r < N, V r = dv (cuS N n AB C.h).u (vb (cuS N n AB C.h) d r) N) ∧ (∀ i < N, ∀ j < N, ∀ r, sR (cuS N n AB C.h) d ρ i j r = sR (cuS N n AB C.h) d ρ j i r) ∧
       ∀ r ∈ Set.Icc (ρ * (1 - 1 / C.h)) ρ, ∀ z, 0 ≤ HU.Xq r (HU.Ab (fun r (i j : Fin n) => HR.Mx m L r 1 (W r) (R1 r) (R2 r) (q2 r) (C.yh / 2 ^ 43 / y) (HR.gp L r y) (bp r) (HR.eI m L (i.cast hS.hn)) (HR.eI m L (j.cast hS.hn)))
@@ -90,7 +90,7 @@ theorem cell_true {m L n N AB BI εT CM km : ℕ} {RL : Bool → ℕ → RW} (hS
         (fun i j => sR (cuS N n AB C.h) d ρ (ix n i) (ix n j) r) (fun i j => dRr (cuS N n AB C.h) d ρ (ix n i) (ix n j) r) (HU.Gb (FS R m n) r) HU.eb (HU.Kb κ r) z := by
   have hh : (0 : ℝ) < C.h := by exact_mod_cast (by omega : 0 < C.h)
   have h2' : (2 : ℝ) ≤ C.h := by exact_mod_cast h2
-  obtain ⟨D1, D2⟩ := CI.data hO ckd (by omega) e1 e2 e3 hρ (div_pos hρ hy) hp ht
+  obtain ⟨D1, D2⟩ := CI.data hO ckd (by omega) hn1 hn2 hn3 e1 e2 e3 hρ (div_pos hρ hy) hp ht
   obtain ⟨cm, c1, c2, c3, c4⟩ := hS.row
   have mL := hS.mL
   have nN := hS.hN
@@ -100,7 +100,7 @@ theorem cell_true {m L n N AB BI εT CM km : ℕ} {RL : Bool → ℕ → RW} (hS
     have : -(1 / 2 : ℝ) ≤ x / C.h := by rw [le_div_iff₀ hh]; nlinarith [hx.1]
     linarith
   -- potential and penalties of the test
-  set φ := C.fn R (2 * L + 1) ep ρ (ρ / y) with hφ
+  set φ := C.fn R (2 * L + 1) n3 ep ρ (ρ / y) with hφ
   set β : ℕ → ℝ := fun i => b i / 2 ^ 34 with hβ
   set jb : ℕ → ℕ := fun i => (RL C.inn i).jb with hjb
   let xx : ℝ → ℝ := fun r => (r / ρ - 1) * C.h
@@ -111,7 +111,7 @@ theorem cell_true {m L n N AB BI εT CM km : ℕ} {RL : Bool → ℕ → RW} (hS
   let ex : ℕ → ℝ → ℝ := fun l x => if l ≤ 1 then 0 else (cc1 - 1 / 6) * (φ 0 x ^ 2 + φ 1 x ^ 2) + (if l = 2 then (cc2 - 9 / 10) * φ 2 x ^ 2 else 0)
   let bc : ℝ → ℕ → ℝ := fun r l => (β (l - m) * φ (jb (l - m)) (xx r) + ex l (xx r)) / r ^ 2
   have hs := cell_sec (c := cuS N n AB C.h) (m := m) (L := L) (q := qS m) (q0 := q0) (KA := KA) (KG := KG) (KT := KT) (kb := 2048) (dA := 23) (dG := 14) (dT := 26) mL hf hS.hn rfl rfl
-    hS.hAB hKA (by decide) (by decide) h2 (S := 6 + (2 * L + 1)) (s1 := 44) (s2 := 34) (BI := BI) rfl rfl (φ := φ) (Ns := fun t => (nlm (C.ph O (2 * L + 1)) t).N)
+    hS.hAB hKA (show 2 < 112 by norm_num) (show 23 + 1 ≤ 27 by norm_num) h2 (S := 6 + (2 * L + 1)) (s1 := 44) (s2 := 34) (BI := BI) rfl rfl (φ := φ) (Ns := fun t => (nlm (C.ph O (2 * L + 1)) t).N)
     (Nn := fun t => tn (ia (nlm (C.ph O (2 * L + 1)) t).N (Int.ofNat BI))) (Bs := fun t => if t = 3 ∨ t = 4 ∨ t = 5 then B0 else BT) (δs := fun _ => d0) D1
     (fun t htt => shiftN (by rw [hS.hBI]; exact shift_nn (D1 t htt) (by split_ifs <;> [exact hB.1; exact hB.2]))) (RL := RL C.inn) (cm := cm) (k := kkS m L) (b := b) (ε := epS εT)
     (c1 C.inn) c2 (β := β) (fun i _ => kkS_eq m L i) (fun i _ => by rw [hβ]; field_simp) (fg := fun a x => gS R m a (ρ * (1 + x / C.h))) (g := fun a => (giS m a (C.gl O)).N) (al := alS m) (bg := bg) (DG := DG)
@@ -120,13 +120,14 @@ theorem cell_true {m L n N AB BI εT CM km : ℕ} {RL : Bool → ℕ → RW} (hS
   case bA =>
     intro i hi j hj
     refine le_trans (add_le_add (sum_BA (c3 i hi j hj) (c4 i hi j hj)) (?_ : _ ≤ km + bm * BT)) n1
-    split_ifs with q
-    · refine add_le_add (hS.hkm i hi) ?_
+    by_cases q : j = i
+    · rw [if_pos q]
+      refine add_le_add (hS.hkm i hi) ?_
       by_cases h : i < L + 1 - m
       · have := hS.jb C.inn i h
         rw [if_neg (by omega)]; exact Nat.mul_le_mul_right _ (hb i h)
       · rw [b0 i (by omega), zero_mul]; exact Nat.zero_le _
-    · exact Nat.zero_le _
+    · rw [if_neg q]; exact Nat.zero_le _
   case bD =>
     intro i hi j hj
     rw [Finset.sum_add_distrib, sum_eps, ← Finset.sum_mul]
@@ -152,7 +153,7 @@ theorem cell_true {m L n N AB BI εT CM km : ℕ} {RL : Bool → ℕ → RW} (hS
     have r2 : (ρ * (1 + x / C.h)) ^ 2 ≠ 0 := by positivity
     refine ⟨hR1 _ r0, hR2 _ r0, hq2 _ r0, ?_, ?_, ?_, ?_, ?_⟩
     · show φ 3 x = (ρ * (1 + x / C.h)) ^ 2 * (φ 3 (xx (ρ * (1 + x / C.h))) / (ρ * (1 + x / C.h)) ^ 2)
-      rw [xx_eq]; field_simp
+      rw [xx_eq, mul_div_cancel₀ _ r2]
     · show φ 4 x = (ρ * (1 + x / C.h)) ^ 2 * (φ 3 (xx (ρ * (1 + x / C.h))) / (ρ * (1 + x / C.h)) ^ 2) - _ - _
       rw [xx_eq, mul_div_cancel₀ _ r2]; rfl
     · show φ 5 x = (ρ * (1 + x / C.h)) ^ 2 * (φ 3 (xx (ρ * (1 + x / C.h))) / (ρ * (1 + x / C.h)) ^ 2) - _ - _
@@ -161,7 +162,7 @@ theorem cell_true {m L n N AB BI εT CM km : ℕ} {RL : Bool → ℕ → RW} (hS
       have e : ρ * (1 + x / C.h) / y = ρ / y * (1 + x / C.h) := by ring
       show φ (6 + t) x = _
       rw [Nat.add_comm 6 t]
-      show tlR C.inn (ρ / y) C.h C.yh (2 * L + 1) t x = _
+      show tlR C.inn (ρ / y) C.h C.yh (2 * L + 1) t x = (C.yh : ℝ) / 2 ^ 43 / y * ((ρ * (1 + x / C.h)) ^ 2 * (HR.mu (ρ * (1 + x / C.h)) y t / 2))
       unfold tlR
       have xh : x / C.h ≤ 0 := div_nonpos_of_nonpos_of_nonneg hx.2 hh.le
       have xl : -(1 / (C.h : ℝ)) ≤ x / C.h := by rw [← neg_div]; exact div_le_div_of_nonneg_right hx.1 hh.le
