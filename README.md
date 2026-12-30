@@ -24,9 +24,12 @@
   - a second, stronger cell test that also covers the integral terms of the operator (`PU.ucw_sound`, `PU.cell_go`);
   - evaluation of sums `a r^n e^(-z r)` on whole intervals with proved error bounds (`PU.mx_is`, `PU.ho_ok`).
   - assembly of the matrix rows from such functions with natural numbers only (`PU.arow_eq`, `PU.Mo.lin`, `PU.Fm.cvt`);
-  - the recursion for the angular integrals of the point charge (`HR.mc_rec`).
-- **Floating point only, not a proof:** with the current operator, one program finds the one-electron inequality satisfied at 147 distances
-  between 0.01 and 20 except near 0.15-0.20 and at 10.1. Finer spacing works at the distances tried near 0.15-0.20.
+  - the recursion for the angular integrals of the point charge and its error bound in whole-number arithmetic (`HR.mc_rec`, `PU.vs_err`);
+  - the bound for the high degrees when part of the angular kinetic energy carries the point charge (`HR.hpot_kin`, `HR.pen_wts`).
+- **Tested in Lean's kernel, but not yet linked to the true operator:** the cell test passes on every interval of radii at three distances
+  (0.02, 0.3 and 1) in the sector m = 0. The numbers fed to the test come from kernel functions that are only partly proved correct.
+- **Floating point only, not a proof:** with a better choice of the free weights, one program finds the one-electron inequality satisfied with a larger
+  reserve at the distances tried below 4.3. The total cost, for one orientation of the missing orbital, is 0.0182 against a limit of 0.0208.
 - **Tried and failed:** several shorter ways to verify the two-electron inequality. One used an inequality that is false in general, the others
   miss numerically. A simpler version of the operator with purely local couplings also misses.
 - **Missing:** the final numbers as exact fractions, the Lean functions that produce the potentials and the certificate for every distance and
@@ -34,7 +37,7 @@
 
 - `paper/`: the write-up, with proofs of the reductions and the numerical tables
 - `code/`: the exact certificate and the numerics
-- `wip/`: the Lean files for H3 so far. The 112 files listed in `wip/VERIFIED.md` were checked on December 30 with the official Lean 4.33.1 and
+- `wip/`: the Lean files for H3 so far. The 114 files listed in `wip/VERIFIED.md` were checked on December 30 with the official Lean 4.33.1 and
   the real Mathlib modules they use, with no proofs skipped: no errors, no `sorry`, standard axioms only
 - `cert/`: the program that searches for the certificate, and its data (floating point, not a proof)
 - `src/`: the site's Lean statement, the reduction, and the proofs of H1 and H2, compiled by the workflow on this branch
