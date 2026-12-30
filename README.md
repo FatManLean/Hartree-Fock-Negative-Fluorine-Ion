@@ -1,6 +1,6 @@
 # Does Hartree-Fock theory bind any negative atomic ion? (F⁻)
 
-**Status, December 29, 2026: not solved.** This is a record of work in progress on
+**Status, December 30, 2026: not solved.** This is a record of work in progress on
 [hartree-fock-binds-a-negative-atomic-ion](https://lefttosolve.com/chemistry/p/hartree-fock-binds-a-negative-atomic-ion).
 
 | Part | State |
@@ -17,16 +17,20 @@
     including a linear term (`HR.fibreS`, `HR.h3_of_points`);
   - tools for that one-electron inequality: a vector-field inequality in H¹ (`HR.field`), polar coordinates (`HR.polar`, `HR.kin_polar`),
     the spectral gap of the sphere (`HR.gap`), and radial projections (`HR.ip_deriv`, `HR.bessel_sph`).
-- **Floating point only, not a proof:** the one-electron inequality and its linear term hold at 27 test distances with about 0.012 Hartree to spare.
-  A run on a finer grid agrees.
+- **Also proved in Lean** (added December 30):
+  - a positive certificate for the coupled radial equations bounds the energy of one angular sector from below (`HU.UCert.bound`, `HU.sector_lowU`);
+  - a fast test, run by Lean's kernel on large whole numbers, that proves such a certificate on one interval of radii (`PU.uck_sound`, `PU.cell_ok`);
+  - passing the test on neighbouring intervals gives one certificate over the whole range (`PU.jck_sound`, `PU.mk_cert`).
+- **Floating point only, not a proof:** with the current operator, one program finds the one-electron inequality satisfied at 147 distances
+  between 0.01 and 20 except near 0.15-0.20 and at 10.1. Finer spacing works at the distances tried near 0.15-0.20.
 - **Tried and failed:** several shorter ways to verify the two-electron inequality. One used an inequality that is false in general, the others
   miss numerically. A simpler version of the operator with purely local couplings also misses.
-- **Missing:** the final numbers as exact fractions, and the Lean proof of the one-electron inequality for every distance. Resume notes are on
-  the branch [`h3-checkpoints`](https://github.com/FatManLean/open-math-agents/tree/h3-checkpoints).
+- **Missing:** the final numbers as exact fractions, the Lean functions that produce the potentials and the certificate for every distance and
+  sector, and the final assembly. Resume notes are on the branch [`h3-checkpoints`](https://github.com/FatManLean/open-math-agents/tree/h3-checkpoints).
 
 - `paper/`: the write-up, with proofs of the reductions and the numerical tables
 - `code/`: the exact certificate and the numerics
-- `wip/`: the Lean files for H3 so far. 27 of them (`X_*`, `Y_*`, `Z_A`-`Z_L`) were accepted by full Mathlib and are unchanged since. The other 44
-  (`Z_M`-`Z_Z`, `V_*`, `W_*`) compile only against a copy of Mathlib with proofs skipped, so they are **not verified yet**
+- `wip/`: the Lean files for H3 so far. The 101 files listed in `wip/VERIFIED.md` were checked on December 30 with the official Lean 4.33.1 and
+  the real Mathlib modules they use, with no proofs skipped: no errors, no `sorry`, standard axioms only
 - `cert/`: the program that searches for the certificate, and its data (floating point, not a proof)
 - `src/`: the site's Lean statement, the reduction, and the proofs of H1 and H2, compiled by the workflow on this branch
