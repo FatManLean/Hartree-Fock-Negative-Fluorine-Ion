@@ -59,7 +59,7 @@ parts to the site.
 ## What is in this repository
 
 - [`src/`](src): the site's Lean statement (`S.lean`), the reduction (`R1.lean`), and the proofs of H1 and H2. The workflow in `.github/` compiles them with Mathlib
-- [`wip/`](wip): the Lean files for H3 so far. The 140 files listed in [`wip/VERIFIED.md`](wip/VERIFIED.md) were checked on December 30 with the official Lean 4.33.1 and
+- [`wip/`](wip): the Lean files for H3 so far. The 141 files listed in [`wip/VERIFIED.md`](wip/VERIFIED.md) were checked on December 30 with the official Lean 4.33.1 and
   the real Mathlib modules they use, with no proofs skipped: no errors, no `sorry`, standard axioms only. `wip/order` gives the compile order
 - [`cert/`](cert): the programs that search for the H3 certificate, and their data (floating point, not a proof). `cert/kernel/` holds the newest version, which writes the
   whole numbers for the test in Lean's kernel. These programs contain fixed folder names from the machine they run on
