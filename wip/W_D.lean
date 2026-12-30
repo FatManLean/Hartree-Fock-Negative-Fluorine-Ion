@@ -33,6 +33,7 @@ structure Cst where
   ln : ℕ
   ld : ℕ
   rm : ℕ      -- upper bound of the radius, scale s
+  qB : ℕ      -- bound of the coefficients of Q and R, scale s
 
 def Cst.R (c : Cst) : Lay := ⟨c.w, ![c.De, c.Dx, c.n, 1]⟩
 def Cst.K0 (c : Cst) : ℕ := (c.p + 1) * ((c.q + 1) * 2 ^ c.b)

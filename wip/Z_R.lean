@@ -117,8 +117,8 @@ noncomputable def Pd (m l : ℕ) : Polynomial ℝ := derivative^[m] (Leg.P l)
 lemma Pd_succ (m l : ℕ) : Pd (m + 1) l = derivative (Pd m l) := by rw [Pd, Function.iterate_succ_apply']; rfl
 
 /-- the differential equation of the derivatives -/
-lemma Pd_ode (m l : ℕ) : (1 - Polynomial.X ^ 2) * derivative (derivative (Pd m l)) - (2 * (m + 1) : ℕ) * (Polynomial.X * derivative (Pd m l)) -
-    (m * (m + 1) : ℕ) * Pd m l = -((l * (l + 1) : ℕ) : Polynomial ℝ) * Pd m l := by
+lemma Pd_ode (m l : ℕ) : (1 - Polynomial.X ^ 2) * derivative (derivative (Pd m l)) - ((2 * (m + 1) : ℕ) : Polynomial ℝ) * (Polynomial.X * derivative (Pd m l)) -
+    ((m * (m + 1) : ℕ) : Polynomial ℝ) * Pd m l = -((l * (l + 1) : ℕ) : Polynomial ℝ) * Pd m l := by
   induction m with
   | zero =>
     have h := Leg.ode l
@@ -151,7 +151,7 @@ theorem ip_low {f : E3 → ℂ} {N l : ℕ} (hf : f ∈ Vn N) (ev : ∀ x, ‖x�
     have cg := (vn_cont hg).continuous
     have a := lam_symm hf hg
     have b : ip f (Lam g) = c * ip f g + ip f g' := by
-      rw [ip_congr_r (g' := c • g + g') (fun x hx => hl x hx), ip_add_r cf (continuous_const.smul cg) cg', ip_smul_r]
+      rw [ip_congr_r (g' := c • g + g') (fun x hx => hl x hx), ip_add_r cf (show Continuous (c • g) from continuous_const.smul cg) cg', ip_smul_r]
     have d : ip (Lam f) g = ((l * (l + 1) : ℕ) : ℂ) * ip f g := by
       rw [← ip_conj, ip_congr_r (g' := ((l * (l + 1) : ℕ) : ℂ) • f) (fun x hx => ev x hx), ip_smul_r, map_mul, ip_conj, Complex.conj_natCast]
     rw [b, d, h0, add_zero] at a

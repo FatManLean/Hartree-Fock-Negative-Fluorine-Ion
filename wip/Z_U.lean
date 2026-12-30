@@ -18,7 +18,7 @@ lemma La_expand {L : ℕ} (p : Fin 3) (j : Jx L) {x : E3} (hx : ‖x‖ = 1) :
   have cY : ∀ i, Continuous (Yx L i) := fun i => (vn_cont (H.mem i)).continuous
   have ci : ∀ i, c i = ip (Yx L i) (La p (Yx L j)) := fun i => by
     rw [ip_congr_r (g' := ∑ k, c k • Yx L k) (fun x hx => by rw [hc x hx, Finset.sum_apply]; rfl),
-      ip_sum_r _ (cY i) (fun k => continuous_const.smul (cY k))]
+      ip_sum_r _ (cY i) (fun k => (show Continuous (c k • Yx L k) from continuous_const.smul (cY k)))]
     simp only [ip_smul_r, H.on, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
   -- integration by parts of one rotational derivative
   have skew : ∀ i k : Jx L, ip (Yx L i) (La p (Yx L k)) = -conj (ip (Yx L k) (La p (Yx L i))) := fun i k => by
@@ -64,7 +64,7 @@ lemma La_Sq (L : ℕ) (l : Fin (L + 1)) (p : Fin 3) {x : E3} (hx : ‖x‖ = 1) 
     | insert a s ha ih =>
       have cs : ContDiff ℝ 1 (∑ j ∈ s, (fun x => conj (Yx L ⟨l, j⟩ x)) * Yx L ⟨l, j⟩) :=
         vn_cont (n := L + L) (Submodule.sum_mem _ fun j _ => vn_mul (conj_mem (H.mem _)) (H.mem _))
-      rw [Finset.sum_insert ha, Finset.sum_insert ha, La_add p ((c2 _).mul (c1 _)) cs, Pi.add_apply, ih, La_mul p (c2 _) (c1 _), La_conj p (c1 _)]
+      rw [Finset.sum_insert ha, Finset.sum_insert ha, La_add p (show ContDiff ℝ 1 ((fun x => conj (Yx L ⟨l, a⟩ x)) * Yx L ⟨l, a⟩) from (c2 _).mul (c1 _)) cs, Pi.add_apply, ih, La_mul p (c2 _) (c1 _), La_conj p (c1 _)]
       rfl
   rw [Sq, sm]
   -- the matrix of the rotational derivative
@@ -93,8 +93,8 @@ lemma sph_zero {f : E3 → ℂ} (cf : Continuous f) (h : nq f = 0) {x : E3} (hx 
   have i : Integrable (fun ω : sphere (0 : E3) 1 => ‖f ω.1‖ ^ 2) sg := c.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have a := (integral_eq_zero_iff_of_nonneg (fun ω => sq_nonneg _) i).1 h
   have b := (c.ae_eq_iff_eq sg continuous_const).1 a
-  have := congrFun b ⟨x, by simpa using hx⟩
-  simpa using this
+  have h2 : ‖f x‖ ^ 2 = 0 := congrFun b ⟨x, by simpa using hx⟩
+  exact norm_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 h2)
 
 /-- **bound of the harmonics** -/
 theorem Yx_sup (L : ℕ) (j : Jx L) {x : E3} (hx : ‖x‖ = 1) : ‖Yx L j x‖ ^ 2 ≤ (2 * j.1.1 + 1) / (4 * Real.pi) := by
@@ -103,7 +103,7 @@ theorem Yx_sup (L : ℕ) (j : Jx L) {x : E3} (hx : ‖x‖ = 1) : ‖Yx L j x‖
   have mS := Sq_mem L l
   have cS := (vn_cont mS).continuous
   -- the mean
-  set c : ℂ := ((2 * l.1 + 1 : ℝ) / (4 * Real.pi) : ℝ) with hc
+  set c : ℂ := (((2 * l.1 + 1 : ℝ) / (4 * Real.pi) : ℝ) : ℂ) with hc
   have mc : (c • (1 : E3 → ℂ)) ∈ Vn (L + L) := Submodule.smul_mem _ _ (one_mem _)
   have c1 : ∫ ω : sphere (0 : E3) 1, (1 : ℂ) ∂sg = ((4 * Real.pi : ℝ) : ℂ) := by
     have := mon_int 0 0 0
@@ -113,7 +113,8 @@ theorem Yx_sup (L : ℕ) (j : Jx L) {x : E3} (hx : ‖x‖ = 1) : ‖Yx L j x‖
     have e : ∀ ω : sphere (0 : E3) 1, Sq L l ω.1 = ∑ j : Fin (l.1 + 1) ⊕ Fin l.1, conj (Yx L ⟨l, j⟩ ω.1) * Yx L ⟨l, j⟩ ω.1 := fun ω => by
       rw [Sq, Finset.sum_apply]; rfl
     simp only [e]
-    rw [integral_finsetSum _ fun j _ => vn_int (vn_mul (conj_mem (H.mem ⟨l, j⟩)) (H.mem ⟨l, j⟩))]
+    rw [integral_finsetSum _ fun j _ => (show Integrable (fun ω : sphere (0 : E3) 1 => conj (Yx L ⟨l, j⟩ ω.1) * Yx L ⟨l, j⟩ ω.1) sg from
+      vn_int (vn_mul (conj_mem (H.mem ⟨l, j⟩)) (H.mem ⟨l, j⟩)))]
     have o : ∀ j : Fin (l.1 + 1) ⊕ Fin l.1, ∫ ω, conj (Yx L ⟨l, j⟩ ω.1) * Yx L ⟨l, j⟩ ω.1 ∂sg = 1 := fun j => by
       have := H.on ⟨l, j⟩ ⟨l, j⟩
       rw [if_pos rfl] at this; exact this
@@ -145,7 +146,7 @@ theorem Yx_sup (L : ℕ) (j : Jx L) {x : E3} (hx : ‖x‖ = 1) : ‖Yx L j x‖
       have e1 : La p f ω.1 = La p (Sq L l) ω.1 - c * La p (1 : E3 → ℂ) ω.1 := by
         have ho : ContDiff ℝ 1 ((-c) • (1 : E3 → ℂ)) := contDiff_const.smul contDiff_const
         have : f = Sq L l + (-c) • (1 : E3 → ℂ) := by rw [hf, neg_smul, sub_eq_add_neg]
-        rw [this, La_add p (vn_cont mS) ho, La_smul p _ contDiff_const]
+        rw [this, La_add p (vn_cont mS) ho, La_smul p (-c) (show ContDiff ℝ 1 (1 : E3 → ℂ) from contDiff_const)]
         simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring
       have e2 : La p (1 : E3 → ℂ) ω.1 = 0 := by
         have h : ∀ α, pd (1 : E3 → ℂ) α ω.1 = 0 := fun α => by
@@ -167,7 +168,7 @@ theorem Yx_sup (L : ℕ) (j : Jx L) {x : E3} (hx : ‖x‖ = 1) : ‖Yx L j x‖
     exact Finset.sum_congr rfl fun j _ => by
       simp only [Pi.mul_apply]
       rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq]; push_cast; rfl
-  have r' : ∑ j : Fin (l.1 + 1) ⊕ Fin l.1, ‖Yx L ⟨l, j⟩ x‖ ^ 2 = (2 * l.1 + 1 : ℝ) / (4 * Real.pi) := by exact_mod_cast r
+  have r' : ∑ j : Fin (l.1 + 1) ⊕ Fin l.1, ‖Yx L ⟨l, j⟩ x‖ ^ 2 = (2 * l.1 + 1 : ℝ) / (4 * Real.pi) := Complex.ofReal_injective r
   rw [← r']
   exact Finset.single_le_sum (f := fun j => ‖Yx L ⟨l, j⟩ x‖ ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ j)
 

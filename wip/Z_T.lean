@@ -132,10 +132,10 @@ lemma xc_Wn (i : Fin 3) : xc i ∈ Wn 1 := by
     simp only [ww, map_add, map_mul, Complex.conj_ofReal, Complex.conj_I]; ring
   fin_cases i
   · have : xc 0 = (1 / 2 : ℂ) • (wm 1 0 0 + wm 0 1 0) := by
-      funext x; simp only [Pi.smul_apply, Pi.add_apply, wm, pow_one, pow_zero, mul_one, one_mul, smul_eq_mul, cj, ww, xc]; ring
+      funext x; simp only [Pi.smul_apply, Pi.add_apply, wm, pow_one, pow_zero, mul_one, one_mul, smul_eq_mul, cj]; simp only [ww, xc]; ring
     exact this ▸ Submodule.smul_mem _ _ (Submodule.add_mem _ a b)
   · have : xc 1 = (-(Complex.I) / 2) • (wm 1 0 0 - wm 0 1 0) := by
-      funext x; simp only [Pi.smul_apply, Pi.sub_apply, wm, pow_one, pow_zero, mul_one, one_mul, smul_eq_mul, cj, ww, xc]
+      funext x; simp only [Pi.smul_apply, Pi.sub_apply, wm, pow_one, pow_zero, mul_one, one_mul, smul_eq_mul, cj]; simp only [ww, xc]
       linear_combination (x 1 : ℂ) * Complex.I_sq
     exact this ▸ Submodule.smul_mem _ _ (Submodule.sub_mem _ a b)
   · have : xc 2 = wm 0 0 1 := by funext x; simp only [wm, pow_one, pow_zero, one_mul]
@@ -183,8 +183,8 @@ lemma Lam_Yp {m l : ℕ} (h : m ≤ l) {x : E3} (hx : ‖x‖ = 1) : Lam (Yp m l
 
 lemma Yx_mem (L : ℕ) (j : Jx L) : Yx L j ∈ Vn j.1.1 := by
   rcases j with ⟨l, m | m⟩
-  · exact Yp_mem (by have := m.2; omega)
-  · exact conj_mem (Yp_mem (by have := m.2; omega))
+  · exact Yp_mem (m := m.1) (l := l.1) (Nat.lt_succ_iff.1 m.2)
+  · exact conj_mem (Yp_mem (m := m.1 + 1) (l := l.1) m.2)
 
 theorem harm (L : ℕ) : Harm L (Yx L) (Lx L) where
   mem := fun j => vn_mono (by have := j.1.2; omega) (Yx_mem L j)

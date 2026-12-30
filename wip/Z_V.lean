@@ -13,7 +13,7 @@ open Polynomial (derivative)
 noncomputable def gz (g : ℝ → ℝ) (x : E3) : ℂ := ((g (x 2) : ℝ) : ℂ)
 
 lemma z_mem {x : E3} (hx : ‖x‖ = 1) : x 2 ∈ Icc (-1 : ℝ) 1 := by
-  have h : ‖x 2‖ ≤ ‖x‖ := EuclideanSpace.norm_apply_le x 2 |>.trans_eq rfl
+  have h : ‖x 2‖ ≤ ‖x‖ := PiLp.norm_apply_le x 2
   rw [hx, Real.norm_eq_abs] at h
   exact abs_le.1 h
 
@@ -60,7 +60,8 @@ lemma cs_sph {f g : E3 → ℂ} (cf : Continuous f) (cg : Continuous g) : ‖ip 
   have n1 : ∀ {h : E3 → ℂ} (ch : Continuous h), ‖tl h ch‖ ^ 2 = nq h := fun {h} ch => by
     have a := inner_self_eq_norm_sq_to_K (𝕜 := ℂ) (tl h ch)
     rw [tl_inner, ip_self] at a
-    exact_mod_cast a.symm
+    have b : ((nq h : ℝ) : ℂ) = ((‖tl h ch‖ ^ 2 : ℝ) : ℂ) := by rw [a]; push_cast; rfl
+    exact (Complex.ofReal_injective b).symm
   calc ‖ip f g‖ ^ 2 ≤ (‖tl f cf‖ * ‖tl g cg‖) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) h 2
     _ = nq f * nq g := by rw [mul_pow, n1, n1]
 
@@ -139,7 +140,8 @@ lemma leg_defect {g : ℝ → ℝ} (cg : Continuous g) (N : ℕ) :
     have e : ∀ z, (g z - (S + Polynomial.C c * Leg.P N).eval z) ^ 2 =
         (g z - S.eval z) ^ 2 - 2 * c * ((Leg.P N).eval z * g z) + 2 * c * (S.eval z * (Leg.P N).eval z) + c ^ 2 * (Leg.P N).eval z ^ 2 := fun z => by
       simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C]; ring
-    simp only [e]
+    rw [intervalIntegral.integral_congr (g := fun z => (g z - S.eval z) ^ 2 - 2 * c * ((Leg.P N).eval z * g z) + 2 * c * (S.eval z * (Leg.P N).eval z) + c ^ 2 * (Leg.P N).eval z ^ 2)
+      (fun z _ => e z)]
     rw [intervalIntegral.integral_add ((i1.sub (i2.const_mul _)).add (i3.const_mul _)) (i4.const_mul _),
       intervalIntegral.integral_add (i1.sub (i2.const_mul _)) (i3.const_mul _), intervalIntegral.integral_sub i1 (i2.const_mul _),
       intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul, o, nn]

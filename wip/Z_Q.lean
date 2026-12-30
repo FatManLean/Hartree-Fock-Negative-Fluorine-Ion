@@ -60,7 +60,7 @@ lemma xc_pd (i α : Fin 3) (x : E3) : pd (xc i) α x = if α = i then 1 else 0 :
 
 lemma zp_pd (q : Polynomial ℝ) (α : Fin 3) (x : E3) : pd (zp q) α x = if α = 2 then zp (derivative q) x else 0 := by
   have h1 : HasFDerivAt (fun x : E3 => q.eval (x 2)) ((derivative q).eval (x 2) • (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3))) x :=
-    (q.hasDerivAt (x 2)).comp_hasFDerivAt x (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).hasFDerivAt
+    HasDerivAt.comp_hasFDerivAt (h₂ := fun t => q.eval t) (f := fun x : E3 => x 2) x (q.hasDerivAt (x 2)) (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).hasFDerivAt
   have h2 : HasFDerivAt (zp q) (Complex.ofRealCLM.comp ((derivative q).eval (x 2) • (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)))) x :=
     (Complex.ofRealCLM.hasFDerivAt).comp x h1
   unfold pd
@@ -125,8 +125,8 @@ lemma sph_sq {x : E3} (hx : ‖x‖ = 1) : xc 0 x ^ 2 + xc 1 x ^ 2 + xc 2 x ^ 2 
 
 /-- the angular Laplacian of `(x₀+ix₁)^m q(x₂)` on the sphere -/
 theorem Lam_yf (m : ℕ) (q : Polynomial ℝ) {x : E3} (hx : ‖x‖ = 1) :
-    Lam (yf m q) x = -(ww x ^ m * zp ((1 - Polynomial.X ^ 2) * derivative (derivative q) - (2 * (m + 1) : ℕ) * (Polynomial.X * derivative q) -
-      (m * (m + 1) : ℕ) * q) x) := by
+    Lam (yf m q) x = -(ww x ^ m * zp ((1 - Polynomial.X ^ 2) * derivative (derivative q) - ((2 * (m + 1) : ℕ) : Polynomial ℝ) * (Polynomial.X * derivative q) -
+      ((m * (m + 1) : ℕ) : Polynomial ℝ) * q) x) := by
   have cw : ∀ m, ContDiff ℝ 1 (ww ^ m) := fun m => vn_cont (pow_mem ww_mem m)
   have cz : ∀ q, ContDiff ℝ 1 (zp q) := fun q => vn_cont (zp_mem q)
   have cx : ∀ i, ContDiff ℝ 1 (xc i) := fun i => vn_cont (xc_mem i)
@@ -170,7 +170,7 @@ theorem Lam_yf (m : ℕ) (q : Polynomial ℝ) {x : E3} (hx : ‖x‖ = 1) :
     · simp
     · rw [Nat.add_sub_cancel, pow_succ]; ring
   have s := sph_sq hx
-  have ez : zp ((1 - Polynomial.X ^ 2) * derivative (derivative q) - (2 * (m + 1) : ℕ) * (Polynomial.X * derivative q) - (m * (m + 1) : ℕ) * q) x =
+  have ez : zp ((1 - Polynomial.X ^ 2) * derivative (derivative q) - ((2 * (m + 1) : ℕ) : Polynomial ℝ) * (Polynomial.X * derivative q) - ((m * (m + 1) : ℕ) : Polynomial ℝ) * q) x =
       (1 - xc 2 x ^ 2) * zp (derivative (derivative q)) x - 2 * (m + 1) * (xc 2 x * zp (derivative q) x) - m * (m + 1) * zp q x := by
     simp only [zp, xc, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_one, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_natCast]
     push_cast; ring

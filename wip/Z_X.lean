@@ -81,7 +81,7 @@ lemma approx_c2 {d1 d2 : ℝ → ℝ} (h : ∀ z ∈ Icc (-1 : ℝ) 1, HasDerivA
   obtain ⟨q, hq⟩ := antider (P + Polynomial.C (d1 0 - P.eval 0))
   have dq : derivative (derivative q) = p := by rw [hq, Polynomial.derivative_add, Polynomial.derivative_C, add_zero, hP]
   refine ⟨q, fun z hz => ⟨by rw [dq]; exact (hp z hz).le, ?_⟩⟩
-  have conv := convex_Icc (-1 : ℝ) 1
+  have conv : Convex ℝ (Icc (-1 : ℝ) 1) := convex_Icc (-1 : ℝ) 1
   have hd : ∀ x ∈ Icc (-1 : ℝ) 1, HasDerivWithinAt (fun z => (derivative q).eval z - d1 z) (p.eval x - d2 x) (Icc (-1) 1) x := fun x hx => by
     have a := (derivative q).hasDerivAt x
     rw [dq] at a
@@ -94,6 +94,7 @@ lemma approx_c2 {d1 d2 : ℝ → ℝ} (h : ∀ z ∈ Icc (-1 : ℝ) 1, HasDerivA
     _ ≤ ε * 1 := mul_le_mul_of_nonneg_left this hε.le
     _ = ε := mul_one ε
 
+set_option maxHeartbeats 1600000 in
 /-- **Coulomb potential on a sphere**: for every radius `r ≠ s` and `a > 0` -/
 theorem sph_coul {f : E3 → ℂ} (cf : ContDiff ℝ 1 f) (sf : HasCompactSupport f) {r s a : ℝ} (hr : 0 < r) (hs : 0 < s) (h : r ≠ s) (ha : 0 < a) :
     1 / 2 * nw (fun z => (Leg.R r s z)⁻¹) f ≤ a / 2 * (ad f / r ^ 2) + (1 / (2 * a) + 1 / r) * nq f := by
@@ -141,7 +142,11 @@ theorem sph_coul {f : E3 → ℂ} (cf : ContDiff ℝ 1 f) (sf : HasCompactSuppor
         nw (fun z => (1 - z ^ 2) * (derivative (derivative q)).eval z - 2 * z * (derivative q).eval z) f := by
       have e : r ^ 2 * nw (fun z => (D z)⁻¹) f - 2 * r * nq f - 3 * ε * nq f =
           ∫ ω : sphere (0 : E3) 1, (r ^ 2 * ((D (ω.1 2))⁻¹ * ‖f ω.1‖ ^ 2) - 2 * r * ‖f ω.1‖ ^ 2 - 3 * ε * ‖f ω.1‖ ^ 2) ∂sg := by
-        rw [integral_sub ((iv.const_mul _).sub (inq.const_mul _)) (inq.const_mul _), integral_sub (iv.const_mul _) (inq.const_mul _),
+        have I1 : Integrable (fun ω : sphere (0 : E3) 1 => r ^ 2 * ((D (ω.1 2))⁻¹ * ‖f ω.1‖ ^ 2)) sg := iv.const_mul _
+        have I2 : Integrable (fun ω : sphere (0 : E3) 1 => 2 * r * ‖f ω.1‖ ^ 2) sg := inq.const_mul _
+        have I3 : Integrable (fun ω : sphere (0 : E3) 1 => 3 * ε * ‖f ω.1‖ ^ 2) sg := inq.const_mul _
+        have I12 : Integrable (fun ω : sphere (0 : E3) 1 => r ^ 2 * ((D (ω.1 2))⁻¹ * ‖f ω.1‖ ^ 2) - 2 * r * ‖f ω.1‖ ^ 2) sg := I1.sub I2
+        rw [integral_sub I12 I3, integral_sub I1 I2,
           integral_const_mul, integral_const_mul, integral_const_mul]; rfl
       rw [e]
       refine integral_mono (((iv.const_mul _).sub (inq.const_mul _)).sub (inq.const_mul _)) (nw_int c1 cfc) fun ω => ?_
@@ -160,15 +165,16 @@ theorem sph_coul {f : E3 → ℂ} (cf : ContDiff ℝ 1 f) (sf : HasCompactSuppor
         have e1 : (1 - z ^ 2) * (-(r * s) ^ 2 / D z ^ 3) - 2 * z * (-(r * s) / D z) - (r ^ 2 * (D z)⁻¹ - 2 * r) =
             2 * r * (D z - (r - s * z)) / D z + r ^ 2 * (r - s * z) ^ 2 / D z ^ 3 := by
           have : s ^ 2 * (1 - z ^ 2) = D z ^ 2 - (r - s * z) ^ 2 := by rw [p2]; ring
-          field_simp
-          linear_combination (-r ^ 2) * this
+          have hi : D z * (D z)⁻¹ = 1 := mul_inv_cancel₀ p.ne'
+          simp only [div_eq_mul_inv, ← inv_pow]
+          linear_combination (-r ^ 2 * (D z)⁻¹ ^ 3) * this + (-r ^ 2 * (D z)⁻¹ * (D z * (D z)⁻¹ + 1) - 2 * r) * hi
         have e2 : 0 ≤ 2 * r * (D z - (r - s * z)) / D z + r ^ 2 * (r - s * z) ^ 2 / D z ^ 3 :=
           add_nonneg (div_nonneg (mul_nonneg (by positivity) (sub_nonneg.2 b1)) p.le) (by positivity)
         linarith
       have er : (1 - z ^ 2) * d2 z - 2 * z * d1 z - 3 * ε ≤ (1 - z ^ 2) * (derivative (derivative q)).eval z - 2 * z * (derivative q).eval z := by
         have a1 := abs_le.1 q2; have a2 := abs_le.1 q1
-        have t1 : (1 - z ^ 2) * (d2 z - (derivative (derivative q)).eval z) ≤ 1 * ε := mul_le_mul w1 (by linarith) (by
-          by_contra hh; push_neg at hh; nlinarith) (by norm_num) |>.trans le_rfl
+        have t1 : (1 - z ^ 2) * (d2 z - (derivative (derivative q)).eval z) ≤ 1 * ε := (mul_le_mul_of_nonneg_left (show d2 z - (derivative (derivative q)).eval z ≤ ε by linarith) w0).trans
+          (mul_le_mul_of_nonneg_right w1 hε.le)
         have t2 : |2 * z * ((derivative q).eval z - d1 z)| ≤ 2 * ε := by
           rw [abs_mul, abs_mul, abs_two]
           have := mul_le_mul az q1 (abs_nonneg _) zero_le_one
@@ -217,9 +223,13 @@ theorem sph_coul {f : E3 → ℂ} (cf : ContDiff ℝ 1 f) (sf : HasCompactSuppor
         have t3 : t ^ 2 ≤ 1 * ε := by
           rw [← sq_abs, pow_two]
           exact mul_le_mul (t1.trans h1) t1 (abs_nonneg _) zero_le_one
-        nlinarith
+        linarith [t2, t3, (by ring : (d1 z + t) ^ 2 = d1 z ^ 2 + 2 * d1 z * t + t ^ 2),
+          (by ring : (2 * (r * s / |r - s|) + 1) * ε = 2 * (r * s / |r - s|) * ε + 1 * ε)]
       have ce : 0 ≤ (2 * (r * s / |r - s|) + 1) * ε := by positivity
-      nlinarith [mul_le_mul_of_nonneg_left sq w0]
+      calc _ ≤ (1 - z ^ 2) * (d1 z ^ 2 + (2 * (r * s / |r - s|) + 1) * ε) := mul_le_mul_of_nonneg_left sq w0
+        _ = (1 - z ^ 2) * d1 z ^ 2 + (1 - z ^ 2) * ((2 * (r * s / |r - s|) + 1) * ε) := by ring
+        _ ≤ r ^ 2 + 1 * ((2 * (r * s / |r - s|) + 1) * ε) := add_le_add d1s (mul_le_mul_of_nonneg_right w1 ce)
+        _ = _ := by ring
     have := mul_le_mul_of_nonneg_left up (by positivity : 0 ≤ 1 / a)
     linarith
   -- let the error tend to zero

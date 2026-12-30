@@ -138,7 +138,7 @@ lemma Ph_decay : ∃ (C : ℝ) (n : ℕ), 0 ≤ C ∧ (∀ x, (n : ℝ) + 1 ≤ 
     rw [cv_eq', hG, ← integral_const_mul]
     refine norm_integral_le_of_norm_le (ig.const_mul c) (Eventually.of_forall fun t => ?_)
     by_cases ht : g t = 0
-    · rw [ht, smul_zero, norm_zero, norm_zero, mul_zero]
+    · rw [ht]; simp
     · rw [norm_smul, Real.norm_eq_abs]
       exact mul_le_mul_of_nonneg_right (hc t ht) (norm_nonneg _)
   constructor
@@ -190,7 +190,8 @@ lemma en_cut (N : ℕ) : 4 * Real.pi * ∫ x, (cu N x : ℂ) * conj (Ph g x) * g
     ((cu_c1 N).continuous.mul (continuous_finsetSum _ fun α _ => (pd_cont cP α).norm.pow 2)).integrable_of_hasCompactSupport (cu_supp N).mul_right
   have j2 : Integrable fun x => ∑ α, pd (fun x => (cu N x : ℂ)) α x * conj (Ph g x) * pd (Ph g) α x :=
     integrable_finsetSum _ fun α _ => (((pd_cont (cuC_c1 N) α).mul cPc.continuous).mul (pd_cont cP α)).integrable_of_hasCompactSupport (scp α).mul_right.mul_right
-  rw [← integral_complex_ofReal, ← integral_add j1.ofReal j2]
+  have j1' : Integrable fun x => ((cu N x * ∑ α, ‖pd (Ph g) α x‖ ^ 2 : ℝ) : ℂ) := j1.ofReal
+  rw [← integral_complex_ofReal, ← integral_add j1' j2]
   simp only [k]
   rw [Finset.sum_neg_distrib, ← integral_finsetSum _ fun α _ => i2 α, ← integral_neg]
   refine integral_congr_ae (Eventually.of_forall fun x => ?_)
@@ -305,7 +306,7 @@ theorem en_le {ε : ℝ} (hε : 0 < ε) : ∃ N0 : ℕ, ∀ N ≥ N0,
   have low : ∫ x in closedBall (0 : E3) ((N : ℝ) + 1), ∑ α, ‖pd (Ph g) α x‖ ^ 2 ≤ ∫ x, cu N x * ∑ α, ‖pd (Ph g) α x‖ ^ 2 := by
     have : ∫ x in closedBall (0 : E3) ((N : ℝ) + 1), ∑ α, ‖pd (Ph g) α x‖ ^ 2 = ∫ x in closedBall (0 : E3) ((N : ℝ) + 1), cu N x * ∑ α, ‖pd (Ph g) α x‖ ^ 2 :=
       setIntegral_congr_fun measurableSet_closedBall fun x hx => by
-        simp only; rw [cu_one N (mem_closedBall_zero_iff.1 hx), one_mul]
+        rw [cu_one N (mem_closedBall_zero_iff.1 hx), one_mul]
     rw [this]
     exact setIntegral_le_integral j1 (Eventually.of_forall fun x => mul_nonneg (cu_le N x).1 (Finset.sum_nonneg fun _ _ => sq_nonneg _))
   have re := congrArg Complex.re E

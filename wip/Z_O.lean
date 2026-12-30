@@ -236,6 +236,7 @@ lemma M_rec (hr : 0 < r) (hs : r < s) (k : ℕ) :
     rw [eq_div_iff hrs, ← e4]; ring
   rw [e5] at e3
   have e6 : (2 * (k : ℝ) + 3) * (∫ z in (-1 : ℝ)..1, (P (k + 1)).eval z * R r s z) = r * s * (M r s (k + 2) - M r s k) := by linarith
+  have s0 := hr.trans hs
   have e7 : 2 * r * s * (((k : ℝ) + 2) * M r s (k + 2)) = (2 * k + 3) * ((r ^ 2 + s ^ 2) * M r s (k + 1) - ∫ z in (-1 : ℝ)..1, (P (k + 1)).eval z * R r s z) - 2 * r * s * ((k + 1) * M r s k) := by
     rw [e3]; field_simp
   have e8 : 2 * r * s * ((2 * k + 3) * ((r ^ 2 + s ^ 2) / (2 * r * s)) * M r s (k + 1)) = (2 * k + 3) * (r ^ 2 + s ^ 2) * M r s (k + 1) := by field_simp
@@ -272,7 +273,7 @@ lemma M_one (hr : 0 < r) (hs : r < s) : M r s 1 = 2 / 3 * (r / s ^ 2) := by
       simp only [P, eval_X]
       field_simp
       norm_num
-      linear_combination (-3 : ℝ) * q) (int_inv hr hs _)
+      linear_combination (-6 : ℝ) * q) (int_inv hr hs _)
   rw [M, h, r1, r2]; field_simp; ring
 
 /-- **multipole integrals of the Coulomb kernel** -/

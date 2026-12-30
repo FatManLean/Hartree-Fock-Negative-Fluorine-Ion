@@ -86,7 +86,7 @@ lemma sph_poly {N : ℕ} {f : E3 → ℂ} (hf : f ∈ Vn N) (q : Polynomial ℝ)
     intro ω
     have s := sph_sq (sphn ω)
     simp only [xc] at s
-    have s' : ω.1 0 ^ 2 + ω.1 1 ^ 2 + ω.1 2 ^ 2 = 1 := by exact_mod_cast s
+    have s' : ω.1 0 ^ 2 + ω.1 1 ^ 2 + ω.1 2 ^ 2 = 1 := Complex.ofReal_injective (by push_cast; exact s)
     have b : ∀ p, |(conj (f ω.1) * La p f ω.1).re| ≤ ‖f ω.1‖ * ‖La p f ω.1‖ := fun p => by
       refine (Complex.abs_re_le_norm _).trans ?_
       rw [norm_mul, RCLike.norm_conj]

@@ -32,6 +32,15 @@ lemma andl_eq : ∀ (n : ℕ) (f : ℕ → Bool), andl (lst n f) = true → ∀ 
       · exact h0
       · exact andl_eq n (fun i => f (i + 1)) h' i (by omega)
 
+/-- sum of a list -/
+def sN (l : List ℕ) : ℕ := List.rec (motive := fun _ => ℕ) 0 (fun a _ ih => Nat.add a ih) l
+lemma sN_eq : ∀ (n : ℕ) (f : ℕ → ℕ), sN (lst n f) = ∑ i ∈ range n, f i
+  | 0, _ => rfl
+  | n + 1, f => by
+    rw [lst_succ, Finset.sum_range_succ', add_comm]
+    show f 0 + sN (lst n fun i => f (i + 1)) = _
+    rw [sN_eq n]
+
 /-- constants that are used everywhere -/
 structure Kon where
   X : ℕ
@@ -93,11 +102,12 @@ def cellck (c : Cst) (K : Kon) (d : Dat) (U : List (List (List ℕ))) : Bool :=
   let g := zp (fun N e => ia (Int.ofNat (aK K.B1 K.H1 K.H N)) e) r.2.1 d.eG
   let gt := zp (fun N e => ia (Int.ofNat (aK K.B1 K.H1 K.H N)) e) r.2.2.1 d.eGt
   let T := pws K.Y c.n 1
-  Bool.rec (motive := fun _ => Bool) false
+  Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false
     (andl (zp (fun f x => f x) (zp (fun N T e x => rowT K.B K.B1 K.H1 K.H T c.cm N (Int.ofNat c.ln) e (im (Int.ofNat (Nat.mul c.rm c.ld)) x)) r.2.2.2 (tk c.k T)
       |> fun l => zp (fun f e => f e) l d.eH) gt))
     (andl (zp (fun f x => f x) (zp (fun N T e x => rowT K.B K.B1 K.H1 K.H T c.cm N (Int.ofNat c.ld) e (im (Int.ofNat c.ln) x)) r.1 T
-      |> fun l => zp (fun f e => f e) l d.eD) g))
+      |> fun l => zp (fun f e => f e) l d.eD) g)))
+    (Nat.ble (Nat.add (sN (mp (aK K.B1 K.H1 K.H) Qr)) (sN (mp (aK K.B1 K.H1 K.H) Rr))) c.qB)
 
 /-- all sizes fit into the slots -/
 structure Fit (c : Cst) : Prop where

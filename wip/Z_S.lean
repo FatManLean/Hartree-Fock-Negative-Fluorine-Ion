@@ -22,11 +22,10 @@ lemma Im_step (m l : ℕ) (q : Polynomial ℝ) :
   have e : derivative ((1 - Polynomial.X ^ 2) ^ (m + 1) * Pd (m + 1) l * q) =
       (1 - Polynomial.X ^ 2) ^ (m + 1) * (Pd (m + 1) l * derivative q) -
         Polynomial.C ((l * (l + 1) : ℕ) - (m * (m + 1) : ℕ) : ℝ) * ((1 - Polynomial.X ^ 2) ^ m * (Pd m l * q)) := by
-    have d1 : derivative ((1 - Polynomial.X ^ 2 : Polynomial ℝ) ^ (m + 1)) = (m + 1 : ℕ) * (1 - Polynomial.X ^ 2) ^ m * (-(2 * Polynomial.X)) := by
+    have d1 : derivative ((1 - Polynomial.X ^ 2 : Polynomial ℝ) ^ (m + 1)) = ((m + 1 : ℕ) : Polynomial ℝ) * (1 - Polynomial.X ^ 2 : Polynomial ℝ) ^ m * (-(2 * Polynomial.X)) := by
       rw [Polynomial.derivative_pow_succ]
       simp only [Polynomial.derivative_sub, Polynomial.derivative_one, Polynomial.derivative_X_pow, Nat.cast_ofNat, Nat.add_one_sub_one, pow_one, map_ofNat,
         zero_sub, Nat.cast_add, Nat.cast_one, map_add, map_one, Polynomial.C_eq_natCast]
-      push_cast; ring
     rw [Polynomial.derivative_mul, Polynomial.derivative_mul, d1, ← Pd_succ]
     simp only [map_sub, Polynomial.C_eq_natCast, map_natCast]
     push_cast at o ⊢
@@ -114,7 +113,7 @@ theorem Pd_span (m : ℕ) : ∀ (n : ℕ) (q : Polynomial ℝ), q.natDegree ≤ 
         rw [this, ha, div_mul_cancel₀ _ t, sub_self]
     obtain ⟨c, hc⟩ := ih _ hr
     refine ⟨fun k => if k = n + 1 then a else c k, ?_⟩
-    rw [Finset.sum_range_succ, if_pos rfl]
+    rw [Finset.sum_range_succ]; simp only [if_true]
     have : ∑ k ∈ Finset.range (n + 1), Polynomial.C (if k = n + 1 then a else c k) * Pd m (m + k) = ∑ k ∈ Finset.range (n + 1), Polynomial.C (c k) * Pd m (m + k) :=
       Finset.sum_congr rfl fun k hk => by rw [if_neg (by have := Finset.mem_range.1 hk; omega)]
     rw [this, ← hc]; ring

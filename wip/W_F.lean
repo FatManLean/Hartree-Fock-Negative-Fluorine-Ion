@@ -56,7 +56,8 @@ theorem cellck_num (c : Cst) (K : Kon) (d : Dat) {u : ℕ → ℕ → List ℕ} 
     (∀ i < c.n, rowT K.B K.B1 K.H1 K.H (1 * K.Y ^ i) c.cm (∑ j ∈ range c.n, dn c.n c.k K.s2 K.hX Kv P dP M Q F2 i j * Y ^ j) (Int.ofNat c.ld) (eD i)
       (im (Int.ofNat c.ln) (ia (Int.ofNat (G i)) (eG i))) = true) ∧
     (∀ a < c.k, rowT K.B K.B1 K.H1 K.H (1 * K.Y ^ a) c.cm (∑ b ∈ range c.k, hn c.n K.s3 K.hX d.rr Kv Q dR a b * Y ^ b) (Int.ofNat c.ln) (eH a)
-      (im (Int.ofNat (Nat.mul c.rm c.ld)) (ia (Int.ofNat (Gt a)) (eGt a))) = true) := by
+      (im (Int.ofNat (Nat.mul c.rm c.ld)) (ia (Int.ofNat (Gt a)) (eGt a))) = true) ∧
+    ∑ i ∈ range c.n, aK K.B1 K.H1 K.H (∑ a ∈ range c.k, Q i a * Y ^ a) + ∑ b ∈ range c.k, aK K.B1 K.H1 K.H (∑ a ∈ range c.k, R b a * Y ^ a) ≤ c.qB := by
   intro P dP Y Q dQ R dR G Gt
   have N1 : c.n + c.k = c.n + c.k := rfl
   -- full matrices
@@ -96,12 +97,13 @@ theorem cellck_num (c : Cst) (K : Kon) (d : Dat) {u : ℕ → ℕ → List ℕ} 
     rw [← rGt_eq (n := c.n) (k := c.k) K.s2 K.hX Y Kv P Q dQ R F1 (fun i _ j _ => sy_symm _ _ _) (fun i _ j _ => sy_symm _ _ _) ha, rG, zp_eq]
   have e4 : ∀ a, rH K.s3 K.hX (∑ b ∈ range c.k, dR a b * Y ^ b) d.rr (lst c.n Kv) (lst c.n fun l => Q l a) (lst c.n fun i => ∑ a ∈ range c.k, Q i a * Y ^ a) =
       ∑ b ∈ range c.k, hn c.n K.s3 K.hX d.rr Kv Q dR a b * Y ^ b := fun a => rH_eq _ _ _ _ _ _ _ _
+  obtain ⟨ck, cQ⟩ := brec_and ck
   obtain ⟨cH, cD⟩ := brec_and ck
   obtain ⟨m, hm⟩ : ∃ m, c.n = c.k + m := ⟨c.n - c.k, by omega⟩
   have pk : tk c.k (pws K.Y c.n 1) = lst c.k fun i => 1 * K.Y ^ i := by rw [pws_eq, hm]; exact tk_eq _ _ _
   rw [pws_eq, zp_eq, zp_eq, zp_eq] at cD
   rw [pk, zp_eq, zp_eq, zp_eq] at cH
-  constructor
+  refine ⟨?_, ?_, by simp only [sN_eq] at cQ; exact Nat.le_of_ble_eq_true cQ⟩
   · intro i hi
     have t := andl_eq _ _ cD i hi
     rw [← e1 i]
