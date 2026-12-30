@@ -29,13 +29,15 @@ lemma blocks {α β : Type} (n k : ℕ) (S : ℕ → ℕ → α) (f g : List α 
   · rw [dp_eq, mp_eq]; exact lst_congr h4
 
 /-- meaning of the given functions, as numbers -/
-structure Dat.Is (d : Dat) (n k : ℕ) (Y : ℤ) (Kv : ℕ → ℤ) (M F1 F2 : ℕ → ℕ → ℤ) (eD eG eGt eH : ℕ → ℤ) : Prop where
+structure Dat.Is (d : Dat) (n k : ℕ) (Y : ℤ) (Kv : ℕ → ℤ) (M F1 F2 N : ℕ → ℕ → ℤ) (eD eG eGt eH : ℕ → ℤ) : Prop where
   Kv : d.Kv = lst n Kv
   Mr : d.Mr = lst n fun i => ∑ j ∈ range n, M i j * Y ^ j
   F1r : d.F1r = lst k fun a => ∑ j ∈ range n, F1 a j * Y ^ j
   F2r : d.F2r = lst k fun a => ∑ j ∈ range n, F2 a j * Y ^ j
   F1t : d.F1t = lst n fun i => lst k fun b => F1 b i
   F2t : d.F2t = lst n fun i => lst k fun a => F2 a i
+  Nr : d.Nr = lst n fun i => ∑ a ∈ range k, N i a * Y ^ a
+  Nt : d.Nt = lst k fun a => ∑ i ∈ range n, N i a * Y ^ i
   eD : d.eD = lst n eD
   eG : d.eG = lst n eG
   eGt : d.eGt = lst k eGt
@@ -48,11 +50,11 @@ lemma brec_and {a b : Bool} (h : Bool.rec (motive := fun _ => Bool) false a b = 
 
 /-- what the test computes -/
 theorem cellck_num (c : Cst) (K : Kon) (d : Dat) {u : ℕ → ℕ → List ℕ} {U : List (List (List ℕ))} (hU : U = lst (c.n + c.k) fun i => lst (c.n + c.k - i) fun j => u i (i + j))
-    (hkn : c.k ≤ c.n) {Kv : ℕ → ℤ} {M F1 F2 : ℕ → ℕ → ℤ} {eD eG eGt eH : ℕ → ℤ} (hd : d.Is c.n c.k (Int.ofNat K.Y) Kv M F1 F2 eD eG eGt eH) (ck : cellck c K d U = true) :
+    (hkn : c.k ≤ c.n) {Kv : ℕ → ℤ} {M F1 F2 N : ℕ → ℕ → ℤ} {eD eG eGt eH : ℕ → ℤ} (hd : d.Is c.n c.k (Int.ofNat K.Y) Kv M F1 F2 N eD eG eGt eH) (ck : cellck c K d U = true) :
     let P := sy fun i j => eV K.X K.bv (u i j); let dP := sy fun i j => PK.eD K.X K.bd (u i j); let Y : ℤ := Int.ofNat K.Y
     let Q := fun i a => P i (c.n + a); let dQ := fun i a => dP i (c.n + a); let R := fun a b => P (c.n + a) (c.n + b); let dR := fun a b => dP (c.n + a) (c.n + b)
-    let G := fun i => aK K.B1 K.H1 K.H (∑ a ∈ range c.k, gn c.n c.k K.s2 K.hX Kv P Q dQ R F1 i a * Y ^ a)
-    let Gt := fun a => aK K.B1 K.H1 K.H (∑ i ∈ range c.n, gn c.n c.k K.s2 K.hX Kv P Q dQ R F1 i a * Y ^ i)
+    let G := fun i => aK K.B1 K.H1 K.H (∑ a ∈ range c.k, gn c.n c.k K.s2 K.hX Kv P Q dQ R F1 N i a * Y ^ a)
+    let Gt := fun a => aK K.B1 K.H1 K.H (∑ i ∈ range c.n, gn c.n c.k K.s2 K.hX Kv P Q dQ R F1 N i a * Y ^ i)
     (∀ i < c.n, rowT K.B K.B1 K.H1 K.H (1 * K.Y ^ i) c.cm (∑ j ∈ range c.n, dn c.n c.k K.s2 K.hX Kv P dP M Q F2 i j * Y ^ j) (Int.ofNat c.ld) (eD i)
       (im (Int.ofNat c.ln) (ia (Int.ofNat (G i)) (eG i))) = true) ∧
     (∀ a < c.k, rowT K.B K.B1 K.H1 K.H (1 * K.Y ^ a) c.cm (∑ b ∈ range c.k, hn c.n K.s3 K.hX d.rr Kv Q dR a b * Y ^ b) (Int.ofNat c.ln) (eH a)
@@ -82,19 +84,19 @@ theorem cellck_num (c : Cst) (K : Kon) (d : Dat) {u : ℕ → ℕ → List ℕ} 
   have qt : ∀ a j, P (c.n + a) j = Q j a := fun a j => sy_symm _ _ _
   have dqt : ∀ a j, dP (c.n + a) j = dQ j a := fun a j => sy_symm _ _ _
   simp only [qt, dqt] at ck
-  simp only [rows, hd.Kv, hd.Mr, hd.F1r, hd.F2r, hd.F1t, hd.F2t, hd.eD, hd.eG, hd.eGt, hd.eH, zp_eq, mp_eq] at ck
+  simp only [rows, hd.Kv, hd.Mr, hd.F1r, hd.F2r, hd.F1t, hd.F2t, hd.Nr, hd.Nt, hd.eD, hd.eG, hd.eGt, hd.eH, zp_eq, mp_eq] at ck
   -- the rows
   have e1 : ∀ i, ia (dt (lst c.k (Q i)) (lst c.k fun a => ∑ j ∈ range c.n, F2 a j * Y ^ j) (dt (lst c.k fun a => F2 a i) (lst c.k fun a => ∑ j ∈ range c.n, Q j a * Y ^ j)
       (ia (∑ j ∈ range c.n, M i j * Y ^ j) (im K.s2 (ia (∑ j ∈ range c.n, P i j * Y ^ j) (im K.hX (∑ j ∈ range c.n, dP i j * Y ^ j)))))))
       (ineg (dt (lst c.n fun l => im (Kv l) (P i l)) (lst c.n fun i => ∑ j ∈ range c.n, P i j * Y ^ j) (Int.ofNat 0))) =
       ∑ j ∈ range c.n, dn c.n c.k K.s2 K.hX Kv P dP M Q F2 i j * Y ^ j := fun i => by
     rw [← rD_eq, rD, zp_eq]
-  have e2 : ∀ i, ia (dt (lst c.k fun b => F1 b i) (lst c.k fun a => ∑ b ∈ range c.k, R a b * Y ^ b) (im K.s2 (ia (∑ a ∈ range c.k, Q i a * Y ^ a) (im K.hX (∑ a ∈ range c.k, dQ i a * Y ^ a)))))
-      (ineg (dt (lst c.n fun l => im (Kv l) (P i l)) (lst c.n fun i => ∑ a ∈ range c.k, Q i a * Y ^ a) (Int.ofNat 0))) = ∑ a ∈ range c.k, gn c.n c.k K.s2 K.hX Kv P Q dQ R F1 i a * Y ^ a := fun i => by
+  have e2 : ∀ i, ia (dt (lst c.k fun b => F1 b i) (lst c.k fun a => ∑ b ∈ range c.k, R a b * Y ^ b) (ia (∑ a ∈ range c.k, N i a * Y ^ a) (im K.s2 (ia (∑ a ∈ range c.k, Q i a * Y ^ a) (im K.hX (∑ a ∈ range c.k, dQ i a * Y ^ a))))))
+      (ineg (dt (lst c.n fun l => im (Kv l) (P i l)) (lst c.n fun i => ∑ a ∈ range c.k, Q i a * Y ^ a) (Int.ofNat 0))) = ∑ a ∈ range c.k, gn c.n c.k K.s2 K.hX Kv P Q dQ R F1 N i a * Y ^ a := fun i => by
     rw [← rG_eq, rG, zp_eq]
-  have e3 : ∀ a < c.k, ia (dt (lst c.k (R a)) (lst c.k fun a => ∑ j ∈ range c.n, F1 a j * Y ^ j) (im K.s2 (ia (∑ j ∈ range c.n, Q j a * Y ^ j) (im K.hX (∑ j ∈ range c.n, dQ j a * Y ^ j)))))
-      (ineg (dt (lst c.n fun l => im (Kv l) (Q l a)) (lst c.n fun i => ∑ j ∈ range c.n, P i j * Y ^ j) (Int.ofNat 0))) = ∑ i ∈ range c.n, gn c.n c.k K.s2 K.hX Kv P Q dQ R F1 i a * Y ^ i := fun a ha => by
-    rw [← rGt_eq (n := c.n) (k := c.k) K.s2 K.hX Y Kv P Q dQ R F1 (fun i _ j _ => sy_symm _ _ _) (fun i _ j _ => sy_symm _ _ _) ha, rG, zp_eq]
+  have e3 : ∀ a < c.k, ia (dt (lst c.k (R a)) (lst c.k fun a => ∑ j ∈ range c.n, F1 a j * Y ^ j) (ia (∑ j ∈ range c.n, N j a * Y ^ j) (im K.s2 (ia (∑ j ∈ range c.n, Q j a * Y ^ j) (im K.hX (∑ j ∈ range c.n, dQ j a * Y ^ j))))))
+      (ineg (dt (lst c.n fun l => im (Kv l) (Q l a)) (lst c.n fun i => ∑ j ∈ range c.n, P i j * Y ^ j) (Int.ofNat 0))) = ∑ i ∈ range c.n, gn c.n c.k K.s2 K.hX Kv P Q dQ R F1 N i a * Y ^ i := fun a ha => by
+    rw [← rGt_eq (n := c.n) (k := c.k) K.s2 K.hX Y Kv P Q dQ R F1 N (fun i _ j _ => sy_symm _ _ _) (fun i _ j _ => sy_symm _ _ _) ha, rG, zp_eq]
   have e4 : ∀ a, rH K.s3 K.hX (∑ b ∈ range c.k, dR a b * Y ^ b) d.rr (lst c.n Kv) (lst c.n fun l => Q l a) (lst c.n fun i => ∑ a ∈ range c.k, Q i a * Y ^ a) =
       ∑ b ∈ range c.k, hn c.n K.s3 K.hX d.rr Kv Q dR a b * Y ^ b := fun a => rH_eq _ _ _ _ _ _ _ _
   obtain ⟨ck, cQ⟩ := brec_and ck
@@ -108,14 +110,14 @@ theorem cellck_num (c : Cst) (K : Kon) (d : Dat) {u : ℕ → ℕ → List ℕ} 
     have t := andl_eq _ _ cD i hi
     rw [← e1 i]
     show rowT K.B K.B1 K.H1 K.H (1 * K.Y ^ i) c.cm _ (Int.ofNat c.ld) (eD i)
-      (im (Int.ofNat c.ln) (ia (Int.ofNat (aK K.B1 K.H1 K.H (∑ a ∈ range c.k, gn c.n c.k K.s2 K.hX Kv P Q dQ R F1 i a * Y ^ a))) (eG i))) = true
+      (im (Int.ofNat c.ln) (ia (Int.ofNat (aK K.B1 K.H1 K.H (∑ a ∈ range c.k, gn c.n c.k K.s2 K.hX Kv P Q dQ R F1 N i a * Y ^ a))) (eG i))) = true
     rw [← e2 i]
     exact t
   · intro a ha
     have t := andl_eq _ _ cH a ha
     rw [← e4 a]
     show rowT K.B K.B1 K.H1 K.H (1 * K.Y ^ a) c.cm _ (Int.ofNat c.ln) (eH a)
-      (im (Int.ofNat (Nat.mul c.rm c.ld)) (ia (Int.ofNat (aK K.B1 K.H1 K.H (∑ i ∈ range c.n, gn c.n c.k K.s2 K.hX Kv P Q dQ R F1 i a * Y ^ i))) (eGt a))) = true
+      (im (Int.ofNat (Nat.mul c.rm c.ld)) (ia (Int.ofNat (aK K.B1 K.H1 K.H (∑ i ∈ range c.n, gn c.n c.k K.s2 K.hX Kv P Q dQ R F1 N i a * Y ^ i))) (eGt a))) = true
     rw [← e3 a ha]
     exact t
 

@@ -32,23 +32,23 @@ lemma rD_eq (s2 hX Y : ℤ) (Kv : ℕ → ℤ) (P dP M Q F2 : ℕ → ℕ → �
   rw [Finset.sum_add_distrib]; ring
 
 /-- numbers of the mixed block, rows over the accumulators and rows over the states -/
-def gn (n k : ℕ) (s2 hX : ℤ) (Kv : ℕ → ℤ) (P : ℕ → ℕ → ℤ) (Q dQ : ℕ → ℕ → ℤ) (R F1 : ℕ → ℕ → ℤ) (i a : ℕ) : ℤ :=
-  s2 * (Q i a + hX * dQ i a) + ∑ b ∈ range k, F1 b i * R b a - ∑ l ∈ range n, Kv l * P i l * Q l a
-def rG (l1 : List ℤ) (s2 hX qr dqr : ℤ) (Kv p Qr Rr : List ℤ) : ℤ :=
-  ia (dt l1 Rr (im s2 (ia qr (im hX dqr)))) (ineg (dt (zp im Kv p) Qr (Int.ofNat 0)))
+def gn (n k : ℕ) (s2 hX : ℤ) (Kv : ℕ → ℤ) (P : ℕ → ℕ → ℤ) (Q dQ : ℕ → ℕ → ℤ) (R F1 N : ℕ → ℕ → ℤ) (i a : ℕ) : ℤ :=
+  N i a + s2 * (Q i a + hX * dQ i a) + ∑ b ∈ range k, F1 b i * R b a - ∑ l ∈ range n, Kv l * P i l * Q l a
+def rG (l1 : List ℤ) (s2 hX qr dqr nr : ℤ) (Kv p Qr Rr : List ℤ) : ℤ :=
+  ia (dt l1 Rr (ia nr (im s2 (ia qr (im hX dqr))))) (ineg (dt (zp im Kv p) Qr (Int.ofNat 0)))
 
-lemma rG_eq (s2 hX Y : ℤ) (Kv : ℕ → ℤ) (P Q dQ R F1 : ℕ → ℕ → ℤ) (i : ℕ) :
-    rG (lst k fun b => F1 b i) s2 hX (∑ a ∈ range k, Q i a * Y ^ a) (∑ a ∈ range k, dQ i a * Y ^ a) (lst n Kv) (lst n fun l => P i l)
-      (lst n fun l => ∑ a ∈ range k, Q l a * Y ^ a) (lst k fun b => ∑ a ∈ range k, R b a * Y ^ a) = ∑ a ∈ range k, gn n k s2 hX Kv P Q dQ R F1 i a * Y ^ a := by
+lemma rG_eq (s2 hX Y : ℤ) (Kv : ℕ → ℤ) (P Q dQ R F1 N : ℕ → ℕ → ℤ) (i : ℕ) :
+    rG (lst k fun b => F1 b i) s2 hX (∑ a ∈ range k, Q i a * Y ^ a) (∑ a ∈ range k, dQ i a * Y ^ a) (∑ a ∈ range k, N i a * Y ^ a) (lst n Kv) (lst n fun l => P i l)
+      (lst n fun l => ∑ a ∈ range k, Q l a * Y ^ a) (lst k fun b => ∑ a ∈ range k, R b a * Y ^ a) = ∑ a ∈ range k, gn n k s2 hX Kv P Q dQ R F1 N i a * Y ^ a := by
   rw [rG, zp_eq, dt_eq, dt_eq]
   simp only [ia_eq, im_eq, ineg_eq]
   rw [swap_sum k k, swap_sum k n]
   simp only [gn, Finset.mul_sum (s := range k), ← Finset.sum_add_distrib, Int.ofNat_eq_natCast, Nat.cast_zero, zero_add, ← sub_eq_add_neg, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun j _ => by ring
 
-lemma rGt_eq (s2 hX Y : ℤ) (Kv : ℕ → ℤ) (P Q dQ R F1 : ℕ → ℕ → ℤ) (sP : ∀ i < n, ∀ j < n, P i j = P j i) (sR : ∀ i < k, ∀ j < k, R i j = R j i) {a : ℕ} (ha : a < k) :
-    rG (lst k fun b => R a b) s2 hX (∑ i ∈ range n, Q i a * Y ^ i) (∑ i ∈ range n, dQ i a * Y ^ i) (lst n Kv) (lst n fun l => Q l a)
-      (lst n fun l => ∑ i ∈ range n, P l i * Y ^ i) (lst k fun b => ∑ i ∈ range n, F1 b i * Y ^ i) = ∑ i ∈ range n, gn n k s2 hX Kv P Q dQ R F1 i a * Y ^ i := by
+lemma rGt_eq (s2 hX Y : ℤ) (Kv : ℕ → ℤ) (P Q dQ R F1 N : ℕ → ℕ → ℤ) (sP : ∀ i < n, ∀ j < n, P i j = P j i) (sR : ∀ i < k, ∀ j < k, R i j = R j i) {a : ℕ} (ha : a < k) :
+    rG (lst k fun b => R a b) s2 hX (∑ i ∈ range n, Q i a * Y ^ i) (∑ i ∈ range n, dQ i a * Y ^ i) (∑ i ∈ range n, N i a * Y ^ i) (lst n Kv) (lst n fun l => Q l a)
+      (lst n fun l => ∑ i ∈ range n, P l i * Y ^ i) (lst k fun b => ∑ i ∈ range n, F1 b i * Y ^ i) = ∑ i ∈ range n, gn n k s2 hX Kv P Q dQ R F1 N i a * Y ^ i := by
   rw [rG, zp_eq, dt_eq, dt_eq]
   simp only [ia_eq, im_eq, ineg_eq]
   rw [swap_sum n k, swap_sum n n]
@@ -79,10 +79,10 @@ def dP' (n k : ℕ) (s2 h : ℤ) (Kv : ℕ → ℤ) (P dP M : ℕ → ℕ → Q)
   C s2 * (P i j + (C h + X 1 ^ 1) * dP i j) + M i j + ∑ a ∈ range k, (Q' i a * F2 a j + F2 a i * Q' j a) - ∑ l ∈ range n, C (Kv l) * P i l * P l j
 
 /-- degrees and norms of the first block -/
-lemma dn_good {R : Lay} {D1 D2 : Fin 4 → ℕ} {s2 h : ℤ} {Kv : ℕ → ℤ} {P dP M Q' F2 : ℕ → ℕ → Q} {nP ndP nM nQ nF : ℕ → ℕ → ℤ} {K0 Kd Km Kf Kc : ℕ}
+lemma dn_good {R : Lay} {D1 D2 DF : Fin 4 → ℕ} {s2 h : ℤ} {Kv : ℕ → ℤ} {P dP M Q' F2 : ℕ → ℕ → Q} {nP ndP nM nQ nF : ℕ → ℕ → ℤ} {K0 Kd Km Kf Kc : ℕ}
     (hP : ∀ i < n, ∀ j < n, Good R (P i j) (nP i j) D1 K0) (hd : ∀ i < n, ∀ j < n, Good R (dP i j) (ndP i j) D1 Kd) (hM : ∀ i < n, ∀ j < n, Good R (M i j) (nM i j) D2 Km)
-    (hQ : ∀ i < n, ∀ a < k, Good R (Q' i a) (nQ i a) D1 K0) (hF : ∀ a < k, ∀ j < n, Good R (F2 a j) (nF a j) D1 Kf) (hK : ∀ l < n, (Kv l).natAbs ≤ Kc)
-    (h1 : ∀ i, D1 i + D1 i ≤ D2 i) (h2 : ∀ i, (Pi.single 1 1 : Fin 4 → ℕ) i + D1 i ≤ D2 i) {i j : ℕ} (hi : i < n) (hj : j < n) :
+    (hQ : ∀ i < n, ∀ a < k, Good R (Q' i a) (nQ i a) D1 K0) (hF : ∀ a < k, ∀ j < n, Good R (F2 a j) (nF a j) DF Kf) (hK : ∀ l < n, (Kv l).natAbs ≤ Kc)
+    (h1 : ∀ i, D1 i + D1 i ≤ D2 i) (h2 : ∀ i, (Pi.single 1 1 : Fin 4 → ℕ) i + D1 i ≤ D2 i) (h3 : ∀ i, D1 i + DF i ≤ D2 i) {i j : ℕ} (hi : i < n) (hj : j < n) :
     Good R (dP' n k s2 h Kv P dP M Q' F2 i j) (dn n k s2 (h + 2 ^ (R.w * R.st 1 * 1)) Kv nP ndP nM nQ nF i j) D2
       (s2.natAbs * (K0 + (h.natAbs + 1) * Kd) + Km + k * (K0 * Kf + Kf * K0) + n * (Kc * K0 * K0)) := by
   have hD : ∀ i, D1 i ≤ D2 i := fun i => (Nat.le_add_left _ _).trans (h1 i)
@@ -93,7 +93,7 @@ lemma dn_good {R : Lay} {D1 D2 : Fin 4 → ℕ} {s2 h : ℤ} {Kv : ℕ → ℤ} 
     have := Good.sum (R := R) (D := D2) (range k) (P := fun a => Q' i a * F2 a j + F2 a i * Q' j a) (N := fun a => nQ i a * nF a j + nF a i * nQ j a) (K := fun _ => K0 * Kf + Kf * K0)
       fun a ha => by
         have ha' := Finset.mem_range.1 ha
-        exact (((hQ i hi a ha').mul (hF a ha' j hj)).mono h1 le_rfl).add' (((hF a ha' i hi).mul (hQ j hj a ha')).mono h1 le_rfl)
+        exact (((hQ i hi a ha').mul (hF a ha' j hj)).mono h3 le_rfl).add' (((hF a ha' i hi).mul (hQ j hj a ha')).mono (fun i => (add_comm _ _).trans_le (h3 i)) le_rfl)
     simpa using this
   have a4 : Good R (∑ l ∈ range n, C (Kv l) * P i l * P l j) (∑ l ∈ range n, Kv l * nP i l * nP l j) D2 (n * (Kc * K0 * K0)) := by
     have := Good.sum (R := R) (D := D2) (range n) (P := fun l => C (Kv l) * P i l * P l j) (N := fun l => Kv l * nP i l * nP l j) (K := fun _ => Kc * K0 * K0)

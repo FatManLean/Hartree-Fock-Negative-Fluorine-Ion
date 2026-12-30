@@ -63,8 +63,8 @@ structure Kon.OK (c : Cst) (K : Kon) : Prop where
   H1 : K.H1 = 2 ^ (c.w - 1)
   H : K.H * (2 ^ c.w - 1) = 2 ^ (c.w - 1) * (2 ^ (c.w * c.R.size) - 1)
   hX : K.hX = (c.h : ℤ) + 2 ^ (c.w * c.De)
-  s2 : K.s2 = 2 ^ c.s
-  s3 : K.s3 = 2 ^ (2 * c.s)
+  s2 : K.s2 = 2 ^ (c.s + c.e)
+  s3 : K.s3 = 2 ^ (2 * c.s + c.e)
   bv : K.bv = -∑ a ∈ range (c.p + 1), (rep c.w (2 ^ c.b) (c.q + 1) : ℤ) * 2 ^ (c.w * c.De * a)
   bd : K.bd = -∑ a ∈ range c.p, ((a : ℤ) + 1) * (rep c.w (2 ^ c.b) (c.q + 1) : ℤ) * 2 ^ (c.w * c.De * a)
 
@@ -76,6 +76,8 @@ structure Dat where
   F2r : List ℤ
   F1t : List (List ℤ)
   F2t : List (List ℤ)
+  Nr : List ℤ
+  Nt : List ℤ
   rr : ℤ
   eD : List ℤ
   eG : List ℤ
@@ -86,8 +88,8 @@ structure Dat where
 def rows (c : Cst) (K : Kon) (d : Dat) (P Q Qt R : List (List ℤ)) (Pr Qr Qtr Rr dPr dQr dQtr dRr : List ℤ) : List ℤ × List ℤ × List ℤ × List ℤ :=
   (zp (fun p acc => ia acc (ineg (dt (zp im d.Kv p) Pr (Int.ofNat 0)))) P (zp (fun l acc => dt l d.F2r acc) Q (zp (fun l acc => dt l Qtr acc) d.F2t
      (zp (fun m a => ia m (im K.s2 a)) d.Mr (zp (fun a b => ia a (im K.hX b)) Pr dPr)))),
-   zp (fun p acc => ia acc (ineg (dt (zp im d.Kv p) Qr (Int.ofNat 0)))) P (zp (fun l acc => dt l Rr acc) d.F1t (mp (im K.s2) (zp (fun a b => ia a (im K.hX b)) Qr dQr))),
-   zp (fun p acc => ia acc (ineg (dt (zp im d.Kv p) Pr (Int.ofNat 0)))) Qt (zp (fun l acc => dt l d.F1r acc) R (mp (im K.s2) (zp (fun a b => ia a (im K.hX b)) Qtr dQtr))),
+   zp (fun p acc => ia acc (ineg (dt (zp im d.Kv p) Qr (Int.ofNat 0)))) P (zp (fun l acc => dt l Rr acc) d.F1t (zp (fun m a => ia m (im K.s2 a)) d.Nr (zp (fun a b => ia a (im K.hX b)) Qr dQr))),
+   zp (fun p acc => ia acc (ineg (dt (zp im d.Kv p) Pr (Int.ofNat 0)))) Qt (zp (fun l acc => dt l d.F1r acc) R (zp (fun m a => ia m (im K.s2 a)) d.Nt (zp (fun a b => ia a (im K.hX b)) Qtr dQtr))),
    zp (fun q a => rH K.s3 K.hX a d.rr d.Kv q Qr) Qt dRr)
 
 /-- **the cell test** -/
@@ -120,7 +122,7 @@ structure Fit (c : Cst) : Prop where
   Dx : c.p + c.p + 1 < c.Dx
   ln : 0 < c.ln
   ld : 0 < c.ld
-  KD : c.n * (2 ^ c.s * (c.K0 + (c.h + 1) * c.Kd) + c.Km + c.k * (c.K0 * c.Kf + c.Kf * c.K0) + c.n * (2 * c.K0 * c.K0)) + c.cm < 2 ^ (c.w - 1)
-  KH : c.k * (2 ^ (2 * c.s) * ((c.h + 1) * c.Kd) + c.n * (c.Kr * (2 * c.K0) * c.K0)) + c.cm < 2 ^ (c.w - 1)
+  KD : c.n * (2 ^ (c.s + c.e) * (c.K0 + (c.h + 1) * c.Kd) + (c.Km + c.Kn) + c.k * (c.K0 * c.Kf + c.Kf * c.K0) + c.n * (c.kb * c.K0 * c.K0)) + c.cm < 2 ^ (c.w - 1)
+  KH : c.k * (2 ^ (2 * c.s + c.e) * ((c.h + 1) * c.Kd) + c.n * (c.Kr * (c.kb * c.K0) * c.K0)) + c.cm < 2 ^ (c.w - 1)
 
 end PK

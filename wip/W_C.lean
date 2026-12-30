@@ -7,22 +7,22 @@ namespace PK
 
 variable {n k : ℕ}
 
-def gP' (n k : ℕ) (s2 h : ℤ) (Kv : ℕ → ℤ) (P Q' dQ : ℕ → ℕ → Q) (R' F1 : ℕ → ℕ → Q) (i a : ℕ) : Q :=
-  C s2 * (Q' i a + (C h + X 1 ^ 1) * dQ i a) + ∑ b ∈ range k, F1 b i * R' b a - ∑ l ∈ range n, C (Kv l) * P i l * Q' l a
+def gP' (n k : ℕ) (s2 h : ℤ) (Kv : ℕ → ℤ) (P Q' dQ : ℕ → ℕ → Q) (R' F1 N : ℕ → ℕ → Q) (i a : ℕ) : Q :=
+  N i a + C s2 * (Q' i a + (C h + X 1 ^ 1) * dQ i a) + ∑ b ∈ range k, F1 b i * R' b a - ∑ l ∈ range n, C (Kv l) * P i l * Q' l a
 
-lemma gn_good {R : Lay} {D1 D2 : Fin 4 → ℕ} {s2 h : ℤ} {Kv : ℕ → ℤ} {P Q' dQ R' F1 : ℕ → ℕ → Q} {nP nQ ndQ nR nF : ℕ → ℕ → ℤ} {K0 Kd Kf Kc : ℕ}
+lemma gn_good {R : Lay} {D1 D2 DF : Fin 4 → ℕ} {s2 h : ℤ} {Kv : ℕ → ℤ} {P Q' dQ R' F1 N : ℕ → ℕ → Q} {nP nQ ndQ nR nF nN : ℕ → ℕ → ℤ} {K0 Kd Kf Kc Kn : ℕ}
     (hP : ∀ i < n, ∀ j < n, Good R (P i j) (nP i j) D1 K0) (hQ : ∀ i < n, ∀ a < k, Good R (Q' i a) (nQ i a) D1 K0) (hd : ∀ i < n, ∀ a < k, Good R (dQ i a) (ndQ i a) D1 Kd)
-    (hR : ∀ a < k, ∀ b < k, Good R (R' a b) (nR a b) D1 K0) (hF : ∀ a < k, ∀ j < n, Good R (F1 a j) (nF a j) D1 Kf) (hK : ∀ l < n, (Kv l).natAbs ≤ Kc)
-    (h1 : ∀ i, D1 i + D1 i ≤ D2 i) (h2 : ∀ i, (Pi.single 1 1 : Fin 4 → ℕ) i + D1 i ≤ D2 i) {i a : ℕ} (hi : i < n) (ha : a < k) :
-    Good R (gP' n k s2 h Kv P Q' dQ R' F1 i a) (gn n k s2 (h + 2 ^ (R.w * R.st 1 * 1)) Kv nP nQ ndQ nR nF i a) D2
-      (s2.natAbs * (K0 + (h.natAbs + 1) * Kd) + k * (Kf * K0) + n * (Kc * K0 * K0)) := by
+    (hR : ∀ a < k, ∀ b < k, Good R (R' a b) (nR a b) D1 K0) (hF : ∀ a < k, ∀ j < n, Good R (F1 a j) (nF a j) DF Kf) (hN : ∀ i < n, ∀ a < k, Good R (N i a) (nN i a) D2 Kn) (hK : ∀ l < n, (Kv l).natAbs ≤ Kc)
+    (h1 : ∀ i, D1 i + D1 i ≤ D2 i) (h2 : ∀ i, (Pi.single 1 1 : Fin 4 → ℕ) i + D1 i ≤ D2 i) (h3 : ∀ i, D1 i + DF i ≤ D2 i) {i a : ℕ} (hi : i < n) (ha : a < k) :
+    Good R (gP' n k s2 h Kv P Q' dQ R' F1 N i a) (gn n k s2 (h + 2 ^ (R.w * R.st 1 * 1)) Kv nP nQ ndQ nR nF nN i a) D2
+      (Kn + s2.natAbs * (K0 + (h.natAbs + 1) * Kd) + k * (Kf * K0) + n * (Kc * K0 * K0)) := by
   have hD : ∀ i, D1 i ≤ D2 i := fun i => (Nat.le_add_left _ _).trans (h1 i)
   have a1 : Good R (C s2 * (Q' i a + (C h + X 1 ^ 1) * dQ i a)) (s2 * (nQ i a + (h + 2 ^ (R.w * R.st 1 * 1)) * ndQ i a)) D2 (s2.natAbs * (K0 + (h.natAbs + 1) * Kd)) := by
     refine (((hQ i hi a ha).mono hD le_rfl).add' ?_).smul s2
     refine ((((Good.const R h).mono (fun i => Nat.zero_le _) le_rfl).add' (Good.varpow R 1 1)).mul (hd i hi a ha)).mono h2 le_rfl
   have a3 : Good R (∑ b ∈ range k, F1 b i * R' b a) (∑ b ∈ range k, nF b i * nR b a) D2 (k * (Kf * K0)) := by
     have := Good.sum (R := R) (D := D2) (range k) (P := fun b => F1 b i * R' b a) (N := fun b => nF b i * nR b a) (K := fun _ => Kf * K0)
-      fun b hb => ((hF b (Finset.mem_range.1 hb) i hi).mul (hR b (Finset.mem_range.1 hb) a ha)).mono h1 le_rfl
+      fun b hb => ((hF b (Finset.mem_range.1 hb) i hi).mul (hR b (Finset.mem_range.1 hb) a ha)).mono (fun i => (add_comm _ _).trans_le (h3 i)) le_rfl
     simpa using this
   have a4 : Good R (∑ l ∈ range n, C (Kv l) * P i l * Q' l a) (∑ l ∈ range n, Kv l * nP i l * nQ l a) D2 (n * (Kc * K0 * K0)) := by
     have := Good.sum (R := R) (D := D2) (range n) (P := fun l => C (Kv l) * P i l * Q' l a) (N := fun l => Kv l * nP i l * nQ l a) (K := fun _ => Kc * K0 * K0)
@@ -30,7 +30,7 @@ lemma gn_good {R : Lay} {D1 D2 : Fin 4 → ℕ} {s2 h : ℤ} {Kv : ℕ → ℤ} 
         have hl' := Finset.mem_range.1 hl
         exact (((hP i hi l hl').smul (Kv l)).mul (hQ l hl' a ha)).mono h1 (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (hK l hl')))
     simpa using this
-  exact (a1.add' a3).sub' a4
+  exact (((hN i hi a ha).add' a1).add' a3).sub' a4
 
 def hP' (n : ℕ) (s3 h : ℤ) (rr : Q) (Kv : ℕ → ℤ) (Q' dR : ℕ → ℕ → Q) (a b : ℕ) : Q :=
   C s3 * ((C h + X 1 ^ 1) * dR a b) - ∑ l ∈ range n, rr * (C (Kv l) * Q' l a) * Q' l b

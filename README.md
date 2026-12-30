@@ -1,6 +1,6 @@
 # Does Hartree-Fock theory bind any negative atomic ion? (F⁻)
 
-**Status, December 25, 2026: not solved.** This is a record of work in progress on
+**Status, December 29, 2026: not solved.** This is a record of work in progress on
 [hartree-fock-binds-a-negative-atomic-ion](https://lefttosolve.com/chemistry/p/hartree-fock-binds-a-negative-atomic-ion).
 
 | Part | State |
@@ -26,5 +26,7 @@
 
 - `paper/`: the write-up, with proofs of the reductions and the numerical tables
 - `code/`: the exact certificate and the numerics
-- `wip/`: the Lean files for H3 so far, compiled by the workflow
+- `wip/`: the Lean files for H3 so far. 27 of them (`X_*`, `Y_*`, `Z_A`-`Z_L`) were accepted by full Mathlib and are unchanged since. The other 44
+  (`Z_M`-`Z_Z`, `V_*`, `W_*`) compile only against a copy of Mathlib with proofs skipped, so they are **not verified yet**
+- `cert/`: the program that searches for the certificate, and its data (floating point, not a proof)
 - `src/`: the site's Lean statement, the reduction, and the proofs of H1 and H2, compiled by the workflow on this branch

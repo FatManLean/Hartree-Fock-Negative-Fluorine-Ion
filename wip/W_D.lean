@@ -25,10 +25,13 @@ structure Cst where
   p : ℕ       -- degree in the radius
   b : ℕ       -- leaves are shifted by 2^b
   s : ℕ       -- scale of the entries
+  e : ℕ       -- additional scale of the given functions: `Kv = 2^e / κ`
+  kb : ℕ      -- bound of the control weights
   h : ℕ       -- inverse relative half width of the cell
   Kf : ℕ      -- norm of the source functions
   Km : ℕ      -- norm of the entries of M
   Kr : ℕ
+  Kn : ℕ      -- norm of the linear sources
   cm : ℕ      -- largest admissible constant digit
   ln : ℕ
   ld : ℕ

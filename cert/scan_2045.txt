@@ -1,0 +1,23 @@
+y 0.01200 L 7 m 0 cells 80 bad 2  min w -3.53e+00 chi 3.52e-05 s -4.20e-03 c 5.18e-07  | Pdiag end: 0.314 0.999 1.499 2.000 2.500 
+y 0.03000 L 7 m 0 cells 79 bad 2  min w -1.24e+01 chi 3.34e-05 s -1.06e-02 c 5.18e-07  | Pdiag end: 0.414 0.999 1.499 2.000 2.500 
+y 0.06000 L 8 m 0 cells 79 bad 4  min w -7.43e-01 chi -1.98e-06 s -4.18e-03 c -1.32e-04  | Pdiag end: 0.366 0.999 1.499 2.000 2.50
+y 0.10000 L 11 m 0 cells 79 bad 1  min w -2.46e-04 chi -1.64e-05 s -1.35e-04 c -3.38e-07  | Pdiag end: 0.277 0.999 1.499 2.000 2.5
+y 0.16700 L 11 m 0 cells 79 bad 4  min w -3.12e-04 chi -1.94e-04 s -1.46e+00 c 5.18e-07  | Pdiag end: 0.127 0.999 1.499 2.000 2.50
+y 0.36000 L 11 m 0 cells 79 bad 0  min w 2.79e-05 chi 3.42e-05 s 5.18e-06 c 5.18e-07  | Pdiag end: 0.211 0.999 1.499 2.000 2.500 3
+y 0.80000 L 13 m 0 cells 79 bad 4  min w -3.34e-04 chi -1.52e-04 s -1.30e+00 c -1.08e-01  | Pdiag end: 0.121 0.999 1.499 2.000 2.5
+y 1.75000 L 16 m 0 cells 79 bad 1  min w 2.53e-05 chi -3.30e-05 s -1.35e-01 c 5.18e-07  | Pdiag end: 0.273 0.999 1.499 2.000 2.500
+y 3.10000 L 14 m 0 cells 79 bad 0  min w 3.15e-05 chi 2.29e-05 s 5.18e-06 c 5.18e-07  | Pdiag end: 0.419 0.999 1.499 2.000 2.500 3
+y 4.40000 L 14 m 0 cells 78 bad 18  min w -6.34e-03 chi -1.21e-03 s -2.11e+01 c -7.28e+00  | Pdiag end: 0.407 0.999 1.499 2.000 2.
+y 4.80000 L 14 m 0 cells 95 bad 17  min w -1.42e-01 chi -2.86e-02 s -6.34e+02 c -3.51e+02  | Pdiag end: 0.404 0.999 1.499 2.000 2.
+y 5.60000 L 14 m 0 cells 96 bad 5  min w -1.83e-04 chi 1.92e-05 s -6.84e-01 c -7.84e-01  | Pdiag end: 0.374 0.999 1.499 2.000 2.50
+y 6.40000 L 14 m 0 cells 97 bad 5  min w -1.73e-01 chi -3.49e-02 s -5.27e+02 c 1.00e+09  | Pdiag end: 0.305 0.999 1.499 2.000 2.50
+y 7.20000 L 17 m 0 cells 96 bad 1  min w -3.45e-02 chi 9.52e-05 s -7.33e-03 c 1.00e+09  | Pdiag end: 0.381 0.999 1.499 2.000 2.500
+y 8.00000 L 17 m 0 cells 95 bad 0  min w 6.29e-05 chi 9.82e-05 s 4.39e-06 c 1.00e+09  | Pdiag end: 0.373 0.999 1.499 2.000 2.500 3
+y 8.70000 L 17 m 0 cells 95 bad 2  min w -2.03e-02 chi 9.44e-05 s -3.45e-03 c 1.00e+09  | Pdiag end: 0.305 0.999 1.499 2.000 2.500
+y 9.50000 L 17 m 0 cells 94 bad 1  min w -1.07e+00 chi 9.68e-05 s -2.80e-02 c 1.00e+09  | Pdiag end: 0.245 0.999 1.499 2.000 2.500
+y 10.70000 L 17 m 0 cells 94 bad 0  min w 6.30e-05 chi 9.69e-05 s 4.41e-06 c 1.00e+09  | Pdiag end: 0.165 0.999 1.499 2.000 2.500 
+y 12.00000 L 17 m 0 cells 94 bad 1  min w 3.57e-05 chi 5.86e-05 s -1.44e-01 c 1.00e+09  | Pdiag end: 0.075 0.999 1.499 2.000 2.500
+y 13.50000 L 17 m 0 cells 92 bad 1  min w 1.01e-05 chi 5.31e-05 s -2.08e-01 c 1.00e+09  | Pdiag end: 0.063 0.999 1.499 2.000 2.500
+y 15.50000 L 17 m 0 cells 94 bad 7  min w -5.10e-01 chi -5.69e-03 s -5.45e+01 c 1.00e+09  | Pdiag end: 0.068 0.999 1.499 2.000 2.5
+y 17.50000 L 14 m 0 cells 94 bad 22  min w -2.49e+00 chi -1.10e-02 s -5.81e+01 c 1.00e+09  | Pdiag end: 0.153 0.999 1.499 2.000 2.
+y 20.00000 L 14 m 0 cells 93 bad 2  min w -8.00e-01 chi 9.53e-05 s -1.87e-02 c 1.00e+09  | Pdiag end: 0.166 0.999 1.499 2.000 2.50
