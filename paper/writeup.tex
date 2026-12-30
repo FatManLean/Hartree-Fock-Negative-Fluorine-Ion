@@ -5,9 +5,9 @@
 \newtheorem{prop}{Proposition}\newtheorem{thm}[prop]{Theorem}
 \newcommand{\Ran}{\operatorname{Ran}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\RR}{\mathbb R}
 \newcommand{\ip}[3]{\langle #1|#2|#3\rangle}\newcommand{\CC}{\mathbf C}\newcommand{\HH}{\mathcal H}
-\title{Hartree--Fock binding of F$^-$:\\ reduction to a linear two-particle inequality}\author{FatManLean}\date{December 24, 2026}
+\title{Hartree--Fock binding of F$^-$:\\ reduction to a linear two-particle inequality}\author{FatManLean}\date{December 24, 2026 (status updated December 30, 2026)}
 \begin{document}\maketitle\sloppy
-\noindent\textbf{Status.} The problem is \emph{not solved} here. For $N=10$, $Z=9$ (F$^-$) this note proves on paper that binding follows from one spectral condition, (S$'$) below. The condition is linear: it is a lower bound for an explicit operator in which the two-particle interaction survives only on finitely many orbitals, and it involves no nonconvex minimisation over Slater determinants. It holds in floating-point arithmetic for every excluded orbital tested. It has not been certified with rigorous error bounds. In Lean, only the splitting of the problem into three statements has been checked (Section 7).
+\noindent\textbf{Status.} The problem is \emph{not solved} here. For $N=10$, $Z=9$ (F$^-$) this note proves on paper that binding follows from one spectral condition, (S$'$) below. The condition is linear: it is a lower bound for an explicit operator in which the two-particle interaction survives only on finitely many orbitals, and it involves no nonconvex minimisation over Slater determinants. It holds in floating-point arithmetic for every excluded orbital tested. It has not been certified with rigorous error bounds. In Lean, the splitting of the problem into three statements H1, H2 and H3 has been checked, and H1 and H2 are proved. H3 is open (Section 7).
 
 \section{Setting}
 Atomic units; $Z=9$ is fixed. For a density matrix $\gamma$ on $L^2(\RR^3;\mathbb C^2)$,

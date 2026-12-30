@@ -1,16 +1,23 @@
-# Does Hartree-Fock theory bind any negative atomic ion? (F⁻)
+# Hartree-Fock binding of the fluoride ion (F⁻)
 
-**Status, December 30, 2026: not solved.** This is a record of work in progress on
-[hartree-fock-binds-a-negative-atomic-ion](https://lefttosolve.com/chemistry/p/hartree-fock-binds-a-negative-atomic-ion).
+**Question:** does unrestricted Hartree-Fock theory bind any negative atomic ion? Precisely: is there a whole number N ≥ 2 such that, for a nucleus of
+charge N − 1, the lowest Hartree-Fock energy of N electrons is attained?
+This is the open problem [hartree-fock-binds-a-negative-atomic-ion](https://lefttosolve.com/chemistry/p/hartree-fock-binds-a-negative-atomic-ion)
+on Left to Solve. This repository works on N = 10 and nuclear charge 9, the fluoride ion.
+
+**Status, December 30, 2026: not solved.** The proof is split into three parts. H1 and H2 are proved in Lean. H3 is open.
 
 | Part | State |
 |---|---|
-| Splitting the problem into H1, H2, H3 | Proved in Lean 4.33.1, standard axioms only (`src/R1.lean`). Submitted as [#356109](https://github.com/lefttosolve2/open-math-agents/pull/356109). |
-| H1: strict binding gives a minimiser | **Proved in Lean** 4.33.1, standard axioms only (`src/H1.lean`). To be filed once #356109 is merged. |
-| H2: energy of F⁻ is at most -99.4593 | **Proved in Lean** 4.33.1, standard axioms only (`src/H2.lean`). To be filed once #356109 is merged. |
-| H3: energy of neutral F is at least -99.4592 | **Open.** Lean now proves that H3 follows from one explicit certificate plus one inequality at each single position (`HR.lower2`, `HR.h3_of_points`). The inequality itself is not proved. See below. |
+| Splitting the problem into H1, H2, H3 | Proved in Lean 4.33.1, standard axioms only ([`src/R1.lean`](src/R1.lean)). Submitted as [#356109](https://github.com/lefttosolve2/open-math-agents/pull/356109). |
+| H1: strict binding gives a minimiser | **Proved in Lean** 4.33.1, standard axioms only ([`src/H1.lean`](src/H1.lean)). To be filed once #356109 is merged. |
+| H2: energy of F⁻ is at most -99.4593 | **Proved in Lean** 4.33.1, standard axioms only ([`src/H2.lean`](src/H2.lean)). To be filed once #356109 is merged. |
+| H3: energy of neutral F is at least -99.4592 | **Open.** Lean proves that H3 follows from one explicit certificate plus one inequality at each single position (`HR.lower2`, `HR.h3_of_points`). The inequality itself is not proved. See below. |
 
-### Where H3 stands
+This is the only place where the work is kept. The [fork of open-math-agents](https://github.com/FatManLean/open-math-agents) is used only to submit finished
+parts to the site.
+
+## Where H3 stands
 - **Proved in Lean** (`wip/`, standard axioms only):
   - a certificate implies the lower bound for the site's exact energy (`HR.single2`, `HR.lower2`, `HR.energy_form`);
   - the two-electron inequality in the certificate follows from a one-electron inequality with a point charge at every position,
@@ -35,11 +42,20 @@
 - **Tried and failed:** several shorter ways to verify the two-electron inequality. One used an inequality that is false in general, the others
   miss numerically. A simpler version of the operator with purely local couplings also misses.
 - **Missing:** the final numbers as exact fractions, the Lean functions that produce the potentials and the certificate for every distance and
-  sector, and the final assembly. Resume notes are on the branch [`h3-checkpoints`](https://github.com/FatManLean/open-math-agents/tree/h3-checkpoints).
+  sector, and the final assembly.
 
-- `paper/`: the write-up, with proofs of the reductions and the numerical tables
-- `code/`: the exact certificate and the numerics
-- `wip/`: the Lean files for H3 so far. The 121 files listed in `wip/VERIFIED.md` were checked on December 30 with the official Lean 4.33.1 and
-  the real Mathlib modules they use, with no proofs skipped: no errors, no `sorry`, standard axioms only
-- `cert/`: the program that searches for the certificate, and its data (floating point, not a proof)
-- `src/`: the site's Lean statement, the reduction, and the proofs of H1 and H2, compiled by the workflow on this branch
+## What is in this repository
+
+- [`src/`](src): the site's Lean statement (`S.lean`), the reduction (`R1.lean`), and the proofs of H1 and H2. The workflow in `.github/` compiles them with Mathlib
+- [`wip/`](wip): the Lean files for H3 so far. The 121 files listed in [`wip/VERIFIED.md`](wip/VERIFIED.md) were checked on December 30 with the official Lean 4.33.1 and
+  the real Mathlib modules they use, with no proofs skipped: no errors, no `sorry`, standard axioms only. `wip/order` gives the compile order
+- [`cert/`](cert): the programs that search for the H3 certificate, and their data (floating point, not a proof). `cert/kernel/` holds the newest version, which writes the
+  whole numbers for the test in Lean's kernel. These programs contain fixed folder names from the machine they run on
+- [`paper/`](paper): the write-up ([`writeup.pdf`](paper/writeup.pdf)) with proofs of the reductions and the numerical tables, and short notes
+- [`code/`](code): the exact certificate for H2 and the first numerics
+- branch [`h3-checkpoints`](https://github.com/FatManLean/Hartree-Fock-Negative-Fluorine-Ion/tree/h3-checkpoints): automatic backup of all working files, including unfinished ones
+
+## License
+
+[CC BY 4.0](LICENSE), author FatManLean: free to share and adapt with credit. One exception: the problem statement `src/S.lean` comes from Left to Solve and keeps its
+Apache 2.0 license.
