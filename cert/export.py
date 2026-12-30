@@ -32,7 +32,7 @@ def Fp(i):
 def Q(l,T):
     for a in ((0,1) if l==0 else (2,)): T=add(T,sc(-q(P[a],T),P[a]))
     return T
-H=[Q(0,Fp(0)),Q(0,Fp(1)),Q(1,add(Fp(2),sc(-1,mulT(sh(Y(0,p2),-1),P[2]))))]
+Y0p=sh(Y(0,p2),-1);H=[Q(0,add(Fp(0),sc(-1,mulT(Y0p,P[0])))),Q(0,add(Fp(1),sc(-1,mulT(Y0p,P[1])))),Q(1,add(Fp(2),sc(-1,mulT(sh(Y(0,p2),-1),P[2]))))]
 K1=[mulT(P[2],sh(Y(1,mulT(P[2],P[i])),-2)) for i in (0,1)];J2=[mulT(sh(Y(2,p2),-3),P[i]) for i in (0,1)];pY2=mulT(sh(Y(2,p2),-3),P[2])
 g3=mulT(U,P[2]);g3=add(g3,sc(-f.g3c,P[2]))
 fun=dict(W0=W0,P0=P[0],P1=P[1],P2=P[2],g0=f.g[0],g1=f.g[1],g2=g3,H0=H[0],H1=H[1],H2=H[2],K0=Q(0,K1[0]),K1=Q(0,K1[1]),K0f=K1[0],K1f=K1[1],J0=J2[0],J1=J2[1],Y2=Q(1,pY2),Y2f=pY2,h01=add(f.sq[0],f.sq[1]),pp=p2)

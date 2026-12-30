@@ -27,7 +27,7 @@ struct Cell{double y0,d,t0,h,rc;P2 vp[NV+1];P2 r;double ha,hx;
   P2 poly(const double*A)const{P2 o=full();for(int k=0;k<=NV;k++)axpy(o,A[k],vp[k]);return o;}
   P2 F(const EP&f,int sh)const{double A[NV+1];tay(f,sh,A);return poly(A);}
   P2 F(const string&s,int sh)const{return F(fn[s],sh);}
-  P2 two(const vector<V>&X,int sh,bool tr)const{ // r^sh sum_ij e^{-z_i r} X_ij e^{-z_j y}  (tr: roles exchanged)
+  P2 two(const vector<V>&X,int sh,bool tr,double yf=-1)const{double y0=yf>0?yf:this->y0,d=yf>0?0:this->d; // r^sh sum_ij e^{-z_i r} X_ij e^{-z_j y}  (tr: roles exchanged)
     int n=zz.size();P2 o=full();for(int b=0;b<=PE;b++){EP f;for(int i=0;i<n;i++){double c=0;for(int j=0;j<n;j++){double u=-zz[j]*y0*d,e=exp(-zz[j]*y0);for(int k=1;k<=b;k++)e*=u/k;c+=(tr?X[j][i]:X[i][j])*e;}f.push_back({c,0,zz[i]});}double A[NV+1];tay(f,sh,A);for(int k=0;k<=NV;k++)for(int i=0;i<=vp[k].p;i++)for(int j=0;j<=vp[k].q&&j+b<=PE;j++)o.at(i,j+b)+=A[k]*vp[k].at(i,j);}return o;}
   P2 yt(int n)const{ // y t^n
     P2 o(PX,1);for(int k=0;k<=PX;k++){double a=y0*pow(t0,n)*binom(n,k)*pow(h,k);o.at(k,0)=a;o.at(k,1)=a*d;}return o;}
@@ -65,13 +65,17 @@ double gka(void*u,double x){AP*a=(AP*)u;double t=a->t0*(1+a->h*x);double q=max(1
 double gmk(void*u,double x){return 2/gki(u,x);}
 double gal(void*u,double x){AP*a=(AP*)u;return alf(*a->f,a->t0*(1+a->h*x));}
 double grd(void*u,double x){AP*a=(AP*)u;double t=a->t0*(1+a->h*x),e=1e-5*t;return t*(alf(*a->f,t+e)-alf(*a->f,t-e))/(2*e);}     // t d/dt al = r d/dr al
-double RC=32;
-P2 tauc(const Cell&c){double lo=c.rc*(1-c.d)*(1-c.h),hi=c.rc*(1+c.d)*(1+c.h);if(hi<=RC)return c.two(tau,2,false);
-  // constant in r beyond RC (lower bound in the crossing cell)
-  int n=zz.size();P2 g(0,PE);auto ev=[&](double r,double y){double z=0;for(int i=0;i<n;i++)for(int j=0;j<n;j++)z+=exp(-zz[i]*r)*tau[i][j]*exp(-zz[j]*y);return z;};
-  for(int b=0;b<=PE;b++){double z=0;for(int j=0;j<n;j++){double u=-zz[j]*c.y0*c.d,e=exp(-zz[j]*c.y0);for(int k=1;k<=b;k++)e*=u/k;double q=0;for(int i=0;i<n;i++)q+=exp(-zz[i]*RC)*tau[i][j];z+=q*e;}g.at(0,b)=z;}
-  if(lo<RC){double w=0;for(int a=-1;a<=1;a++)for(int k=0;k<=8;k++){double y=c.y0*(1+a*c.d),r=lo+(RC-lo)*k/8.;w=max(w,ev(RC,y)-ev(r,y));}g.at(0,0)-=w*1.1;}
-  return mul(g,mul(c.r,c.r,2,2),PX,PE);}
+double RC=32,RL=.012;       // tau(r,y) = tau0(clip r, clip y), clip to [RL,RC]
+P2 tauc(const Cell&c){double lo=c.rc*(1-c.d)*(1-c.h),hi=c.rc*(1+c.d)*(1+c.h);bool yf=c.y0<RL;int n=zz.size();
+  auto ev=[&](double r,double y){r=min(RC,max(RL,r));y=max(y,RL);double z=0;for(int i=0;i<n;i++)for(int j=0;j<n;j++)z+=exp(-zz[i]*r)*tau[i][j]*exp(-zz[j]*y);return z;};
+  auto ev0=[&](double r,double y){y=max(y,RL);double z=0;for(int i=0;i<n;i++)for(int j=0;j<n;j++)z+=exp(-zz[i]*r)*tau[i][j]*exp(-zz[j]*y);return z;};
+  auto cst=[&](double R0){P2 g(0,PE);double yy=yf?RL:c.y0,dd=yf?0:c.d;for(int b=0;b<=PE;b++){double z=0;for(int j=0;j<n;j++){double u=-zz[j]*yy*dd,e=exp(-zz[j]*yy);for(int k=1;k<=b;k++)e*=u/k;double q=0;for(int i=0;i<n;i++)q+=exp(-zz[i]*R0)*tau[i][j];z+=q*e;}g.at(0,b)=z;}return g;};
+  auto r2=[&](const P2&g){return mul(g,mul(c.r,c.r,2,2),PX,PE);};
+  if(hi<=RL)return r2(cst(RL));
+  if(lo>=RC||hi>RC){P2 g=cst(RC);if(lo<RC){double w=0;for(int a=-1;a<=1;a++)for(int k=0;k<=8;k++){double y=c.y0*(1+a*c.d),r=lo+(RC-lo)*k/8.;w=max(w,ev(RC,y)-ev(r,y));}g.at(0,0)-=w*1.1;}return r2(g);}
+  P2 o=c.two(tau,2,false,yf?RL:-1);
+  if(lo<RL){double w=0;for(int a=-1;a<=1;a++)for(int k=0;k<=8;k++){double y=c.y0*(1+a*c.d),r=lo+(RL-lo)*k/8.;w=max(w,ev0(r,y)-ev(RL,y));}P2 g(0,0);g.at(0,0)=-w*1.1;P2 z=r2(g);axpy(o,1,z);}
+  return o;}
 Mats mats(const Cell&c,const Sec&s,const Fld&f,const Par&pr,double thc,double epsn){
   Mats o;int L=s.L,m=s.m;o.M=MP(PX,PE,s.n,s.n);o.F1=MP(PX,PE,s.k,s.n);o.N=MP(PX,PE,s.n,s.k);o.eM=V(s.n,0.);o.r=c.r;o.ok=true;double A0=(L+1.)*(L+2.);
   AP ap={&f,c.t0,c.h,c.y0};double al0=alf(f,c.t0);bool fo=f.on&&(al0>0||alf(f,c.t0*(1+c.h))>0||alf(f,c.t0*(1-c.h))>0);P2 al(0,0),ra(0,0);if(fo){al=fitx(gal,&ap,8);ra=fitx(grd,&ap,8);}
@@ -144,18 +148,23 @@ void taylor(const Mats&A,const Mats&Ares,const Sec&s,double g0,const vector<V>&S
 }
 int main(int ac,char**av){
   FILE*fp=fopen("/home/claude/cert/data.txt","r");char nm[64];int cnt;while(fscanf(fp,"%63s",nm)==1){string s=nm;if(s=="b0"){if(fscanf(fp,"%lf %lf %lf",B0,B0+1,B0+2)!=3)return 1;}else if(s=="b1"){if(fscanf(fp,"%lf",&B1)!=1)return 1;}else if(s=="tau"||s=="Om"){int n=zz.size();auto&X=s=="tau"?tau:Om;X.assign(n,V(n));for(auto&r:X)for(double&x:r)if(fscanf(fp,"%lf",&x)!=1)return 1;}else if(s=="z"){if(fscanf(fp,"%d",&cnt)!=1)return 1;zz.resize(cnt);for(double&x:zz)if(fscanf(fp,"%lf",&x)!=1)return 1;}else{if(fscanf(fp,"%d",&cnt)!=1)return 1;EP e(cnt);for(auto&t:e)if(fscanf(fp,"%lf %d %lf",&t.a,&t.n,&t.z)!=3)return 1;fn[s]=e;}}
-  fclose(fp);double y=atof(av[1]),d=atof(av[2]);int L=atoi(av[3]),m=atoi(av[4]);Par pr;double q0=11/9.,qf=1.1,q1=5/3.,rq=.02,R=31.9,rmin=.006,near=1,sw=-.9;bool src=y<6;Fld f;double epsn=1e-4;double thm=.0005;int chk=1;string kout;
+  fclose(fp);double y=atof(av[1]),d=atof(av[2]);int L=atoi(av[3]),m=atoi(av[4]);Par pr;double q0=11/9.,qf=1.1,q1=5/3.,rq=.02,R=31.999/(1+d),rmin=.006,near=1,sw=-.99;bool src=y<6;Fld f;double epsn=1e-4;double thm=.0005;int chk=1;string kout;
   for(int i=5;i<ac;i++){string s=av[i];auto e=s.find('=');string k=s.substr(0,e);double x=atof(s.c_str()+e+1);if(k=="dw")pr.dw=x;if(k=="dh")pr.dh=x;if(k=="dh2")pr.dh2=x;if(k=="dc")pr.dc=x;if(k=="ds")pr.ds=x;if(k=="ds2")pr.ds2=x;if(k=="dq")pr.dq=x;if(k=="dq2")pr.dq2=x;if(k=="p")pr.p=x;if(k=="tol")pr.tol=x;if(k=="sub")pr.sub=x;if(k=="q")pr.q=x;if(k=="v")pr.verb=x;if(k=="q0")q0=x;if(k=="R")R=x;if(k=="rmin")rmin=x;if(k=="q1")q1=x;if(k=="qf")qf=x;if(k=="rq")rq=x;if(k=="sw")sw=x;if(k=="src")src=x;if(k=="chk")chk=x;if(k=="pe")PE=x;if(k=="px")PX=x;if(k=="out")kout=s.substr(e+1);if(k=="epsn")epsn=x;
     if(k=="bump"){double A,a,b;sscanf(s.c_str()+e+1,"%lf,%lf,%lf",&A,&a,&b);for(size_t i=0;i<zz.size();i++){double w=zz[i]==a?-A:zz[i]==b?A:0;tau[i][0]+=w;tau[0][i]-=w;}}
     if(k=="fld"){f.on=true;double w[8];sscanf(s.c_str()+e+1,"%lf,%lf,%lf,%lf,%lf,%lf,%lf,%lf",w,w+1,w+2,w+3,w+4,w+5,w+6,w+7);f.t1=w[0]/y;f.t2=(w[0]+w[1])/y;f.a0=w[2];f.am=w[3];f.t3=w[4]/y;f.t4=(w[4]+w[5])/y;f.t5=w[6]/y;f.t6=(w[6]+w[7])/y;}}
   (void)near;Sec s(L,m,src);int n=s.n,k=s.k,NN=n+k;
   V nr=f.on?V{.15,.115,.09,.07,.054,.04,.03,.022,.016,.0105,.0065,.004,.0025,.0015,.0007}:V{.15,.1,.065,.043,.028,.018,.012,.0075,.0045,.0027,.0015,.0007};V ed={1.};for(double u:nr){ed.push_back(1+u);ed.push_back(1-u);}double u=1+nr[0];while(u*y*(f.on&&u<f.t6*1.02?qf:q0)<R){u*=(f.on&&u<f.t6*1.02?qf:q0);ed.push_back(u);}ed.push_back(R/y);u=1-nr[0];while(u*y>rmin){u/=(u*y<rq?q1:(f.on&&u>f.t1*.98?qf:q0));ed.push_back(u);}
   if(f.on)for(double t:{f.t1,f.t2,f.t3,f.t4,f.t5,f.t6})if(t*y<R){bool cl=false;for(double e:ed)if(fabs(e/t-1)<.02&&fabs(e-1)>.02)cl=true;(void)cl;ed.push_back(t);}
-  {double top=*max_element(ed.begin(),ed.end());double z=1;for(double q:{.99,.985,.98,.97,.96,.94,.92}){z*=q;ed.push_back(top*z);}vector<double> e2;for(double e:ed)if(!(e<top*.999&&e>top*z*1.001)||false)e2.push_back(e);double zz_=1;for(double q:{.99,.985,.98,.97,.96,.94,.92}){zz_*=q;e2.push_back(top*zz_);}ed=e2;}
+  {double top=*max_element(ed.begin(),ed.end());double z=1;V TQ=y<.045?V{.995,.995,.993,.99,.985,.98,.97,.96,.94,.92}:V{.99,.985,.98,.97,.96,.94,.92};for(double q:TQ){z*=q;ed.push_back(top*z);}vector<double> e2;for(double e:ed)if(!(e<top*.999&&e>top*z*1.001))e2.push_back(e);double zz_=1;for(double q:TQ){zz_*=q;e2.push_back(top*zz_);}ed=e2;}
   sort(ed.begin(),ed.end());for(size_t i=1;i<ed.size();)if(ed[i]/ed[i-1]-1<1e-6)ed.erase(ed.begin()+i);else i++;
   double A0=(L+1.)*(L+2.);double om1=1-alf(f,1.),a1_=aaf(f,1.);double xx=.93*(A0/2*(1-a1_))/((sqrt(A0)+1)*y*(1+d)*(1+nr.back())*max(om1,1e-3)),TH=1/(xx-1);if(om1<1e-3)TH=1;
   double Rm=ed.back()*y;V S1=start(s,Rm,sw);vector<V> S(pr.q+1,V(NN*NN,0.));S[0]=S1;for(int i=0;i<s.nc;i++)S[1][i*NN+i]=sw*Rm*d;int bad=0,nce=0;double wm=1e9,cm=1e9,sm=1e9,sx=1e9;
-  if(sw<=0){double tc=ed.back(),h=1e-3;Cell c(y,d,tc,h);Mats A=mats(c,s,f,pr,0,epsn);for(int i=0;i<s.nc;i++){V v(pr.q+1,0.);double m0=A.M.b(0,0)[i*n+i];double p=m0>0?-sw*sqrt(m0/A.Kv[i]):0;for(int e=0;e<=pr.q;e++)S[e][i*NN+i]=0;S[0][i*NN+i]=p;S[1][i*NN+i]=p*d;}}
+  if(sw<=0){double tc=ed.back(),h=1e-3;Cell c(y,d,tc,h);Mats A=mats(c,s,f,pr,0,epsn);V rat(s.nc,1.);
+    if(!A.ok){printf("far start fails\n");return 1;}
+    for(double u:{1.03,1.1,1.2,1.35,1.6,2.,3.,5.,10.,30.,1000.}){Cell cu(y,d,tc*u,1e-4);Mats B=mats(cu,s,f,pr,0,epsn);if(!B.ok){printf("far zone fails at factor %g\n",u);return 1;}for(int i=0;i<s.nc;i++){double lo=2*B.M.b(0,0)[i*n+i];for(int a=0;a<=PX;a++)for(int b=0;b<=PE;b++)lo-=fabs(B.M.b(a,b)[i*n+i]);rat[i]=min(rat[i],lo/(u*u)/A.M.b(0,0)[i*n+i]*A.Kv[i]/B.Kv[i]);}}
+    if(getenv("FAR")){printf("far ratio");for(double z:rat)printf(" %.4f",z);printf(" | M/r2 %.4f\n",A.M.b(0,0)[0]/(c.rc*c.rc));}
+    for(int i=0;i<s.nc;i++)if(!(rat[i]>0)){printf("far zone not positive l=%d\n",i+m);return 1;}
+    for(int i=0;i<s.nc;i++){V v(pr.q+1,0.);double m0=A.M.b(0,0)[i*n+i];double p=m0>0?-sw*sqrt(m0/A.Kv[i]):0;for(int e=0;e<=pr.q;e++)S[e][i*NN+i]=0;if(m0>0){V me(pr.q+1,0.),sq(pr.q+1,0.);for(int b=0;b<=PE&&b<=pr.q;b++)for(int a=0;a<=PX;a++)me[b]+=A.M.b(a,b)[i*n+i];sq[0]=sqrt(me[0]);for(int b=1;b<=pr.q;b++){double z=me[b];for(int a=1;a<b;a++)z-=sq[a]*sq[b-a];sq[b]=z/(2*sq[0]);}for(int b=0;b<=pr.q;b++)S[b][i*NN+i]=-sw*sqrt(rat[i])*sq[b]/sqrt(A.Kv[i]);}(void)p;}}
   for(int ci=ed.size()-2;ci>=0;ci--){double lo=ed[ci],hi=ed[ci+1],tc=(lo+hi)/2,h=(hi-lo)/(hi+lo);Cell c(y,d,tc,h);double rc=c.rc;double th=fabs(tc-1)<nr.back()?TH:0;if(th<0)th=1;
     Mats A;if(th>0){for(double q:{.01,.02,.03,.045,.06,.08,.1,.13,.17,.22,.3,.4,.55,.75,1.,1.5,2.5,4.,6.,9.,14.,22.}){A=mats(c,s,f,pr,q,epsn);if(A.ok){static int pr1=0;if(!pr1++&&pr.verb>1)printf("theta %.3f\n",q);break;}}}else A=mats(c,s,f,pr,th,epsn);if(!A.ok){printf("gap fails t %.4f r %.4f\n",tc,rc);return 1;}nce++;
     if(getenv("DM")){printf("M %.6f %.4f %.4f th %.3f :",rc,A.al,A.a,th);for(int i=0;i<4;i++)printf(" %.6f",A.M.b(0,0)[i*n+i]);printf(" | %.6f %.6f\n",A.M.b(0,0)[1],A.M.b(0,0)[2]);}
@@ -202,5 +211,18 @@ int main(int ac,char**av){
       wm=min(wm,wmin);cm=min(cm,cmin);sm=min(sm,smin);sx=min(sx,qmin);}
     S=Sl;for(int a=0;a<NN;a++)S[0][a*NN+a]-=1e-9;}
   printf("y %.5f L %d m %d cells %d bad %d  min w %.2e chi %.2e s %.2e c %.2e  | Pdiag end:",y,L,m,nce,bad,wm,cm,sm,sx);for(int i=0;i<min(n,6);i++)printf(" %.3f",S[0][i*NN+i]);printf("\n");
+  { // near zone (0,r_b]: P = const matrix (integrated value, lowered on the exchange fields and slightly on w), Q const, R_cc' = Q^T kap Q + G^T D^-1 G ; accumulators get C/r
+    double rb=ed[0]*y,rt=rb*(1+d);auto jac=[&](V A,int N){for(int sw_=0;sw_<30;sw_++){double of=0;for(int i=0;i<N;i++)for(int j=0;j<i;j++)of+=A[i*N+j]*A[i*N+j];if(of<1e-22)break;for(int p_=0;p_<N;p_++)for(int q_=p_+1;q_<N;q_++){double g=A[p_*N+q_];if(fabs(g)<1e-18)continue;double th_=(A[q_*N+q_]-A[p_*N+p_])/(2*g),t=(th_>=0?1:-1)/(fabs(th_)+sqrt(th_*th_+1)),c=1/sqrt(t*t+1),z=t*c;for(int k_=0;k_<N;k_++){double u=A[k_*N+p_],v=A[k_*N+q_];A[k_*N+p_]=c*u-z*v;A[k_*N+q_]=z*u+c*v;}for(int k_=0;k_<N;k_++){double u=A[p_*N+k_],v=A[q_*N+k_];A[p_*N+k_]=c*u-z*v;A[q_*N+k_]=z*u+c*v;}}}double mn=1e9;for(int i=0;i<N;i++)mn=min(mn,A[i*N+i]);return mn;};
+    auto kv=[&](int i){return i<s.nc?2.:1.;};V P0(n*n),D0(n*n),bP,bD;double bm=-1e9,bx=0,bw=0;double vr=0;for(int i=0;i<n;i++)for(int j=0;j<n;j++){double z=0;for(int e=1;e<=pr.q;e++)z+=fabs(S[e][i*NN+j]);vr=max(vr,z);}
+    double pmn=1e9;for(double ex:{.05,.1,.2,.3,.45,.6})for(double ew:{.002,.01,.03}){double zz2=1e9,pz=1e9;V Pc,Dc;for(double et:{-1.,-.5,.5,1.,0.}){double rbe=rb*(1+d*et);for(int i=0;i<n;i++)for(int j=0;j<n;j++){double z=0,w=1;for(int e=0;e<=pr.q;e++){z+=w*S[e][i*NN+j];w*=et;}P0[i*n+j]=z-(i==j?(i<s.nc?ew:ex):0);}
+      for(int i=0;i<n;i++)for(int j=0;j<n;j++){double z=P0[i*n+j];for(int k_=0;k_<n;k_++)z-=P0[i*n+k_]*kv(k_)*P0[k_*n+j];if(i==j){double k0=i<s.nc?i+m:s.xk[i-s.nc];z+=k0*(k0+1)/kv(i)-(i<s.nc?9.4*rbe:0);}D0[i*n+j]=z;}
+      zz2=min(zz2,jac(D0,n));pz=min(pz,jac(P0,n));}
+      if(zz2>bm){bm=zz2;pmn=pz;bx=ex;bw=ew;bP=P0;bD=D0;}}
+    double pmin=pmn;bool ok=bm>0&&pmin>0;int nq=k-s.ns;V X(n*nq),G(n*nq);for(int i=0;i<n;i++)for(int b=0;b<nq;b++){double z=S[0][i*NN+n+s.ns+b];for(int k_=0;k_<n;k_++)z-=bP[i*n+k_]*kv(k_)*S[0][k_*NN+n+s.ns+b];G[i*nq+b]=X[i*nq+b]=z;}
+    if(ok&&nq){V A=bD;for(int i=0;i<n;i++){double f_=A[i*n+i];for(int j=0;j<n;j++)A[i*n+j]/=f_;for(int j=0;j<nq;j++)X[i*nq+j]/=f_;for(int k_=0;k_<n;k_++)if(k_!=i){double g=A[k_*n+i];if(g!=0){for(int j=0;j<n;j++)A[k_*n+j]-=g*A[i*n+j];for(int j=0;j<nq;j++)X[k_*nq+j]-=g*X[i*nq+j];}}}}
+    double K0=0,KX=0;V KM(nq*nq);for(int b=0;b<nq;b++){K0-=S[0][(n+s.ns+b)*(NN+1)];for(int b2=0;b2<nq;b2++){double z=0;for(int i=0;i<n;i++)z+=kv(i)*S[0][i*NN+n+s.ns+b]*S[0][i*NN+n+s.ns+b2]+G[i*nq+b]*X[i*nq+b2];KM[b*nq+b2]=z*rb;}KX+=KM[b*nq+b];}
+    if(kout.size()){string f2=kout+".near";FILE*o=fopen(f2.c_str(),"w");for(int b=0;b<nq;b++){for(int b2=0;b2<nq;b2++)fprintf(o,"%.12g ",KM[b*nq+b2]);fprintf(o,"\n");}fclose(o);}
+    printf("near: r_b %.4g eig D %.4f P %.4f (ex %.2f ew %.3f var %.1e)  trK %.5g extra %.4g %s\n",rb,bm,pmin,bx,bw,vr,K0,KX,ok?"":"NEARBAD");}
+  if(getenv("END")){printf("near end r %.5g\n",ed[0]*y);for(int a=0;a<NN;a++){printf("%2d %s",a,a<s.nc?"w":a<n?"x":a<n+s.ns?"s":"c");for(int b=0;b<=a;b++)printf(" %9.3g",S[0][a*NN+b]);printf("\n");}}
   if(kout.size()){FILE*o=fopen(kout.c_str(),"w");fprintf(o,"%d %d\n",s.nq,pr.q);for(int b=0;b<s.nq;b++)fprintf(o,"%s %d\n",s.qn[b].c_str(),s.ql[b]+m);for(int e=0;e<=pr.q;e++)for(int a=0;a<s.nq;a++){for(int b=0;b<s.nq;b++)fprintf(o,"%.12g ",-S[e][(n+s.ns+a)*NN+n+s.ns+b]);fprintf(o,"\n");}fclose(o);}
   return bad?2:0;}
