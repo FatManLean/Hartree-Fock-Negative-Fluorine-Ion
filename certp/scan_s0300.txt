@@ -1,0 +1,83 @@
+y 0.0105  ok:202 ok:197 
+y 0.01106 ok:202 ok:197 
+y 0.01164 ok:204 ok:197 
+y 0.01226 ok:199 ok:192 
+y 0.01291 ok:202 ok:196 
+y 0.01359 ok:207 ok:201 
+y 0.01431 ok:205 ok:198 
+y 0.01507 ok:206 ok:200 
+y 0.01587 ok:209 ok:203 
+y 0.01671 ok:211 ok:205 
+y 0.0176  ok:215 ok:209 
+y 0.01853 ok:216 ok:209 
+y 0.01951 ok:210 ok:205 
+y 0.02055 ok:217 ok:213 
+y 0.02164 ok:212 ok:206 
+y 0.02278 ok:212 ok:207 
+y 0.02399 ok:215 ok:210 
+y 0.02526 ok:210 ok:205 
+y 0.0266  ok:214 ok:209 
+y 0.02801 ok:211 ok:206 
+y 0.0295  ok:205 ok:201 
+y 0.03106 ok:212 ok:205 
+y 0.0327  ok:212 ok:205 
+y 0.03444 ok:208 ok:203 
+y 0.03626 ok:204 ok:199 
+y 0.03819 ok:205 ok:198 
+y 0.04021 ok:202 ok:196 
+y 0.04234 ok:202 ok:195 
+y 0.04458 ok:195 ok:187 
+y 0.04695 ok:193 ok:185 
+y 0.04944 ok:193 ok:186 
+y 0.05206 ok:189 ok:180 
+y 0.05481 ok:188 ok:180 
+y 0.05772 ok:180 ok:171 
+y 0.06078 ok:184 ok:176 
+y 0.064   ok:183 ok:173 
+y 0.06739 ok:174 ok:165 
+y 0.07096 ok:168 ok:164 
+y 0.07473 ok:162 ok:156 
+y 0.07869 ok:161 ok:159 
+y 0.08286 ok:155 ok:151 
+y 0.08725 ok:153 ok:149 
+y 0.09187 ok:153 ok:145 
+y 0.09674 ok:152 ok:143 
+y 0.1019  ok:148 ok:142 
+y 0.1073  ok:147 ok:139 
+y 0.113   ok:145 ok:141 
+y 0.1189  ok:145 ok:145 
+y 0.1252  ok:146 ok:140 
+y 0.1319  ok:148 ok:139 
+y 0.1389  BAD:148 ok:142 s 148 bad 0  r_b 0.001 eig D -0.0211 P -0.0104 (ex 0.05 ew 0.002 var 0.0e+00)  trK 0.31181 extra 0.1425 NEARBAD
+y 0.1462  BAD:148 ok:141 s 148 bad 0  r_b 0.001 eig D -0.0061 P -0.0020 (ex 0.05 ew 0.002 var 0.0e+00)  trK 0.40595 extra 0.2037 NEARBAD
+y 0.154   BAD:149 ok:141 s 149 bad 0  r_b 0.001 eig D -0.0349 P -0.0237 (ex 0.05 ew 0.002 var 0.0e+00)  trK 0.54083 extra 0.3625 NEARBAD
+y 0.1621  BAD:149 ok:137 s 149 bad 0  r_b 0.001 eig D -0.0645 P -0.0497 (ex 0.05 ew 0.002 var 0.0e+00)  trK 0.68399 extra 0.5629 NEARBAD
+y 0.1707  BAD:148 ok:136 s 148 bad 0  r_b 0.001 eig D -0.0844 P -0.0658 (ex 0.05 ew 0.002 var 0.0e+00)  trK 0.82454 extra 0.7669 NEARBAD
+y 0.1798  BAD:147 ok:135 s 147 bad 0  r_b 0.001 eig D -0.0854 P -0.0666 (ex 0.05 ew 0.002 var 0.0e+00)  trK 0.94914 extra 0.9139 NEARBAD
+y 0.1893  BAD:146 ok:135 s 146 bad 0  r_b 0.001 eig D -0.0689 P -0.0534 (ex 0.05 ew 0.002 var 0.0e+00)  trK 1.0538 extra 0.9769 NEARBAD
+y 0.1993  BAD:143 ok:133 s 143 bad 0  r_b 0.001 eig D -0.0433 P -0.0314 (ex 0.05 ew 0.002 var 0.0e+00)  trK 1.1471 extra 0.9776 NEARBAD
+y 0.2099  BAD:141 ok:130 s 141 bad 0  r_b 0.001 eig D -0.0175 P -0.0066 (ex 0.05 ew 0.002 var 0.0e+00)  trK 1.2406 extra 0.954 NEARBAD
+y 0.221   BAD:139 ok:126 s 139 bad 0  r_b 0.001 eig D -0.0469 P -0.0346 (ex 0.05 ew 0.002 var 0.0e+00)  trK 1.4447 extra 1.272 NEARBAD
+y 0.2328  BAD:136 ok:125 s 136 bad 0  r_b 0.001 eig D -0.0185 P -0.0077 (ex 0.05 ew 0.002 var 0.0e+00)  trK 1.556 extra 1.231 NEARBAD
+y 0.2451  BAD:134 ok:122 s 134 bad 0  r_b 0.001 eig D -0.0028 P -0.0020 (ex 0.05 ew 0.002 var 0.0e+00)  trK 1.6907 extra 1.253 NEARBAD
+y 0.2581  ok:128 ok:117 
+y 0.2718  ok:120 ok:109 
+y 0.2862  ok:114 ok:104 
+y 0.3013  ok:109 ok:98 
+y 0.3173  ok:104 ok:98 
+y 0.3341  ok:99 ok:92 
+y 0.3518  ok:97 ok:92 
+y 0.3705  ok:95 ok:87 
+y 0.3901  ok:89 ok:81 
+y 0.4108  ok:87 ok:84 
+y 0.4325  ok:87 ok:85 
+y 0.4555  ok:85 ok:80 
+y 0.4796  ok:85 ok:75 
+y 0.505   ok:85 ok:76 
+y 0.5318  ok:84 ok:77 
+y 0.56    ok:85 ok:76 
+y 0.5897  ok:85 ok:74 
+y 0.6209  ok:84 ok:72 
+y 0.6538  ok:87 ok:74 
+y 0.6885  ok:87 ok:75 
+y 0.725   ok:86 ok:75 

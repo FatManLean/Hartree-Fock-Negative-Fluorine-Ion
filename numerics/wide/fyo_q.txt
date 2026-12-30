@@ -1,0 +1,25 @@
+shift -0.010 infeasible at 15 of 54
+   it 0 t+ 0.00410 val 1.410504 dec/mu 5795067.84 h 0.005 lam 1e+01
+   it 1 t+ 0.00609 val 1.532180 dec/mu 976733.43 h 0.015 lam 3e+01
+   it 2 t+ 0.00823 val 1.590762 dec/mu 129292.29 h 0.122 lam 9e+01
+   it 3 t+ 0.00831 val 1.653897 dec/mu 550.79 h 1.000 lam 2e+01
+   it 4 t+ 0.00847 val 1.656097 dec/mu 1193.67 h 1.000 lam 3e+00
+   it 5 t+ 0.00862 val 1.660862 dec/mu 3210.54 h 0.350 lam 3e+00
+  phase1 shift -0.00138 dm 3210.5 lam 1e-03 634s 02:42
+   it 0 t+ 0.00178 val 1.406742 dec/mu 2444765.54 h 0.005 lam 3e-03
+   it 1 t+ 0.00336 val 1.458013 dec/mu 754162.32 h 0.015 lam 9e-03
+   it 2 t+ 0.00411 val 1.503182 dec/mu 123790.61 h 0.043 lam 3e-02
+   it 3 t+ 0.00446 val 1.524359 dec/mu 20514.16 h 0.122 lam 8e-02
+   it 4 t+ 0.00471 val 1.534372 dec/mu 5041.64 h 0.350 lam 8e-02
+   it 5 t+ 0.00498 val 1.541386 dec/mu 5342.79 h 0.350 lam 8e-02
+  phase1 shift 0.00000 dm 5342.8 lam 1e-03 1111s 02:50
+mu 3e-06 rd 0 cost 0.01873 D 0.0520 value +0.00278 lam 1e-03 1149s 02:51 {(0, 1): 0.027, (2, 1): 0.0317, (0, 0): 0.0009, (1, 1): 0.0004, (2, 0): 0.0084, (1, 0): 0.0004}
+   it 0 t+ -0.00000 val 1.033557 dec/mu 3993.24 h 0.043 lam 3e-03
+   it 1 t+ -0.00000 val 1.034060 dec/mu 3131.52 h 0.122 lam 9e-03
+   it 2 t+ -0.00000 val 1.035133 dec/mu 1455.39 h 0.122 lam 3e-02
+mu 3e-06 rd 1 cost 0.01897 D 0.0513 value +0.00323 lam 1e-02 1434s 02:56 
+   it 0 t+ -0.00000 val 1.035673 dec/mu 1268.64 h 0.350 lam 1e-02
+   it 1 t+ -0.00000 val 1.036793 dec/mu 412.70 h 1.000 lam 2e-03
+   it 2 t+ -0.00000 val 1.037718 dec/mu 306.71 h 1.000 lam 3e-04
+mu 3e-06 rd 2 cost 0.01954 D 0.0527 value +0.00130 lam 3e-04 1681s 03:00 
+   it 0 t+ -0.00000 val 1.038451 dec/mu 137.36 h 1.000 lam 5e-05

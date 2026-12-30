@@ -1,0 +1,13 @@
+shift -0.010 infeasible at 8 of 54 [np.float64(0.1612), np.float64(4.4), np.float64(4.8291), np.float64(6.4), np.float64(9.5), np.float64(15.5), np.float64(28.0), np.float64(45.0)]
+   it 0 t+ 0.00553 val 0.303175 dec/mu 3856321.18 h 0.043 lam 2e+02
+   it 1 t+ 0.00848 val 0.468408 dec/mu 251283.77 h 0.350 lam 2e+02
+   it 2 t+ 0.00875 val 0.556150 dec/mu 22720.55 h 0.350 lam 2e+02
+   it 3 t+ 0.00892 val 0.564093 dec/mu 14339.26 h 0.350 lam 2e+02
+   it 4 t+ 0.00903 val 0.569105 dec/mu 9576.83 h 0.350 lam 2e+02
+   it 5 t+ 0.00911 val 0.572453 dec/mu 6200.91 h 0.350 lam 2e+02
+  phase1 shift -0.00089 dm 6200.9 lam 1e-03 903s 12:52
+shift -0.010 infeasible at 13 of 54 [np.float64(0.1612), np.float64(0.2), np.float64(1.75), np.float64(1.9397), np.float64(2.15), np.float64(4.4), np.float64(4.8291), np.float64(6.4), np.float64(8.6081)]
+   it 0 t+ 0.00571 val 0.303253 dec/mu 3977263.10 h 0.043 lam 2e+02
+   it 1 t+ 0.00826 val 0.473660 dec/mu 217686.08 h 0.350 lam 2e+02
+   it 2 t+ 0.00849 val 0.549677 dec/mu 19105.31 h 0.350 lam 2e+02
+   it 3 t+ 0.00861 val 0.556356 dec/mu 10763.27 h 0.350 lam 2e+02

@@ -1,0 +1,7 @@
+L 3 lm 7 C low per l [0.132, 0.139, 0.146, 0.151, 0.157, 0.164, 0.171, 0.179]
+y 0.1 best eta 0.15 low 0.0773 high 0.1240 | low(0) 0.0791 high(inf) 0.1246
+y 0.33 best eta 0.40 low -0.0948 high 0.2199 | low(0) 0.0998 high(inf) 0.2205
+y 0.75 best eta 0.40 low -0.0496 high 0.0939 | low(0) 0.0488 high(inf) 0.0954
+y 1.1 best eta 0.40 low -0.0437 high -0.0392 | low(0) 0.0464 high(inf) 0.0982
+y 1.6 best eta 0.40 low -0.1033 high -0.8604 | low(0) -0.0003 high(inf) 0.1327
+y 2.2 best eta 0.40 low -0.0799 high -1.0549 | low(0) 0.0144 high(inf) 0.1511
