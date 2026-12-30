@@ -125,3 +125,6 @@ The line `import Mathlib` was replaced by the list of modules in `HFM.lean`, so 
 | T_O | 74224633191b9e3c | Classical.choice, Quot.sound, propext |
 | T_P | 199e0f6d92c3828b | Classical.choice, Quot.sound, propext |
 | T_Q | ab6425b578ee99b7 | Classical.choice, Quot.sound, propext |
+| T_R | f13a2066ac175a48 | Classical.choice, Quot.sound, propext |
+| T_S | 16e27462bd4eec7e | Classical.choice, Quot.sound, propext |
+| T_T | 2fd3006c0630ca23 | Classical.choice, Quot.sound, propext |

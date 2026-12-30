@@ -26,6 +26,8 @@
   - assembly of the matrix rows from such functions with natural numbers only (`PU.arow_eq`, `PU.Mo.lin`, `PU.Fm.cvt`);
   - the recursion for the angular integrals of the point charge and its error bound in whole-number arithmetic (`HR.mc_rec`, `PU.vs_err`);
   - the bound for the high degrees when part of the angular kinetic energy carries the point charge (`HR.hpot_kin`, `HR.pen_wts`).
+  - the matrix of the point charge through powers of r/y (`HR.ms_gp'`), all rows of a cell from one list of functions (`PU.rowF_ok`), and cells
+    joined to one certificate (`PU.jc_sound`, `PU.glue`).
 - **Tested in Lean's kernel, but not yet linked to the true operator:** the cell test passes on every interval of radii at three distances
   (0.02, 0.3 and 1) in the sector m = 0. The numbers fed to the test come from kernel functions that are only partly proved correct.
 - **Floating point only, not a proof:** with a better choice of the free weights, one program finds the one-electron inequality satisfied with a larger
@@ -37,7 +39,7 @@
 
 - `paper/`: the write-up, with proofs of the reductions and the numerical tables
 - `code/`: the exact certificate and the numerics
-- `wip/`: the Lean files for H3 so far. The 118 files listed in `wip/VERIFIED.md` were checked on December 30 with the official Lean 4.33.1 and
+- `wip/`: the Lean files for H3 so far. The 121 files listed in `wip/VERIFIED.md` were checked on December 30 with the official Lean 4.33.1 and
   the real Mathlib modules they use, with no proofs skipped: no errors, no `sorry`, standard axioms only
 - `cert/`: the program that searches for the certificate, and its data (floating point, not a proof)
 - `src/`: the site's Lean statement, the reduction, and the proofs of H1 and H2, compiled by the workflow on this branch
