@@ -184,11 +184,11 @@ theorem sph_pot {L : ℕ} {f : E3 → ℂ} (cf : ContDiff ℝ 1 f) (sf : HasComp
       have a1 : gz g * lowP L f = ∑ j, c j • (gz g * Yx L j) := by
         unfold lowP; rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun j _ => by rw [mul_smul_comm]
       have a2 : lowP L f = ∑ i, c i • Yx L i := rfl
-      rw [a1, ip_sum_r _ cl fun j => continuous_const.smul (cz.mul (cY j)), Finset.sum_comm]
+      rw [a1, ip_sum_r _ cl fun j => cts_sm _ (cz.mul (cY j)), Finset.sum_comm]
       refine Finset.sum_congr rfl fun j _ => ?_
-      rw [ip_smul_r, a2, ip_sum_l _ (cz.mul (cY j)) fun i => continuous_const.smul (cY i), Finset.mul_sum]
+      rw [ip_smul_r, a2, ip_sum_l _ (cz.mul (cY j)) fun i => cts_sm _ (cY i), Finset.mul_sum]
       refine Finset.sum_congr rfl fun i _ => ?_
-      rw [← ip_conj, ip_smul_r, map_mul, ip_conj]
+      rw [← ip_conj (gz g * Yx L j) (c i • Yx L i), ip_smul_r, map_mul, ip_conj (gz g * Yx L j) (Yx L i)]
       unfold me; ring
     have := congrArg Complex.re e1
     rw [Complex.add_re, Complex.add_re, Complex.add_re, Complex.conj_re, Complex.ofReal_re, Complex.ofReal_re, e2] at this
@@ -210,10 +210,10 @@ theorem sph_pot {L : ℕ} {f : E3 → ℂ} (cf : ContDiff ℝ 1 f) (sf : HasComp
       have : ip (d i) (d j) = ip (Yx L i) (gz (fun z => (g z - (q i).eval z) * (g z - (q j).eval z)) * Yx L j) :=
         integral_congr_ae (Eventually.of_forall fun ω => by simp only [d, Pi.mul_apply, map_mul, gz, Complex.conj_ofReal]; push_cast; ring)
       rw [this]; exact sec_orth hij ((cgd i).mul (cgd j))
-    rw [ip_smul_r, ← ip_conj, ip_smul_r, map_mul, ip_conj, a1, mul_zero, mul_zero]
+    rw [ip_smul_r, ← ip_conj (d j) (c i • d i), ip_smul_r, map_mul, ip_conj (d j) (d i), a1, mul_zero, mul_zero]
   have nd : ∀ j, nq (d j) ≤ E j := fun j => (nq_gz_mul (cgd j) j).trans (hq2 j)
   have nD : nq (∑ j, c j • d j) ≤ G * ∑ j, b j * ‖c j‖ ^ 2 := by
-    rw [nq_block (S := sec L) (fun j => continuous_const.smul (cd j)) orth,
+    rw [nq_block (S := sec L) (fun j => cts_sm _ (cd j)) orth,
       ← Finset.sum_fiberwise_of_maps_to (s := univ) (t := univ.image (sec L)) (g := sec L) (fun i _ => Finset.mem_image_of_mem _ (Finset.mem_univ i)), Finset.mul_sum]
     refine Finset.sum_le_sum fun s _ => (nq_cs _ cd hb nd).trans ?_
     exact mul_le_mul_of_nonneg_right (hs s) (Finset.sum_nonneg fun j _ => mul_nonneg (hb j).le (sq_nonneg _))
@@ -259,11 +259,11 @@ theorem sph_pot1 {L : ℕ} {f : E3 → ℂ} (cf : ContDiff ℝ 1 f) (sf : HasCom
       have a1 : gz g * lowP L f = ∑ j, ip (Yx L j) f • (gz g * Yx L j) := by
         unfold lowP; rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun j _ => by rw [mul_smul_comm]
       have a2 : lowP L f = ∑ i, ip (Yx L i) f • Yx L i := rfl
-      rw [a1, ip_sum_r _ cl fun j => continuous_const.smul (cz.mul (cY j)), Finset.sum_comm]
+      rw [a1, ip_sum_r _ cl fun j => cts_sm _ (cz.mul (cY j)), Finset.sum_comm]
       refine Finset.sum_congr rfl fun j _ => ?_
-      rw [ip_smul_r, a2, ip_sum_l _ (cz.mul (cY j)) fun i => continuous_const.smul (cY i), Finset.mul_sum]
+      rw [ip_smul_r, a2, ip_sum_l _ (cz.mul (cY j)) fun i => cts_sm _ (cY i), Finset.mul_sum]
       refine Finset.sum_congr rfl fun i _ => ?_
-      rw [← ip_conj, ip_smul_r, map_mul, ip_conj]
+      rw [← ip_conj (gz g * Yx L j) (ip (Yx L i) f • Yx L i), ip_smul_r, map_mul, ip_conj (gz g * Yx L j) (Yx L i)]
       unfold me; ring
     have := congrArg Complex.re ((nw_ip (g := g) (lowP L f)).trans e)
     rwa [Complex.ofReal_re] at this

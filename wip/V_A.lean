@@ -33,6 +33,20 @@ lemma c1_seq' {u : E3 → ℂ} (cu : ContDiff ℝ 1 u) (su : HasCompactSupport u
   · exact ((h3 x (hin x hx)).2 _).const_mul _ |>.sub (((h3 x (hin x hx)).2 _).const_mul _)
 
 /-- integration by parts on the sphere, one factor polynomial -/
+lemma cts_sm (r : ℂ) {f : E3 → ℂ} (h : Continuous f) : Continuous (r • f) := continuous_const.smul h
+
+lemma ip_sml (r : ℂ) (f g : E3 → ℂ) : ip (r • f) g = conj r * ip f g := by
+  rw [← ip_conj g (r • f), ip_smul_r, map_mul, ip_conj g f]
+
+lemma Lam_sum {ι : Type*} (s : Finset ι) {n : ℕ} {g : ι → E3 → ℂ} (hg : ∀ j, g j ∈ Vn n) (x : E3) : Lam (∑ j ∈ s, g j) x = ∑ j ∈ s, Lam (g j) x := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    rw [Finset.sum_empty, Finset.sum_empty]
+    have := Lam_smul (0 : ℂ) (Submodule.zero_mem (Vn n)) x
+    rw [zero_smul, zero_mul] at this; exact this
+  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, Lam_add (hg a) (Submodule.sum_mem _ fun j _ => hg j), ih]
+
 lemma byparts1 {N : ℕ} {F u : E3 → ℂ} (hF : F ∈ Vn N) (cu : ContDiff ℝ 1 u) (su : HasCompactSupport u) :
     ∑ p, ip (La p F) (La p u) = ip (Lam F) u := by
   obtain ⟨q, B, h1, h2, h3⟩ := c1_seq' cu su
@@ -43,7 +57,8 @@ lemma byparts1 {N : ℕ} {F u : E3 → ℂ} (hF : F ∈ Vn N) (cu : ContDiff ℝ
     have k1 := vn_mono (le_max_left N (M n)) hF
     have k2 := vn_mono (le_max_right N (M n)) (hM n)
     have b := byparts k1 k2
-    rw [lam_symm k1 k2] at b
+    have b2 := lam_symm k1 k2
+    have b := b.trans b2
     rw [← b]
     unfold ip
     rw [← integral_finsetSum _ fun p _ => ip_int (cL p) (La_cont p (cq n))]
@@ -102,6 +117,7 @@ lemma cu1_near {x : E3} (hx : ‖x‖ = 1) : (fun x => (cu 1 x : ℂ)) =ᶠ[𝓝
 omit cf in
 lemma hiP_eq {x : E3} (hx : ‖x‖ = 1) : f x = lowP L f x + hiP L f x := by
   have := (cu1_near hx).self_of_nhds
+  have this : (cu 1 x : ℂ) = 1 := this
   simp only [hiP, Pi.sub_apply, Pi.mul_apply]
   rw [this]; ring
 
@@ -120,7 +136,7 @@ omit cf in
 lemma ip_low_j (cf : Continuous f) (i : Jx L) : ip (Yx L i) (lowP L f) = ip (Yx L i) f := by
   have cY := fun j => (vn_cont ((harm L).mem j)).continuous
   unfold lowP
-  rw [ip_sum_r _ (cY i) fun j => continuous_const.smul (cY j)]
+  rw [ip_sum_r _ (cY i) fun j => cts_sm _ (cY j)]
   simp only [ip_smul_r, (harm L).on i, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
 
 include sf in
@@ -143,7 +159,7 @@ theorem low_split : nq f = ∑ j, ‖ip (Yx L j) f‖ ^ 2 + nq (hiP L f) ∧ ad 
     obtain ⟨d, hd⟩ := H.sp k hk
     have e : ip (hiP L f) k = ip (hiP L f) (∑ j, d j • Yx L j) := ip_congr_r fun x hx => by
       rw [hd x hx, Finset.sum_apply]; rfl
-    rw [← ip_conj, e, ip_sum_r _ ch.continuous fun j => continuous_const.smul (cY j)]
+    rw [← ip_conj, e, ip_sum_r _ ch.continuous fun j => cts_sm _ (cY j)]
     simp only [ip_smul_r]
     rw [Finset.sum_eq_zero fun j _ => by rw [← ip_conj, o1 j, map_zero, mul_zero], map_zero]
   have cc : ∀ z : ℂ, z * conj z = ((‖z‖ ^ 2 : ℝ) : ℂ) := fun z => by rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
@@ -151,9 +167,9 @@ theorem low_split : nq f = ∑ j, ‖ip (Yx L j) f‖ ^ 2 + nq (hiP L f) ∧ ad 
     have : ((nq (lowP L f) : ℝ) : ℂ) = ((∑ j, ‖ip (Yx L j) f‖ ^ 2 : ℝ) : ℂ) := by
       rw [← ip_self]
       have e : ip (lowP L f) (lowP L f) = ip (lowP L f) (∑ j, ip (Yx L j) f • Yx L j) := rfl
-      rw [e, ip_sum_r _ cl.continuous fun j => continuous_const.smul (cY j), Complex.ofReal_sum]
+      rw [e, ip_sum_r _ cl.continuous fun j => cts_sm _ (cY j), Complex.ofReal_sum]
       refine Finset.sum_congr rfl fun j _ => ?_
-      rw [ip_smul_r, ← ip_conj, ip_low_j cfc j, cc]
+      rw [ip_smul_r, ← ip_conj (Yx L j) (lowP L f), ip_low_j cfc j, cc]
     exact Complex.ofReal_injective this
   refine ⟨?_, ?_, o, ?_⟩
   · rw [nq_congr (g := lowP L f + hiP L f) fun x hx => hiP_eq hx, nq_split cl.continuous ch.continuous (by rw [← ip_conj, o _ ml, map_zero]), nl]
@@ -172,12 +188,12 @@ theorem low_split : nq f = ∑ j, ‖ip (Yx L j) f‖ ^ 2 + nq (hiP L f) ∧ ad 
           have h1 : Lam (lowP L f) x = ∑ j, ip (Yx L j) f * Lam (Yx L j) x := by
             have : lowP L f = ∑ j, ip (Yx L j) f • Yx L j := rfl
             rw [this, Lam_sum _ fun j => Submodule.smul_mem _ _ (H.mem j)]
-            exact Finset.sum_congr rfl fun j _ => by rw [Lam_smul _ (H.mem j)]; rfl
+            exact Finset.sum_congr rfl fun j _ => by rw [Lam_smul _ (H.mem j)]
           rw [h1, Finset.sum_apply]
           exact Finset.sum_congr rfl fun j _ => by rw [H.ev j x hx]; simp only [Pi.smul_apply, smul_eq_mul]; ring
-        rw [e, ip_sum_r _ cl.continuous fun j => continuous_const.smul (cY j), Complex.ofReal_sum]
+        rw [e, ip_sum_r _ cl.continuous fun j => cts_sm _ (cY j), Complex.ofReal_sum]
         refine Finset.sum_congr rfl fun j _ => ?_
-        rw [ip_smul_r, ← ip_conj, ip_low_j cfc j]
+        rw [ip_smul_r, ← ip_conj (Yx L j) (lowP L f), ip_low_j cfc j]
         have := cc (ip (Yx L j) f)
         push_cast at this ⊢
         linear_combination (Lx L j : ℂ) * this

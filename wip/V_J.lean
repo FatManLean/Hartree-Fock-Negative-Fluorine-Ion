@@ -13,9 +13,11 @@ noncomputable def Ys (s : ℤ) (l : ℕ) : E3 → ℂ := if 0 ≤ s then Yp s.to
 
 lemma Yx_Ys (L : ℕ) (j : Jx L) : Yx L j = Ys (sec L j) j.1.1 := by
   rcases j with ⟨l, m | m⟩
-  · simp only [Yx, sec, Ys, if_pos (Int.natCast_nonneg _), Int.toNat_natCast]
+  · change Yp m.1 l.1 = Ys (m.1 : ℤ) l.1
+    rw [Ys, if_pos (Int.natCast_nonneg _), Int.toNat_natCast]
   · have h : ¬ (0 : ℤ) ≤ -((m.1 : ℤ) + 1) := by omega
-    simp only [Yx, sec, Ys, if_neg h]
+    change (fun x => conj (Yp (m.1 + 1) l.1 x)) = Ys (-((m.1 : ℤ) + 1)) l.1
+    rw [Ys, if_neg h]
     have : (- -((m.1 : ℤ) + 1)).toNat = m.1 + 1 := by omega
     rw [this]
 
@@ -26,7 +28,7 @@ lemma icc_sum (F : ℤ → ℝ) (l : ℕ) : ∑ s ∈ Finset.Icc (-(l : ℤ)) l,
     have e : Finset.Icc (-((n + 1 : ℕ) : ℤ)) ((n + 1 : ℕ) : ℤ) = insert ((n + 1 : ℕ) : ℤ) (insert (-((n : ℤ) + 1)) (Finset.Icc (-(n : ℤ)) n)) := by
       ext s; simp only [Finset.mem_Icc, Finset.mem_insert]; push_cast; omega
     rw [e, Finset.sum_insert (by simp only [Finset.mem_insert, Finset.mem_Icc]; push_cast; omega), Finset.sum_insert (by simp only [Finset.mem_Icc]; omega), ih,
-      Finset.sum_range_succ _ (n + 1), Finset.sum_range_succ _ n]
+      Finset.sum_range_succ (fun m : ℕ => F m) (n + 1), Finset.sum_range_succ (fun m : ℕ => F (-((m : ℤ) + 1))) n]
     ring
 
 /-- **sum over all harmonics of degree at most `L`** -/
@@ -106,6 +108,7 @@ lemma restrict {L n : ℕ} (hn : n ≤ L) (F : ℤ → ℕ → ℝ) : ∑ s ∈ 
   refine Finset.sum_subset (Finset.Icc_subset_Icc (by omega) (by omega)) fun s _ hs => ?_
   rw [Finset.Icc_eq_empty (by simp only [Finset.mem_Icc] at hs; omega), Finset.sum_empty]
 
+set_option maxHeartbeats 1600000 in
 /-- **pointwise lower bound of the energy density** -/
 theorem dens_low {L : ℕ} (hL : 2 ≤ L) {r : ℝ} (hr : 0 < r) {f f' φ1 φ1' φ2 φ2' : E3 → ℂ} {φ φ' : Fin 3 → E3 → ℂ}
     (cf : ContDiff ℝ 1 f) (cf' : Continuous f') (c1 : ContDiff ℝ 1 φ1) (c1' : Continuous φ1') (c2 : ContDiff ℝ 1 φ2) (c2' : Continuous φ2')
@@ -124,7 +127,7 @@ theorem dens_low {L : ℕ} (hL : 2 ≤ L) {r : ℝ} (hr : 0 < r) {f f' φ1 φ1' 
   -- the five inequalities
   have i1 := bessel_sph (harm L) cf'
   have i2 := hpot
-  rw [← hY] at i2
+  try rw [← hY] at i2
   have i3 := ex_s cf c1 (B := 1 / (4 * Real.pi) / r ^ 2) (κ := 2 * R1) Bp
   have i4 := ex_s cf c2 (B := 1 / (4 * Real.pi) / r ^ 2) (κ := 2 * R2) Bp
   have i5 := ex_p cf cφ (B := 1 / (4 * Real.pi) / r ^ 2) (κ := 2 * q2) Bp
@@ -189,21 +192,40 @@ theorem dens_low {L : ℕ} (hL : 2 ≤ L) {r : ℝ} (hr : 0 < r) {f f' φ1 φ1' 
         ∑ s ∈ Finset.Icc (-(L : ℤ)) L, ∑ l ∈ Finset.Icc s.natAbs 1, (1 / (4 * Real.pi) / r ^ 2 * ((if l = 0 then 2 else 6) / (if l = 0 then 1 else 2 / 3)) * ‖coB φ s l‖ ^ 2 -
           2 * q2 * (conj (co f s l) * (coA φ s l + coB φ s l)).re)) -
       8 * Real.pi / 15 * r ^ 2 * q2 ^ 2 * (∑ s ∈ Finset.Icc (-(L : ℤ)) L, ∑ l ∈ Finset.Icc s.natAbs 2, if l = 2 then ‖co f s l‖ ^ 2 else 0) := by
-    simp only [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+    simp only [Finset.mul_sum (s := Finset.Icc (-(L : ℤ)) L), ← Finset.sum_add_distrib (s := Finset.Icc (-(L : ℤ)) L),
+      ← Finset.sum_sub_distrib (s := Finset.Icc (-(L : ℤ)) L)]
     refine Finset.sum_congr rfl fun s _ => ?_
     unfold sq
     rw [← hY]
-    have r0 := r2.ne'
-    congr 1
-    · congr 1
-      · congr 1
-        exact Finset.sum_congr rfl fun l _ => by ring
-      · simp only [← Finset.sum_add_distrib]
-        refine Finset.sum_congr rfl fun l _ => ?_
-        by_cases hl : l = 0
-        · simp only [hl, if_true]; push_cast; ring
-        · simp only [if_neg hl]; ring
-    · exact Finset.sum_congr rfl fun l _ => by split_ifs <;> ring
+    have p1 : ∑ l ∈ Finset.Icc s.natAbs L, (ka / 2 * ‖co f' s l‖ ^ 2 + (ka / 2 * (l * (l + 1)) / r ^ 2 + (W - Y) - b s.natAbs l) * ‖co f s l‖ ^ 2) =
+        ka / 2 * (∑ l ∈ Finset.Icc s.natAbs L, ‖co f' s l‖ ^ 2) +
+          ∑ l ∈ Finset.Icc s.natAbs L, (ka / 2 / r ^ 2 * (l * (l + 1)) + (W - Y) - b s.natAbs l) * ‖co f s l‖ ^ 2 := by
+      rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun l _ => by ring
+    have p3 : ∑ l ∈ Finset.Icc s.natAbs 2, (if l = 2 then 8 * Real.pi / 15 * r ^ 2 * q2 ^ 2 * ‖co f s l‖ ^ 2 else 0) =
+        8 * Real.pi / 15 * r ^ 2 * q2 ^ 2 * (∑ l ∈ Finset.Icc s.natAbs 2, if l = 2 then ‖co f s l‖ ^ 2 else 0) := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun l _ => by split_ifs <;> ring
+    rw [p1, p3]
+    have p2 : ∑ l ∈ Finset.Icc s.natAbs 1, (Y * ‖co f s l‖ ^ 2 +
+        (1 / (4 * Real.pi) * (‖co φ1' s l‖ ^ 2 + (l * (l + 1)) / r ^ 2 * ‖co φ1 s l‖ ^ 2) - 2 * R1 * (conj (co f s l) * co φ1 s l).re) +
+        (1 / (4 * Real.pi) * (‖co φ2' s l‖ ^ 2 + (l * (l + 1)) / r ^ 2 * ‖co φ2 s l‖ ^ 2) - 2 * R2 * (conj (co f s l) * co φ2 s l).re) +
+        (1 / (4 * Real.pi) * (3 * ‖coA φ' s l‖ ^ 2 + ‖coB φ' s l‖ ^ 2 / (if l = 0 then 1 else 2 / 3) + (if l = 0 then 2 else 9) / r ^ 2 * ‖coB φ s l‖ ^ 2) -
+          2 * q2 * (conj (co f s l) * (coA φ s l + coB φ s l)).re)) =
+        Y * (∑ l ∈ Finset.Icc s.natAbs 1, ‖co f s l‖ ^ 2) +
+        (1 / (4 * Real.pi) * (∑ l ∈ Finset.Icc s.natAbs 1, ‖co φ1' s l‖ ^ 2) +
+          ∑ l ∈ Finset.Icc s.natAbs 1, (1 / (4 * Real.pi) / r ^ 2 * (l * (l + 1)) * ‖co φ1 s l‖ ^ 2 - 2 * R1 * (conj (co f s l) * co φ1 s l).re)) +
+        (1 / (4 * Real.pi) * (∑ l ∈ Finset.Icc s.natAbs 1, ‖co φ2' s l‖ ^ 2) +
+          ∑ l ∈ Finset.Icc s.natAbs 1, (1 / (4 * Real.pi) / r ^ 2 * (l * (l + 1)) * ‖co φ2 s l‖ ^ 2 - 2 * R2 * (conj (co f s l) * co φ2 s l).re)) +
+        (1 / (4 * Real.pi) * (∑ l ∈ Finset.Icc s.natAbs 1, (3 * ‖coA φ' s l‖ ^ 2 + ‖coB φ' s l‖ ^ 2 / (if l = 0 then 1 else 2 / 3))) +
+          ∑ l ∈ Finset.Icc s.natAbs 1, (1 / (4 * Real.pi) / r ^ 2 * ((if l = 0 then 2 else 6) / (if l = 0 then 1 else 2 / 3)) * ‖coB φ s l‖ ^ 2 -
+            2 * q2 * (conj (co f s l) * (coA φ s l + coB φ s l)).re)) := by
+      simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun l _ => ?_
+      by_cases hl : l = 0
+      · simp only [hl, if_true]; push_cast; ring
+      · simp only [if_neg hl]; ring
+    rw [p2]; ring
   rw [tot]
   have j1 := mul_le_mul_of_nonneg_left i1 (by positivity : 0 ≤ ka / 2)
   have q4 : 0 ≤ 1 / (4 * Real.pi) := by positivity
@@ -214,7 +236,16 @@ theorem dens_low {L : ℕ} (hL : 2 ≤ L) {r : ℝ} (hr : 0 < r) {f f' φ1 φ1' 
   have z2 : ∀ x y : ℝ, 1 / (4 * Real.pi) * (x + y / r ^ 2) = 1 / (4 * Real.pi) * x + 1 / (4 * Real.pi) / r ^ 2 * y := fun x y => by ring
   rw [z1, z2, z2, z2]
   have yy : Y = 2 * Real.pi / 3 * r ^ 2 * R1 ^ 2 + 2 * Real.pi / 3 * r ^ 2 * R2 ^ 2 + 4 * Real.pi * r ^ 2 * q2 ^ 2 * (1 / 6) := by rw [hY]; ring
-  nlinarith [i2', i3, i4, i5, j1, j6, j7, j8]
+  have yS : Y * (∑ s ∈ Finset.Icc (-(L : ℤ)) L, ∑ l ∈ Finset.Icc s.natAbs 1, ‖co f s l‖ ^ 2) =
+      2 * Real.pi / 3 * r ^ 2 * R1 ^ 2 * (∑ s ∈ Finset.Icc (-(L : ℤ)) L, ∑ l ∈ Finset.Icc s.natAbs 1, ‖co f s l‖ ^ 2) +
+      2 * Real.pi / 3 * r ^ 2 * R2 ^ 2 * (∑ s ∈ Finset.Icc (-(L : ℤ)) L, ∑ l ∈ Finset.Icc s.natAbs 1, ‖co f s l‖ ^ 2) +
+      4 * Real.pi * r ^ 2 * q2 ^ 2 * (1 / 6) * (∑ s ∈ Finset.Icc (-(L : ℤ)) L, ∑ l ∈ Finset.Icc s.natAbs 1, ‖co f s l‖ ^ 2) := by
+    conv_lhs => rw [yy]
+    ring
+  have yN : Y * nq f = 2 * Real.pi / 3 * r ^ 2 * R1 ^ 2 * nq f + 2 * Real.pi / 3 * r ^ 2 * R2 ^ 2 * nq f + 4 * Real.pi * r ^ 2 * q2 ^ 2 * (1 / 6) * nq f := by
+    conv_lhs => rw [yy]
+    ring
+  linarith [i2', i3, i4, i5, j1, j6, j7, j8, yS, yN]
 
 /-- the sum of the penalties, sector by sector -/
 lemma pen_sum {L : ℕ} {E : ℕ → ℝ} {b : ℕ → ℕ → ℝ} {G : ℝ} (hG : 0 < G) (hs : ∀ m ≤ L, ∑ l ∈ Finset.Icc m L, E l / b m l ≤ G) (s : ℤ) :

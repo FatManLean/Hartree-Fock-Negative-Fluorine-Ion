@@ -251,7 +251,7 @@ theorem sph_coul {f : E3 → ℂ} (cf : ContDiff ℝ 1 f) (sf : HasCompactSuppor
   have fin : nw (fun z => (D z)⁻¹) f ≤ (a * ad f + 1 / a * (r ^ 2 * nq f) + 2 * r * nq f) / r ^ 2 := by
     rw [le_div_iff₀ r2]; linarith
   calc 1 / 2 * nw (fun z => (D z)⁻¹) f ≤ 1 / 2 * ((a * ad f + 1 / a * (r ^ 2 * nq f) + 2 * r * nq f) / r ^ 2) := by linarith
-    _ = _ := by field_simp
+    _ = _ := by field_simp; ring
 
 end HR
 

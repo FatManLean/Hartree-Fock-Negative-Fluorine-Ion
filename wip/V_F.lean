@@ -23,8 +23,8 @@ lemma bessel_v {K : Type} [Fintype K] [DecidableEq K] {v : K → Fin 3 → E3 �
     rw [this]; exact continuous_finsetSum _ fun k _ => continuous_const.mul (cv k ν)
   have e1 : ∑ ν, ip (∑ k, a k • v k ν) (φ ν) = ((∑ k, ‖c k‖ ^ 2 / n k : ℝ) : ℂ) := by
     have : ∀ ν, ip (∑ k, a k • v k ν) (φ ν) = ∑ k, conj (a k) * ip (v k ν) (φ ν) := fun ν => by
-      rw [ip_sum_l _ (cφ ν) fun k => continuous_const.smul (cv k ν)]
-      exact Finset.sum_congr rfl fun k _ => by rw [← ip_conj, ip_smul_r, map_mul, ip_conj]
+      rw [ip_sum_l _ (cφ ν) fun k => cts_sm _ (cv k ν)]
+      exact Finset.sum_congr rfl fun k _ => by rw [ip_sml]
     simp only [this]
     rw [Finset.sum_comm, Complex.ofReal_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
@@ -34,9 +34,9 @@ lemma bessel_v {K : Type} [Fintype K] [DecidableEq K] {v : K → Fin 3 → E3 �
     rw [map_div₀, Complex.conj_ofReal, div_mul_eq_mul_div, this]; push_cast; ring
   have e2 : ∑ ν, ip (∑ k, a k • v k ν) (∑ k, a k • v k ν) = ((∑ k, ‖c k‖ ^ 2 / n k : ℝ) : ℂ) := by
     have : ∀ ν, ip (∑ k, a k • v k ν) (∑ k, a k • v k ν) = ∑ k, ∑ l, conj (a k) * (a l * ip (v k ν) (v l ν)) := fun ν => by
-      rw [ip_sum_l _ (cs ν) fun k => continuous_const.smul (cv k ν)]
+      rw [ip_sum_l _ (cs ν) fun k => cts_sm _ (cv k ν)]
       refine Finset.sum_congr rfl fun k _ => ?_
-      rw [← ip_conj, ip_smul_r, map_mul, ip_conj, ip_sum_r _ (cv k ν) fun l => continuous_const.smul (cv l ν), Finset.mul_sum]
+      rw [ip_sml, ip_sum_r _ (cv k ν) fun l => cts_sm _ (cv l ν), Finset.mul_sum]
       exact Finset.sum_congr rfl fun l _ => by rw [ip_smul_r]
     simp only [this]
     rw [Finset.sum_comm, Complex.ofReal_sum]
@@ -77,7 +77,7 @@ theorem bessel_p {φ : Fin 3 → E3 → ℂ} (cφ : ∀ ν, Continuous (φ ν)) 
     · exact (vn_cont (VB_mem k ν)).continuous
   have hn : ∀ k, 0 < n k := by rintro (k | k); · norm_num [n]
                                · exact nb_pos k
-  have ca : ∀ (c : ℂ) (f : E3 → ℂ), ip (c • 1) f = conj c * ip 1 f := fun c f => by rw [← ip_conj, ip_smul_r, map_mul, ip_conj]
+  have ca : ∀ (c : ℂ) (f : E3 → ℂ), ip (c • 1) f = conj c * ip 1 f := fun c f => by rw [ip_sml]
   have g : ∀ i j, ∑ ν, ip (v i ν) (v j ν) = if i = j then ((n j : ℝ) : ℂ) else 0 := by
     rintro (i | i) (j | j)
     · have h := al_gram i.1 j.1
@@ -105,7 +105,7 @@ theorem bessel_p {φ : Fin 3 → E3 → ℂ} (cφ : ∀ ν, Continuous (φ ν)) 
   congr 1
   have z : ∀ j : Jx 1, j.1.1 = 0 → cA φ j = 0 := fun j h => by simp [cA, al_zero h]
   have e1 : ∑ j, 3 * ‖cA φ j‖ ^ 2 = ∑ j ∈ univ.filter fun j : Jx 1 => j.1.1 ≠ 0, 3 * ‖cA φ j‖ ^ 2 :=
-    (Finset.sum_filter_of_ne fun j _ hj hz => hj (by rw [z j hz]; simp)).symm
+    (Finset.sum_filter_of_ne (p := fun j : Jx 1 => j.1.1 ≠ 0) (f := fun j => 3 * ‖cA φ j‖ ^ 2) fun j _ hj hz => hj (by rw [z j hz]; simp)).symm
   rw [e1, Finset.sum_subtype (p := fun j : Jx 1 => j.1.1 ≠ 0) _ fun x => by simp]
   refine Finset.sum_congr rfl fun j _ => ?_
   simp only [v, n, Sum.elim_inl, ca, cA]; ring
@@ -131,7 +131,7 @@ lemma ex_p_high {h : E3 → ℂ} (ch : ContDiff ℝ 1 h) (oh : ∀ k ∈ Vn 1, i
   have T := low_xc2 mH aH
   -- the first-degree part of `ω h` comes from the part of degree two
   have eT : ∀ ν (j : Jx 1), ip (Yx 1 j) (xc ν * h) = ip (Yx 1 j) (xc ν * H) := fun ν j => by
-    have m2 : xc ν * Yx 1 j ∈ Vn 2 := vn_mul (xc_mem ν) ((harm 1).mem j)
+    have m2 : xc ν * Yx 1 j ∈ Vn 2 := vn11 (xc_mem ν) ((harm 1).mem j)
     obtain ⟨k, ck, _, e, _, _, o, _⟩ := low_split2 2 ch
     rw [ip_xc, ip_xc]
     have : ip (xc ν * Yx 1 j) h = ip (xc ν * Yx 1 j) (H + k) := ip_congr_r fun x hx => e x hx
@@ -168,8 +168,8 @@ lemma ex_p_high {h : E3 → ℂ} (ch : ContDiff ℝ 1 h) (oh : ∀ k ∈ Vn 1, i
     have y2 := young (κ := κ) (δ := 6 * B) (by positivity) c2 (nq_nn r) (nq_nn k)
     have g := mul_le_mul_of_nonneg_left gk hB.le
     norm_num at g
-    have e1 : κ ^ 2 / (4 * (2 * B)) * t = κ ^ 2 / (4 * B) * (1 / 2 * t) := by field_simp; ring
-    have e2 : κ ^ 2 / (4 * (6 * B)) * nq r = κ ^ 2 / (4 * B) * (1 / 6 * nq r) := by field_simp; ring
+    have e1 : κ ^ 2 / (4 * (2 * B)) * t = κ ^ 2 / (4 * B) * (1 / 2 * t) := by field_simp <;> ring
+    have e2 : κ ^ 2 / (4 * (6 * B)) * nq r = κ ^ 2 / (4 * B) * (1 / 6 * nq r) := by field_simp <;> ring
     rw [e1] at y1; rw [e2] at y2
     rw [la]
     have e3 : κ ^ 2 / (4 * B) * (1 / 6 * nq (xc ν * h) + 1 / 3 * t) = κ ^ 2 / (4 * B) * (1 / 2 * t) + κ ^ 2 / (4 * B) * (1 / 6 * nq r) := by rw [nF]; ring
@@ -204,7 +204,7 @@ theorem ex_p {f : E3 → ℂ} (cf : ContDiff ℝ 1 f) {φ : Fin 3 → E3 → ℂ
   have cψ : ∀ ν, ContDiff ℝ 1 (ψ ν) := fun ν => (cφ ν).sub (cg ν)
   have ig : ∀ {F : E3 → ℂ} (_ : Continuous F) (ν : Fin 3), ip F (g ν) = ((1 / (4 * Real.pi) : ℂ) * ip 1 (φ ν)) * ip F 1 + ∑ j, γ j * ip F (VB j ν) := fun {F} hF ν => by
     change ip F (((1 / (4 * Real.pi) : ℂ) * ip 1 (φ ν)) • 1 + ∑ j, γ j • VB j ν) = _
-    rw [ip_add_r hF (continuous_const.smul co) (csV ν), ip_smul_r, ip_sum_r _ hF fun j => continuous_const.smul (cV j ν).continuous]
+    rw [ip_add_r hF (cts_sm _ co) (csV ν), ip_smul_r, ip_sum_r _ hF fun j => cts_sm _ (cV j ν).continuous]
     simp only [ip_smul_r]
   have oψ : ∀ ν, ip 1 (ψ ν) = 0 := fun ν => by
     change ip 1 (φ ν - g ν) = 0
@@ -257,15 +257,15 @@ theorem ex_p {f : E3 → ℂ} (cf : ContDiff ℝ 1 f) {φ : Fin 3 → E3 → ℂ
     have a2 : ∑ ν, ip (Lam (g ν)) (ψ ν) = 0 := by
       have : ∀ ν, ip (Lam (g ν)) (ψ ν) = ∑ j, conj (γ j * lb j) * ip (VB j ν) (ψ ν) := fun ν => by
         have c : ip (Lam (g ν)) (ψ ν) = ip (∑ j, (γ j * lb j) • VB j ν) (ψ ν) := integral_congr_ae (Eventually.of_forall fun ω => by simp only; rw [Lg ν _ (sph_norm ω)])
-        rw [c, ip_sum_l _ (cψ ν).continuous fun j => continuous_const.smul (cV j ν).continuous]
-        exact Finset.sum_congr rfl fun j _ => by rw [← ip_conj, ip_smul_r, map_mul, ip_conj]
+        rw [c, ip_sum_l _ (cψ ν).continuous fun j => cts_sm _ (cV j ν).continuous]
+        exact Finset.sum_congr rfl fun j _ => by rw [ip_sml]
       simp only [this]
       rw [Finset.sum_comm]
       exact Finset.sum_eq_zero fun j _ => by rw [← Finset.mul_sum, oV, mul_zero]
     have a3 : ∑ ν, ip (g ν) (Lam (g ν)) = ((∑ j, lb j / nb j * ‖cB φ j‖ ^ 2 : ℝ) : ℂ) := by
       have : ∀ ν, ip (g ν) (Lam (g ν)) = ∑ j, ∑ i, conj (γ i) * (γ j * lb j) * ip (VB i ν) (VB j ν) := fun ν => by
         have c : ip (g ν) (Lam (g ν)) = ip (g ν) (∑ j, (γ j * lb j) • VB j ν) := ip_congr_r (Lg ν)
-        rw [c, ip_sum_r _ (cg ν).continuous fun j => continuous_const.smul (cV j ν).continuous]
+        rw [c, ip_sum_r _ (cg ν).continuous fun j => cts_sm _ (cV j ν).continuous]
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [ip_smul_r, ← ip_conj, ig (cV j ν).continuous, ← ip_conj 1 (VB j ν), ip_one_VB, map_zero, mul_zero, zero_add, map_sum, Finset.mul_sum]
         exact Finset.sum_congr rfl fun i _ => by rw [map_mul, ip_conj]; ring
@@ -296,27 +296,27 @@ theorem ex_p {f : E3 → ℂ} (cf : ContDiff ℝ 1 f) {φ : Fin 3 → E3 → ℂ
         simp only [Pi.smul_apply, smul_eq_mul]
         congr 3
         exact Finset.sum_congr rfl fun j _ => by ring)
-      have cj : ∀ j, Continuous (ip (Yx 1 j) f • (xc ν * Yx 1 j)) := fun j => continuous_const.smul ((cx ν).continuous.mul (cY j).continuous)
+      have cj : ∀ j, Continuous (ip (Yx 1 j) f • (xc ν * Yx 1 j)) := fun j => cts_sm _ ((cx ν).continuous.mul (cY j).continuous)
       have cs : Continuous (∑ j, ip (Yx 1 j) f • (xc ν * Yx 1 j)) := by
         have : (∑ j, ip (Yx 1 j) f • (xc ν * Yx 1 j)) = fun x => ∑ j, (ip (Yx 1 j) f • (xc ν * Yx 1 j)) x := by funext x; rw [Finset.sum_apply]
         rw [this]; exact continuous_finsetSum _ fun j _ => cj j
       rw [e, ip_add_l (cφ ν).continuous cs ((cx ν).continuous.mul ch.continuous), ip_sum_l _ (cφ ν).continuous cj]
       congr 1
-      exact Finset.sum_congr rfl fun j _ => by rw [← ip_conj, ip_smul_r, map_mul, ip_conj]
+      exact Finset.sum_congr rfl fun j _ => by rw [ip_sml]
     have p2 : ∀ j, ∑ ν, ip (xc ν * Yx 1 j) (φ ν) = cA φ j + cB φ j := fun j => by
       rw [cA, cB, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun ν _ => ?_
       have e : xc ν * Yx 1 j = al j ν • 1 + VB j ν := by rw [VB]; abel
-      rw [e, ip_add_l (cφ ν).continuous (continuous_const.smul co) (cV j ν).continuous]
+      rw [e, ip_add_l (cφ ν).continuous (cts_sm _ co) (cV j ν).continuous]
       congr 1
-      rw [← ip_conj, ip_smul_r, map_mul, ip_conj]
+      rw [ip_sml]
     have p3 : ∑ ν, ip (xc ν * h) (g ν) = 0 := by
       have e : ∀ ν, ip (xc ν * h) (g ν) = ∑ j, γ j * ip (xc ν * h) (xc ν * Yx 1 j) := fun ν => by
         have o1 : ip (xc ν * h) 1 = 0 := by
           rw [← ip_xc, mul_one, ← ip_conj, oh _ (xc_mem ν), map_zero]
         rw [ig ((cx ν).continuous.mul ch.continuous), o1, mul_zero, zero_add]
         refine Finset.sum_congr rfl fun j _ => ?_
-        rw [VB, ip_sub_r ((cx ν).continuous.mul ch.continuous) ((cx ν).continuous.mul (cY j).continuous) (continuous_const.smul co), ip_smul_r, o1, mul_zero, sub_zero]
+        rw [VB, ip_sub_r ((cx ν).continuous.mul ch.continuous) ((cx ν).continuous.mul (cY j).continuous) (cts_sm _ co), ip_smul_r, o1, mul_zero, sub_zero]
       simp only [e]
       rw [Finset.sum_comm]
       refine Finset.sum_eq_zero fun j _ => ?_

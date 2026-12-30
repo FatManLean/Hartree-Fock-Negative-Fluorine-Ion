@@ -43,7 +43,7 @@ lemma mom1 (i : Fin 3) : ip 1 (xc i) = 0 := by
     exact integral_congr_ae (Eventually.of_forall fun ω => by simp only [Pi.one_apply, map_one, one_mul]; exact h ω.1)
   have s1 : sI 0 1 0 = 0 := by
     have := sI_rot 1 0 0
-    norm_num at this; exact this
+    norm_num at this; first | exact this | exact this.symm
   have s1' : sI 1 0 0 = 0 := by rw [(sI_swap 1 0 0).1, s1]
   have s1'' : sI 0 0 1 = 0 := by rw [← (sI_swap 0 1 0).2, s1]
   fin_cases i
@@ -53,8 +53,11 @@ lemma mom1 (i : Fin 3) : ip 1 (xc i) = 0 := by
 
 lemma mom0 : ip (1 : E3 → ℂ) 1 = (4 * Real.pi : ℂ) := by
   unfold ip
-  simp only [Pi.one_apply, map_one, one_mul, integral_const, sg_univ, Complex.real_smul, mul_one]
-  push_cast; ring
+  have h : ∫ ω : sphere (0 : E3) 1, ((rmon 0 0 0 ω.1 : ℝ) : ℂ) ∂sg = ((4 * Real.pi : ℝ) : ℂ) := by
+    rw [integral_complex_ofReal]; exact congrArg _ sI_zero
+  have e : ∫ ω : sphere (0 : E3) 1, conj ((1 : E3 → ℂ) ω.1) * (1 : E3 → ℂ) ω.1 ∂sg = ∫ ω : sphere (0 : E3) 1, ((rmon 0 0 0 ω.1 : ℝ) : ℂ) ∂sg :=
+    integral_congr_ae (Eventually.of_forall fun ω => by simp [rmon])
+  rw [e, h]; push_cast; ring
 
 /-- sum of squares of the coordinates -/
 lemma xc_sq {x : E3} (hx : ‖x‖ = 1) : ∑ ν, conj (xc ν x) * xc ν x = 1 := by
@@ -87,12 +90,17 @@ lemma ad_xc {f : E3 → ℂ} (cf : ContDiff ℝ 1 f) : ∑ ν, ad (xc ν * f) = 
   have cL : ∀ p, Continuous (La p f) := fun p => La_cont p cf
   have cL2 : ∀ ν p, Continuous (La p (xc ν * f)) := fun ν p => La_cont p ((cx ν).mul cf)
   unfold ad nq
-  rw [← integral_finsetSum _ fun ν _ => sg_int' (continuous_finsetSum _ fun p _ => (cL2 ν p).norm.pow 2), ← integral_const_mul,
-    ← integral_add ((sg_int' (cf.continuous.norm.pow 2)).const_mul 2) (sg_int' (continuous_finsetSum _ fun p _ => (cL p).norm.pow 2))]
+  have J1 : ∀ ν, Integrable (fun ω : sphere (0 : E3) 1 => ∑ p, ‖La p (xc ν * f) ω.1‖ ^ 2) sg := fun ν =>
+    sg_int' (f := fun x => ∑ p, ‖La p (xc ν * f) x‖ ^ 2) (continuous_finsetSum _ fun p _ => (cL2 ν p).norm.pow 2)
+  have J2 : Integrable (fun ω : sphere (0 : E3) 1 => ∑ p, ‖La p f ω.1‖ ^ 2) sg :=
+    sg_int' (f := fun x => ∑ p, ‖La p f x‖ ^ 2) (continuous_finsetSum _ fun p _ => (cL p).norm.pow 2)
+  have J3 : Integrable (fun ω : sphere (0 : E3) 1 => 2 * ‖f ω.1‖ ^ 2) sg :=
+    sg_int' (f := fun x => 2 * ‖f x‖ ^ 2) (continuous_const.mul (cf.continuous.norm.pow 2))
+  rw [← integral_finsetSum _ fun ν _ => J1 ν, ← integral_const_mul, ← integral_add J3 J2]
   refine integral_congr_ae (Eventually.of_forall fun ω => ?_)
   obtain ⟨a0, a1, a2, b0, b1, b2, d0, d1, d2⟩ := La_xc ω.1
   have s := sph_sq (sphn ω)
-  have s' : ω.1 0 ^ 2 + ω.1 1 ^ 2 + ω.1 2 ^ 2 = 1 := by simp only [xc] at s; exact_mod_cast s
+  have s' : ω.1 0 ^ 2 + ω.1 1 ^ 2 + ω.1 2 ^ 2 = 1 := by simp only [xc] at s; exact Complex.ofReal_injective (by push_cast; exact s)
   simp only [Fin.sum_univ_three, La_mul _ (cx _) cf, Pi.add_apply, Pi.mul_apply, a0, a1, a2, b0, b1, b2, d0, d1, d2]
   simp only [xc, ← Complex.normSq_eq_norm_sq, Complex.normSq_apply, Complex.add_re, Complex.add_im, Complex.neg_re, Complex.neg_im,
     Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.zero_re, Complex.zero_im]
@@ -147,12 +155,12 @@ lemma ad_coef {L : ℕ} {F : E3 → ℂ} (hF : F ∈ Vn L) : ad F = ∑ j, Lx L 
         have h1 : Lam (lowP L F) x = ∑ j, ip (Yx L j) F * Lam (Yx L j) x := by
           have : lowP L F = ∑ j, ip (Yx L j) F • Yx L j := rfl
           rw [this, Lam_sum _ fun j => Submodule.smul_mem _ _ (H.mem j)]
-          exact Finset.sum_congr rfl fun j _ => by rw [Lam_smul _ (H.mem j)]; rfl
+          exact Finset.sum_congr rfl fun j _ => by rw [Lam_smul _ (H.mem j)]
         rw [h1, Finset.sum_apply]
         exact Finset.sum_congr rfl fun j _ => by rw [H.ev j x hx]; simp only [Pi.smul_apply, smul_eq_mul]; ring
-      rw [e, ip_sum_r _ (vn_cont ml).continuous fun j => continuous_const.smul (cY j), Complex.ofReal_sum]
+      rw [e, ip_sum_r _ (vn_cont ml).continuous fun j => cts_sm _ (cY j), Complex.ofReal_sum]
       refine Finset.sum_congr rfl fun j _ => ?_
-      rw [ip_smul_r, ← ip_conj, ip_low_j cF j]
+      rw [ip_smul_r, ← ip_conj (Yx L j) (lowP L F), ip_low_j cF j]
       have : ip (Yx L j) F * conj (ip (Yx L j) F) = ((‖ip (Yx L j) F‖ ^ 2 : ℝ) : ℂ) := by rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
       push_cast at this ⊢
       linear_combination (Lx L j : ℂ) * this
@@ -160,10 +168,14 @@ lemma ad_coef {L : ℕ} {F : E3 → ℂ} (hF : F ∈ Vn L) : ad F = ∑ j, Lx L 
     exact_mod_cast this.symm
   exact ⟨sp.trans al, by rw [nF, z, add_zero]⟩
 
+set_option maxHeartbeats 800000 in
 /-- multiplication by the coordinates lowers the degree of a harmonic of degree two only with weight `2/5` -/
 lemma low_xc2 {H : E3 → ℂ} (mH : H ∈ Vn 2) (aH : ad H = 6 * nq H) : ∑ ν, ∑ j, ‖ip (Yx 1 j) (xc ν * H)‖ ^ 2 ≤ 2 / 5 * nq H := by
   have cH := vn_cont mH
-  have mF : ∀ ν, xc ν * H ∈ Vn 3 := fun ν => vn_mul (xc_mem ν) mH
+  have e3 : (1 : ℕ) + 2 = 3 := rfl
+  have mF : ∀ ν, xc ν * H ∈ Vn 3 := fun ν => by
+    have h := vn_mul (xc_mem ν) mH
+    rw [e3] at h; exact h
   have key : ∀ ν, ad (xc ν * H) ≤ 12 * nq (xc ν * H) - 10 * ∑ j, ‖ip (Yx 1 j) (xc ν * H)‖ ^ 2 := by
     intro ν
     have cF := vn_cont (mF ν)

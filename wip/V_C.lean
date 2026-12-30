@@ -40,9 +40,9 @@ lemma ip_split {L : ℕ} {f φ h k : E3 → ℂ} (ch : Continuous h) (ck : Conti
   have e2 : ip (lowP L f) (lowP L φ) = ∑ j, conj (ip (Yx L j) f) * ip (Yx L j) φ := by
     have a : lowP L f = ∑ j, ip (Yx L j) f • Yx L j := rfl
     have b : lowP L φ = ∑ j, ip (Yx L j) φ • Yx L j := rfl
-    rw [a, ip_sum_l _ cm fun j => continuous_const.smul (cY j)]
+    rw [a, ip_sum_l _ cm fun j => cts_sm _ (cY j)]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [← ip_conj, ip_smul_r, map_mul, ip_conj, b, ip_sum_r _ (cY i) fun j => continuous_const.smul (cY j)]
+    rw [ip_sml, b, ip_sum_r _ (cY i) fun j => cts_sm _ (cY j)]
     simp only [ip_smul_r, (harm L).on i, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
   rw [e1, ip_add_r (cl.add ch) cm ck, ip_add_l cm cl ch, ip_add_l ck cl ch, e2, ok _ ml, ← ip_conj (lowP L φ) h, oh _ mk, map_zero]
   ring

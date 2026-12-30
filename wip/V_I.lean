@@ -35,8 +35,8 @@ lemma Kc_mom {r s : ℝ} (hr : 0 < r) (hs : 0 < s) (h : r ≠ s) (k : ℕ) : ∫
   have e : ∫ z in (-1 : ℝ)..1, (Leg.P k).eval z * Kc r s z = Leg.M r s k := by
     unfold Leg.M
     refine intervalIntegral.integral_congr fun z hz => ?_
-    rw [uIcc_of_le (by norm_num)] at hz
-    simp only; rw [Kc_eq hz]
+    rw [Set.uIcc_of_le (by norm_num : (-1 : ℝ) ≤ 1)] at hz
+    rw [Kc_eq hz]
   rw [e, mu]
   rcases lt_or_gt_of_ne h with h | h
   · rw [min_eq_left h.le, max_eq_right h.le]; exact (Leg.M_eq hr h k).1
@@ -91,7 +91,8 @@ lemma lS_best {N : ℕ} {p : Polynomial ℝ} (hp : p.natDegree ≤ N) :
       rw [Polynomial.eval_finset_sum, Finset.mul_sum]
       exact Finset.sum_congr rfl fun k _ => by simp only [Pd, Function.iterate_zero, id, zero_add, Polynomial.eval_mul, Polynomial.eval_C]; ring
     simp only [e]
-    rw [intervalIntegral.integral_finset_sum fun k _ => ((cd.mul (Leg.P k).continuous).intervalIntegrable _ _).const_mul _]
+    rw [intervalIntegral.integral_finset_sum fun k _ => (show IntervalIntegrable (fun z => c k * ((g z - (lS g (N + 1)).eval z) * (Leg.P k).eval z)) volume (-1) 1 from
+      (continuous_const.mul (cd.mul (Leg.P k).continuous)).intervalIntegrable _ _)]
     refine Finset.sum_eq_zero fun k hk => ?_
     rw [intervalIntegral.integral_const_mul, lS_orth cg (Finset.mem_range.1 hk), mul_zero]
   have e : ∀ z, (g z - p.eval z) ^ 2 = (g z - (lS g (N + 1)).eval z) ^ 2 + (2 * ((g z - (lS g (N + 1)).eval z) * (lS g (N + 1) - p).eval z) + ((lS g (N + 1) - p).eval z) ^ 2) := fun z => by
@@ -115,8 +116,8 @@ theorem leg_tail {N : ℕ} {B : ℝ} (hB : ∀ D, N ≤ D → ∑ k ∈ Finset.I
   have b := lS_best cg (N := max N p.natDegree) (p := p) (le_max_right _ _)
   have n0 : (0 : ℝ) < (n : ℝ) + 1 := by positivity
   have small : ∫ z in (-1 : ℝ)..1, (g z - p.eval z) ^ 2 ≤ ε := by
-    have h := intervalIntegral.integral_mono_on (a := (-1 : ℝ)) (b := 1) (by norm_num) (((cg.sub p.continuous).pow 2).intervalIntegrable _ _)
-      (intervalIntegrable_const (c := (1 / ((n : ℝ) + 1)) ^ 2)) fun z hz => by
+    have h := intervalIntegral.integral_mono_on (a := (-1 : ℝ)) (b := 1) (by norm_num) ((show Continuous fun z => (g z - p.eval z) ^ 2 from (cg.sub p.continuous).pow 2).intervalIntegrable _ _)
+      (show IntervalIntegrable (fun _ : ℝ => (1 / ((n : ℝ) + 1)) ^ 2) volume (-1) 1 from intervalIntegrable_const) fun z hz => by
         have := (hp z hz).le
         rw [abs_sub_comm] at this
         rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) this 2
@@ -192,7 +193,7 @@ lemma K_sq {r s : ℝ} (hr : 0 < r) (hs : 0 < s) (h : r ≠ s) : ∫ z in (-1 : 
   have rs : 0 < r * s := mul_pos hr hs
   have p : ∀ z : ℝ, z ≤ 1 → 0 < r ^ 2 + s ^ 2 - 2 * r * s * z := fun z hz => by nlinarith [sq_pos_of_ne_zero (sub_ne_zero.2 h)]
   have d : ∀ z ∈ uIcc (-1 : ℝ) 1, HasDerivAt (fun z => -(1 / (2 * r * s)) * Real.log (r ^ 2 + s ^ 2 - 2 * r * s * z)) (Kc r s z ^ 2) z := fun z hz => by
-    rw [uIcc_of_le (by norm_num)] at hz
+    rw [Set.uIcc_of_le (by norm_num : (-1 : ℝ) ≤ 1)] at hz
     have q := p z hz.2
     have h1 : HasDerivAt (fun z => r ^ 2 + s ^ 2 - 2 * r * s * z) (-(2 * r * s)) z := by
       simpa using ((hasDerivAt_id z).const_mul (2 * r * s)).const_sub (r ^ 2 + s ^ 2)
@@ -232,7 +233,7 @@ theorem me_Yp {g : ℝ → ℝ} (cg : Continuous g) (m k l : ℕ) : ip (Yp m k) 
     have h2 : conj (yf m (Pd m k) ω.1) * yf m (Pd m l) ω.1 = ((q.eval (ω.1 2) : ℝ) : ℂ) := this
     push_cast
     linear_combination (a : ℂ) * b * (g (ω.1 2) : ℂ) * h2
-  rw [e, int_gz (continuous_const.mul (q.continuous.mul cg)), intervalIntegral.integral_const_mul]
+  rw [e, int_gz (show Continuous fun z => a * b * (q.eval z * g z) from continuous_const.mul (q.continuous.mul cg)), intervalIntegral.integral_const_mul]
   congr 1
   have p2 : (0 : ℝ) < 2 * Real.pi := by positivity
   have h1 : a = 1 / √(2 * Real.pi) * (1 / √(Im m (Pd m k) (Pd m k))) := by rw [ha, Real.sqrt_mul p2.le]; field_simp
