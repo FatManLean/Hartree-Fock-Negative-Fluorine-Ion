@@ -36,14 +36,14 @@ def gord (c : GC) (h : Nat) (Kl As Gn : List Nat) (Gq : List (List Nat)) (mg : L
              rec) 108) c.Jm) kd) (Nat.mul 112 o1)))
         (io c.N 0)) Vr) (dl (pl (Nat.add c.n c.a)) 3024 c.M (app Bk Gn) Vr)) As) Gq)
       (Nat.add (Nat.mul (Nat.add (Nat.add (Nat.sub (Nat.pow 2 116) (Nat.pow 2 110)) (Nat.div (Nat.pow 2 107) rec)) (Nat.add (Nat.mul (Nat.mul o1 (Nat.mul Bi Bi)) c.kap) (Nat.mul Bi o))) c.J1)
-         (Nat.add (Nat.mul Bi c.J2) (Nat.mul (Nat.mul (Nat.mul 2 (Nat.mul o1 c.a)) (Nat.mul c.cg Bi)) c.J3)))
-      (Nat.mul (Nat.mul 2 (Nat.mul o1 c.a)) (Nat.mul c.cg Bi)) (Nat.mul (Nat.sub (Nat.mul 256 rec) Bi) c.J1) (Nat.add (Nat.mul Bi be) (Nat.mul Bi g1)))
+         (Nat.add (Nat.mul Bi c.J2) (Nat.mul (Nat.mul (Nat.mul o1 c.a) (Nat.mul c.cg Bi)) c.J3)))
+      (Nat.mul (Nat.mul o1 c.a) (Nat.mul c.cg Bi)) (Nat.mul (Nat.sub (Nat.mul 256 rec) Bi) c.J1) (Nat.add (Nat.mul Bi be) (Nat.mul Bi g1)))
     (cf o c.Jm (Nat.mul (sN Bk) c.E)) (cf o c.Jm (Nat.mul (sN Va) c.E)) (cf o c.Jm (Nat.mul (sN Gn) c.E)) (Nat.div (Nat.pow 2 64) (Nat.mul h (Nat.succ o))) (Nat.succ o))
   (zp Nat.mul Kl (tk c.n Vr)) (tk c.a (dp c.n Vr))
 /-- the first order also subtracts the margin: the rows `As` with the margin already subtracted are used for order 0 -/
-def gnV (c : GC) (h : Nat) (Kl As Gb : List Nat) (Gq : List (List Nat)) (mg : List Nat) (S : List Nat) (C2 : Nat) : List Nat :=
+def gnV (c : GC) (h : Nat) (Kl As Gb : List Nat) (Gq : List (List Nat)) (mg : List Nat) (S : List Nat) (C2 cG : Nat) : List Nat :=
   (fun Gn Gq' As0 => Nat.rec (motive := fun _ => Nat → List Nat → List Nat) (fun _ V => V)
      (fun _ ih o V => ih (Nat.succ o) (gord c h Kl As0 Gn Gq' [] o V)) 12 0 S)
-   (mp (fun g => Nat.sub (Nat.mul 2 C2) g) (tk c.a Gb)) (mp (fun l => mp (fun g => Nat.sub (Nat.mul 2 c.cg) g) (tk c.a l)) Gq) (zp Nat.sub As mg)
+   (mp (fun g => Nat.sub (Nat.mul 2 C2) g) (tk c.a Gb)) (mp (fun l => mp (fun g => Nat.sub (Nat.mul 2 cG) g) (tk c.a l)) Gq) (zp Nat.sub As mg)
 end PU
 end

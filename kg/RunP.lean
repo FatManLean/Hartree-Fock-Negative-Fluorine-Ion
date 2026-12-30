@@ -46,15 +46,18 @@ def PU.t5 (O : OD) (C : CI) : Nat := frM (RM C.p C.h) fun R => ex0F MCd R fun l 
 def PU.t6 (O : OD) (C : CI) : Nat := frM (RM C.p C.h) fun R => ex0F MCd R fun l => exSF MCd O.st l fun xs => FLF 176 60 44 O.BS O.FA xs R.N fun a => 6
 def PU.t7 (O : OD) (C : CI) : Nat := frM (RM C.p C.h) fun R => ex0F MCd R fun l => exSF MCd O.st l fun xs => FLF 176 60 44 O.BS O.FC xs R.N fun a => 7
 def PU.t8 (O : OD) (C : CI) : Nat := frM (RM C.p C.h) fun R => ex0F MCd R fun l => exSF MCd O.st l fun xs => FLF 176 60 44 O.BS O.FD xs R.N fun a => 8
-def PU.s1 (O : OD) (C : CI) : Nat := datF O C 23 0 14 fun xs ph gl => frL (lstK 23 fun a => tn (ia (im (Int.ofNat (Nat.pow 2 (Nat.mul (Nat.mul 112 27) (alS PP.m a)))) (giS PP.m a gl).N) (Int.ofNat PP.C2))) fun Gb => lenN Gb
-def PU.s2 (O : OD) (C : CI) : Nat := datF O C 23 0 14 fun xs ph gl => frL (lstK 23 fun a => tn (ia (if alS PP.m a = 0 then (giS PP.m a gl).N else 0) (Int.ofNat PP.cg))) fun Gb => lenN Gb
-def PU.s3 (O : OD) (C : CI) : Nat := RLA PP false PP.N 0 fun Rl => datF O C 23 0 14 fun xs ph gl => rowL PP.BI Rl [] ph fun As => lenN As
-def PU.s4 (O : OD) (C : CI) : Nat := RLA PP false PP.N 0 fun Rl => datF O C 23 0 14 fun xs ph gl => rowL PP.BI Rl [] ph fun As => pk As
+def PU.asY (O : OD) (P : SP) (D : CD) (Rl : List RW) : Nat := frc (2 * P.L + 1) fun nK => frc P.m fun m => frc (b0S m) fun b0 => frc (nbS m) fun nb => frc (qS m) fun q => frc P.C2 fun C2 => frc P.cg fun cg => frc P.BI fun BI => datF O D.C nK b0 nb fun xs ph gl => rowL BI Rl D.bl ph fun As =>
+  frL (lstK q fun a => tn (ia (im (Int.ofNat (Nat.pow 2 (Nat.mul (Nat.mul 112 27) (alS m a)))) (giS m a gl).N) (Int.ofNat C2))) fun Gb => frL (lstK q fun a => tn (ia (if alS m a = 0 then (giS m a gl).N else 0) (Int.ofNat cg))) fun G0 =>
+  frL (lstK q fun a => tn (ia (if alS m a = 1 then (giS m a gl).N else 0) (Int.ofNat cg))) fun G1 => pk (app As (app Gb (app G0 G1)))
+def PU.s1 (O : OD) (C : CI) : Nat := RLA PP false PP.N 0 fun Rl => datF O C 23 0 14 fun xs ph gl => rowL PP.BI Rl [78845, 237259] ph fun As => lenN As
+def PU.s2 (O : OD) (C : CI) : Nat := frc PP.BI fun BI => RLA PP false PP.N 0 fun Rl => datF O C 23 0 0 fun xs ph gl => rowL BI Rl [] ph fun As => lenN As
+def PU.s3 (O : OD) (C : CI) : Nat := asY O PP ⟨C, [], [], 0, 0, 0⟩ []
+def PU.s4 (O : OD) (C : CI) : Nat := RLA PP false PP.N 0 fun Rl => asY O PP ⟨C, [], [], 0, 0, 0⟩ Rl
 def PU.mgX (P : SP) (m : List Nat) : List Nat := zp (fun i x => Nat.mul x (Nat.pow 2 (Nat.mul 3024 i))) (io P.N 0) m
 def PU.nxX (P : SP) (Jm : Nat) (V : List Nat) : List Nat := mp (fun V => Nat.sub (ev0 112 Jm (io 7 0 |> mp (fun i => Nat.mul 2 i)) V) (ev0 112 Jm (io 6 0 |> mp (fun i => Nat.succ (Nat.mul 2 i))) V)) V
 def PU.rwX (R : RW) : List Nat := R.P :: R.M :: R.sh :: R.jb :: []
 end
-def upk (n k : Nat) : Array Expr := ((List.range k).map fun i => mkRawNatLit ((n >>> (160000*i)) % 2^160000)).toArray
+def upk (n k : Nat) : Array Expr := ((List.range k).map fun i => mkRawNatLit ((n >>> (160000*i)) &&& (2^160000 - 1))).toArray
 def fP (k : Nat) (e : Expr) : CoreM Expr := do return mkL (mkConst ``Nat) (upk (match (← fN (mkApp (mkConst ``pk) e)) with | .lit (.natVal n) => n | _ => 0) k)
 def fld (s : Name) (e : Expr) : Expr := mkApp (mkConst s) e
 def boolT (e : Expr) : Bool := e.isConstOf ``Bool.true

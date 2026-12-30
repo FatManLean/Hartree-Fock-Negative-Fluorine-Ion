@@ -43,7 +43,7 @@ def PU.nxX (P : SP) (Jm : Nat) (V : List Nat) : List Nat := mp (fun V => Nat.sub
 def PU.rlX (P : SP) (v : Bool) (i : Nat) : RW := RLF P v i fun R => R
 def PU.rwX (R : RW) : List Nat := R.P :: R.M :: R.sh :: R.jb :: []
 end
-def upk (n k : Nat) : Array Expr := ((List.range k).map fun i => mkRawNatLit ((n >>> (160000*i)) % 2^160000)).toArray
+def upk (n k : Nat) : Array Expr := ((List.range k).map fun i => mkRawNatLit ((n >>> (160000*i)) &&& (2^160000 - 1))).toArray
 def fP (k : Nat) (e : Expr) : CoreM Expr := do return mkL (mkConst ``Nat) (upk (match (← fN (mkApp (mkConst ``pk) e)) with | .lit (.natVal n) => n | _ => 0) k)
 def fld (s : Name) (e : Expr) : Expr := mkApp (mkConst s) e
 def boolT (e : Expr) : Bool := e.isConstOf ``Bool.true
@@ -71,14 +71,23 @@ def run (i1 every : Nat) : CoreM Unit := do
     let D := cs.appFn!.appArg!; let mg := ms.appFn!.appArg!; cs ← wh cs.appArg!; ms ← wh ms.appArg!
     let O := mkConst (if i < nHi then ``PU.OP1 else ``PU.OP0)
     let c0 ← cpu
+    lg "start"
     let inn := boolT (← wh (fld ``PU.CI.inn (fld ``PU.CD.C D)))
-    let d := upk (natv (← fN (mkApp4 (mkConst ``PU.asY) O P D (if inn then RlT else RlF)))) (N + 3*q)
+    lg s!"inn {inn} N {N} q {q}"
+    let d0 ← fN (mkApp4 (mkConst ``PU.asY) O P D (if inn then RlT else RlF))
+    lg s!"packed {((← cpu)-c0)/1000}"
+    let d := upk (natv d0) (N + 3*q)
     let As := mkL tN (d.extract 0 N); let Gb := mkL tN (d.extract N (N+q)); let g0 := mkL tN (d.extract (N+q) (N+2*q)); let g1 := mkL tN (d.extract (N+2*q) (N+3*q))
     let c1 ← cpu; lg s!"data {(c1-c0)/1000}"
     let Gq := ((List.range N).map fun r => if r < q0 then (if r == 0 then g0 else g1) else mkL tN #[]).toArray
     let mg ← fP N (mkApp2 (mkConst ``PU.mgX) P mg)
     let c2 ← cpu; lg s!"coupl {(c2-c1)/1000}"
-    let V ← fP N ((mkAppN (mkConst ``PU.gnV) #[G, fld ``PU.CI.h (fld ``PU.CD.C D), Kl, As, Gb, mkL tLN Gq, mg, mkL tN S, fld ``PU.SP.C2 P]))
+    let V ← fP N ((mkAppN (mkConst ``PU.gnV) #[G, fld ``PU.CI.h (fld ``PU.CD.C D), Kl, As, Gb, mkL tLN Gq, mg, mkL tN S, fld ``PU.SP.C2 P, fld ``PU.SP.cg P]))
+    let mut vl := V; let mut s := ""
+    for _ in [0:3] do
+      let v := natv vl.appFn!.appArg!; s := s ++ s!"[{v.log2}] " ++ toString ((List.range 6).map fun o => ((((v >>> (112*o)) &&& (2^112-1)) : Nat) : Int) - 2^40) ++ "\n"; vl := vl.appArg!
+    lg s
+    lg s!"S0 {(natv S[0]!) &&& (2^112-1)} As0 {((natv As.appFn!.appArg!) &&& (2^112-1)).log2}"
     let c3 ← cpu; lg s!"gen {(c3-c2)/1000}"
     let ok ← wh (mkAppN (mkConst ``PU.cellB) #[O, P, fld ``PU.CD.C D, fld ``PU.CD.bl D, fld ``PU.CD.BT D, fld ``PU.CD.bm D, fld ``PU.CD.DA D, fld ``PU.CD.er D, V])
     let c4 ← cpu; lg s!"check {(c4-c3)/1000}"
