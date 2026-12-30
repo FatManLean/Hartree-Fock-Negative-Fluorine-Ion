@@ -37,7 +37,7 @@
 
 - `paper/`: the write-up, with proofs of the reductions and the numerical tables
 - `code/`: the exact certificate and the numerics
-- `wip/`: the Lean files for H3 so far. The 114 files listed in `wip/VERIFIED.md` were checked on December 30 with the official Lean 4.33.1 and
+- `wip/`: the Lean files for H3 so far. The 118 files listed in `wip/VERIFIED.md` were checked on December 30 with the official Lean 4.33.1 and
   the real Mathlib modules they use, with no proofs skipped: no errors, no `sorry`, standard axioms only
 - `cert/`: the program that searches for the certificate, and its data (floating point, not a proof)
 - `src/`: the site's Lean statement, the reduction, and the proofs of H1 and H2, compiled by the workflow on this branch
