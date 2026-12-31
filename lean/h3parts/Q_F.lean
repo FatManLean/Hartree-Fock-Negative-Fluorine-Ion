@@ -6,13 +6,13 @@ namespace PU
 open PK
 noncomputable section
 
-def allN (n : ℕ) (p : ℕ → Bool) : Bool := Nat.rec (motive := fun _ => Bool) true (fun k ih => and (p k) ih) n
-lemma allN_is {p : ℕ → Bool} : ∀ {n : ℕ}, allN n p = true → ∀ i < n, p i = true
+def alR (n : ℕ) (p : ℕ → Bool) : Bool := Nat.rec (motive := fun _ => Bool) true (fun k ih => and (p k) ih) n
+lemma alR_is {p : ℕ → Bool} : ∀ {n : ℕ}, alR n p = true → ∀ i < n, p i = true
   | 0, _, i, hi => absurd hi (Nat.not_lt_zero i)
   | n + 1, h, i, hi => by
-    obtain ⟨h1, h2⟩ := (Bool.and_eq_true_iff).1 (show and (p n) (allN n p) = true from h)
+    obtain ⟨h1, h2⟩ := (Bool.and_eq_true_iff).1 (show and (p n) (alR n p) = true from h)
     rcases Nat.lt_succ_iff_lt_or_eq.1 hi with q | q
-    · exact allN_is h2 i q
+    · exact alR_is h2 i q
     · rw [q]; exact h1
 /-- rows of a matrix -/
 def rwT (T : List (List ℕ)) (i : ℕ) : List ℕ := List.rec (motive := fun _ => ℕ → List ℕ) (fun _ => []) (fun a _ ih k => Nat.rec (motive := fun _ => List ℕ) a (fun j _ => ih j) k) T i
@@ -32,7 +32,7 @@ lemma nlt_mp_pk : ∀ (T : List (List ℕ)) (i : ℕ), i < lenN T → nlt (mp pk
   | a :: T, i + 1, h => nlt_mp_pk T i (Nat.lt_of_succ_lt_succ h)
 
 /-- sizes of a matrix of digits -/
-def szT (N : ℕ) (T : List (List ℕ)) : Bool := and (Nat.beq (lenN T) N) (allN N fun i => and (Nat.beq (lenN (rwT T i)) N) (allN N fun j => Nat.ble (nlt (rwT T i) j) (Nat.pow 2 40 + Nat.pow 2 40 - 1)))
+def szT (N : ℕ) (T : List (List ℕ)) : Bool := and (Nat.beq (lenN T) N) (alR N fun i => and (Nat.beq (lenN (rwT T i)) N) (alR N fun j => Nat.ble (nlt (rwT T i) j) (Nat.pow 2 40 + Nat.pow 2 40 - 1)))
 
 /-- entries as real numbers -/
 def tR (T : List (List ℕ)) (i j : ℕ) : ℝ := ((nlt (rwT T i) j : ℝ) - 2 ^ 40) / 2 ^ 34
@@ -41,9 +41,9 @@ lemma lit_dig {P : SP} (hN : 0 < P.N) {T : List (List ℕ)} (h : szT P.N T = tru
   obtain ⟨h1, h2⟩ := (Bool.and_eq_true_iff).1 h
   have hl : lenN T = P.N := Nat.eq_of_beq_eq_true h1
   have hr : ∀ i < P.N, lenN (rwT T i) = P.N ∧ ∀ j < P.N, nlt (rwT T i) j < 2 ^ 41 := fun i hi => by
-    obtain ⟨a, b⟩ := (Bool.and_eq_true_iff).1 (allN_is h2 i hi)
+    obtain ⟨a, b⟩ := (Bool.and_eq_true_iff).1 (alR_is h2 i hi)
     refine ⟨Nat.eq_of_beq_eq_true a, fun j hj => ?_⟩
-    have := Nat.le_of_ble_eq_true (allN_is b j hj)
+    have := Nat.le_of_ble_eq_true (alR_is b j hj)
     have e : Nat.pow 2 40 + Nat.pow 2 40 - 1 = 2 ^ 41 - 1 := by norm_num
     rw [e] at this
     omega
@@ -59,7 +59,7 @@ lemma lit_dig {P : SP} (hN : 0 < P.N) {T : List (List ℕ)} (h : szT P.N T = tru
       exact (hr _ (Nat.div_lt_of_lt_mul ht)).2 _ (Nat.mod_lt _ hN)
     · rw [ds]; positivity
   · rw [nlt_mp_pk T r (by rw [hl]; exact hr'), pkR_dv, (hr r hr').1]
-    refine dv_congr fun j hj => ?_
+    refine dv_congr _ fun j hj => ?_
     show nlt (rwT T r) j = ∑ a ∈ range 13, d a (r * P.N + j) * (2 ^ 112) ^ a
     rw [Finset.sum_range_succ', Finset.sum_eq_zero fun a _ => by rw [ds, zero_mul], zero_add, pow_zero, mul_one, d0 r hr' j hj]
   · unfold SV tR
