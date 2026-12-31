@@ -124,3 +124,6 @@ theorem datN_ok {O : OR0} {R : OR} (hO : O.Ok R) {C : CI} {nK b0 nb n1 n2 n3 : â
       rw [Int.ofNat_eq_natCast, Int.cast_natCast]; rfl
 end
 end PU
+#print axioms PU.appM_len
+#print axioms PU.lst_len
+#print axioms PU.datN_ok

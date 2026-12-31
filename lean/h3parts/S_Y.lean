@@ -285,3 +285,6 @@ lemma cs_a {i t N : ℕ} (hi : n ≤ i) : ∑ j ∈ range N, (cmS m L nc n s α 
 end
 end
 end PU
+#print axioms PU.cs_ws
+#print axioms PU.cs_f
+#print axioms PU.cs_a

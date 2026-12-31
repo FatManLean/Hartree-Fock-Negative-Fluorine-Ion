@@ -81,3 +81,6 @@ theorem sec_zone {D : RD} {F : HR.Fs} (h1 : F.C1) {R : OR} {L n : â„•} (l3 : 3 â
   exact this
 end
 end PU
+#print axioms HU.ptT_deriv
+#print axioms HU.ptT_gain
+#print axioms PU.sec_zone

@@ -98,3 +98,6 @@ lemma nlt_lst : ∀ (n : ℕ) (b : ℕ → ℕ) (i : ℕ), i < n → nlt (lst n 
   | n + 1, b, i + 1, h => by rw [lst_succ]; exact nlt_lst n _ i (by omega)
 end
 end PU
+#print axioms PU.fOv_is
+#print axioms PU.wMv_is
+#print axioms PU.nlt_lst

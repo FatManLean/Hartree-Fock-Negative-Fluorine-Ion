@@ -95,3 +95,6 @@ lemma phMF_eq (P0 P1 P2 W : MD) (tl : List MD) (k : List MD → β) : phMF P0 P1
   unfold phMF; simp only [frM_eq]; rfl
 end
 end PU
+#print axioms PU.pwMF_eq
+#print axioms PU.tlMF_eq
+#print axioms PU.phMF_eq

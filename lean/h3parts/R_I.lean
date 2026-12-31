@@ -78,3 +78,6 @@ lemma mkKN_eq (P : SP) (k : KN → δ) : mkKN P k = k (toKN P) := by
   with_reducible rfl
 end
 end PU
+#print axioms PU.tk0_jN
+#print axioms PU.M_gen
+#print axioms PU.mkKN_eq

@@ -397,3 +397,6 @@ lemma tq_pad {L : ℕ} (h0 : 0 < L) (h2 : L ≤ 51) (M : ℕ) (b : ℕ → ℕ) 
   rw [pd_eq, e]; exact tq_eq (by omega) (by omega) (by omega) M _ rows
 end
 end PU
+#print axioms PU.tq_eq
+#print axioms PU.dq_pad
+#print axioms PU.tq_pad

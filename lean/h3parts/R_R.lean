@@ -111,3 +111,5 @@ theorem node_low {D : RD} {F : HR.Fs} (h1 : F.C1) (hF : FDec F) {ρ : ℝ} (hρ 
   rw [e]; exact key
 end
 end PU
+#print axioms PU.lin_ii
+#print axioms PU.node_low

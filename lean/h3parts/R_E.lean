@@ -77,3 +77,6 @@ theorem rtl_ok {m L nc n N AB BI s na i : ℕ} {a : ℕ → ℕ} {v : Bool} (hi 
     exact Finset.sum_le_sum fun j _ => by omega
 end
 end PU
+#print axioms PU.mod_ones
+#print axioms PU.prF_mod
+#print axioms PU.rtl_ok

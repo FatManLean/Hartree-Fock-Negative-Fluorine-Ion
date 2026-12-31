@@ -89,3 +89,6 @@ theorem budF_un {m N n nc q0 nK nC qa HN offH S nb : ℕ} {W : ℕ → ℕ} {re 
       · rw [if_neg h3, bl0 _ _ h3]; rfl
 end
 end PU
+#print axioms PU.mp_lstM
+#print axioms PU.andl_lst
+#print axioms PU.budF_un

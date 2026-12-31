@@ -193,3 +193,6 @@ theorem stepN_sound {O : OR0} {R : OR} (hO : O.Ok R) {P : SP} {na : ℕ} {a : �
       exact ⟨Q, q1, q2.trans (Nat.le_of_ble_eq_true z), q3⟩
 end
 end PU
+#print axioms PU.b0S_nbS
+#print axioms PU.jbF_lt
+#print axioms PU.stepN_sound

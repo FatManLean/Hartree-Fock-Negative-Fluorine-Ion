@@ -184,3 +184,6 @@ theorem cvt {w D q m s : ℕ} {F : ℕ → ℝ → ℝ} {N : ℤ} {B δ : ℕ �
 end Fv
 end
 end PU
+#print axioms PU.Fv.rnd
+#print axioms PU.Fv.get
+#print axioms PU.Fv.cvt

@@ -137,3 +137,6 @@ theorem zone_pt {M : ℝ → Fin n → Fin n → ℝ} {N : ℝ → Fin n → Fin
   rw [w1, w2, w3]
   nlinarith [h1, h2, h3, h4]
 end HU
+#print axioms HU.dgT_qf
+#print axioms HU.rect_le
+#print axioms HU.zone_pt

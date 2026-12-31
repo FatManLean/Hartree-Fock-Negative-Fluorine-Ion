@@ -149,3 +149,6 @@ theorem chain_cert2 {R : OR} {P : SP} {na : ℕ} {a : ℕ → ℕ} (hP : P.Okc n
 
 end
 end PU
+#print axioms PU.chN_sound
+#print axioms PU.chF_sound
+#print axioms PU.chain_cert2

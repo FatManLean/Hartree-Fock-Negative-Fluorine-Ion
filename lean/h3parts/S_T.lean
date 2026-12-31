@@ -131,3 +131,6 @@ theorem hoV {J m : ℕ} {e : ℕ → ℝ → ℝ} {R BR : ℕ} {rr : ℝ → ℝ
     · rw [lst_succ]; exact le_rfl
 end
 end PU
+#print axioms PU.hoB2_eq
+#print axioms PU.hoS_ok
+#print axioms PU.hoV

@@ -159,3 +159,6 @@ theorem bud_ok {m L nc n N AB AB' BI s na q0 h : ℕ} {a : ℕ → ℕ} {v : Boo
         exact Nat.mul_le_mul_right _ ((k _).trans (by split_ifs <;> norm_num))
 end
 end PU
+#print axioms PU.nC_le
+#print axioms PU.gi0
+#print axioms PU.bud_ok

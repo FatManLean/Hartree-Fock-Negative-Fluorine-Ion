@@ -194,3 +194,6 @@ theorem famN_ok {F : FR} {zl : List ℕ} {m L J : ℕ} {z : ℕ → ℕ} {a : �
   rw [hr_eq]; unfold fnF; simp only [zero_mul, zero_add]
 end
 end PU
+#print axioms PU.hoS_lt
+#print axioms PU.X_val
+#print axioms PU.famN_ok

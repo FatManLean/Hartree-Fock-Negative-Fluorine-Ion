@@ -82,3 +82,5 @@ theorem geoB_is {Y : ℕ} (hY : 0 < Y) {e : ℕ → ℕ → Bool} : ∀ (ds : Li
       rw [rhoC_cons]; exact i5
 end
 end PU
+#print axioms PU.geo1_is
+#print axioms PU.geoB_is

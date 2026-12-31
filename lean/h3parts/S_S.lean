@@ -100,3 +100,6 @@ lemma block_get {z L : ℕ} (hz : 0 < z) {W : ℕ → ℤ} (hW : ∀ k < L, |W k
 end
 end
 end PU
+#print axioms PU.sumv
+#print axioms PU.Fv.block
+#print axioms PU.block_get

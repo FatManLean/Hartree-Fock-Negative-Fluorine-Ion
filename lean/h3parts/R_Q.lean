@@ -207,3 +207,6 @@ theorem lim_top {D : RD} {R : OR} {F : HR.Fs} (hF : FDec F) (cu : ContDiff ℝ 1
   exact (zone_vf Z (ne_of_gt hr) _).symm
 end
 end PU
+#print axioms PU.quad_lim
+#print axioms PU.lim_zero
+#print axioms PU.lim_top

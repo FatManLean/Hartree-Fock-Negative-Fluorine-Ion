@@ -269,3 +269,5 @@ theorem cell_go2 {q q0 KA KG KT kb dA dG dT : ℕ} (hf : FitQ c q KA KG KT kb dA
 end
 end
 end PU
+#print axioms PU.cell_core2
+#print axioms PU.cell_go2

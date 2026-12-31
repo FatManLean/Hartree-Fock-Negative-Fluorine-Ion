@@ -186,3 +186,4 @@ theorem cell_sec2 {c : UC} {m L q qa nb q0 KA KG KT kb dA dG dT : ℕ} (hmL : m 
     exact this
 end
 end PU
+#print axioms PU.cell_sec2

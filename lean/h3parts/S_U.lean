@@ -99,3 +99,6 @@ lemma hoB2L_eq (BR MK Y m L : ℕ) : ∀ (gs : List ℕ),
       · exact h2 o2 g' q
 end
 end PU
+#print axioms PU.exS_len
+#print axioms PU.zS_len
+#print axioms PU.hoB2L_eq

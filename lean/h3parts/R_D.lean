@@ -82,3 +82,4 @@ lemma sig_ok {N n AB h : ℕ} {d : ℕ → ℕ → ℕ} (hd : ∀ a < 13, ∀ j 
   rw [asum_eq (by norm_num) hb rfl (hsum.trans (by norm_num)), S]
 end
 end PU
+#print axioms PU.sig_ok

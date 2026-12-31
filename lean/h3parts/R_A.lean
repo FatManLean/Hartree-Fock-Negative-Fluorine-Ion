@@ -167,3 +167,5 @@ theorem cell_true2 {m L n N AB BI εT CM km : ℕ} {RL : Bool → ℕ → RW} {c
 
 end
 end PU
+#print axioms PU.gSv
+#print axioms PU.cell_true2

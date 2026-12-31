@@ -81,3 +81,5 @@ theorem UCert.back (C : UCert ι A G e K) {R : ℝ} (h1 : C.ρ C.n ≤ R) {S₁ 
     · have : k + 1 = C.n := le_antisymm h h'
       rw [this, s2, show k = C.n - 1 by omega]; exact j
 end HU
+#print axioms HU.UCert.front
+#print axioms HU.UCert.back

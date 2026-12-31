@@ -36,3 +36,4 @@ theorem all_low_ae {D : RD} {F : Fs} {L : ℕ} {a b : ℝ} (hab : a ≤ b) {S : 
         rw [e]; linarith
 
 end HR
+#print axioms HR.all_low_ae

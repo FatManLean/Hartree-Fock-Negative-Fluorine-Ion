@@ -163,3 +163,6 @@ theorem ucvF_eq {N n AB h C2 cg q : ℕ} (n0 : 0 < n) (hn : n ≤ N) (hN : N ≤
   simp only [cN, cn, cu]
 end
 end PU
+#print axioms PU.u_AB
+#print axioms PU.u_hX
+#print axioms PU.ucvF_eq
