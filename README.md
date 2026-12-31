@@ -566,3 +566,6 @@ USER'S ORDER (2:52 PM, supersedes "stop Lean"): same strategy, three tasks: (1) 
 
 - (Dec 30, 7:48 PM ET) LEAN (h3parts, local quick check, not yet real library): S_P cell_core2/cell_go2 (digit sums sbd), S_Q Fv (per-function bounds), S_R frc.. = plain, S_S sumv/block, S_T hoV, S_U selG/FR.Ok, S_V famN_ok, S_W/S_X datN_ok (cell data = models of C.fn and R.G).  Kernel definitions in kg/NF.py final form: budF with rtl (angular sums) and exact jb; all 62 cells y=.3 m=0 pass (94 s); m=1,2,3 passed with the previous budget (rerun with go2.sh).
 - NEXT: S_Y = SecC (explicit cmS, row sums), cell_sec2 with row budgets, stepN soundness, then target theorems S_G/S_H..S_N for the new cells.
+
+- (Dec 30, 8:14 PM ET) Penalty test (penB / nearB) is in the kernel step: PD data from kg/pen.py, exact positions as fractions, K=4096, y = Ych/2^43; y=.3 m=1: all 61 cells pass ALL 18 flags.  ri needs 24 terms when h<12.  LEAN: S_Y (SecC, column sums), S_Z cell_sec2, R_A cell_true2 compile (quick check).
+- NEXT: R_B: soundness of stepN (conclusion like cellB_sound + penB/nearB facts), chain over cells, then sector theorem.

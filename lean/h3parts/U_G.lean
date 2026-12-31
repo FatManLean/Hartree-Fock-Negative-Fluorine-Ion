@@ -82,8 +82,8 @@ structure Fit (c : UC) (KA KG kb dA dG : ℕ) : Prop where
   nk : c.n + c.ka ≤ c.N
   nN : c.n < c.N
   p0 : 0 < c.p
-  L39 : c.L ≤ 39
-  N43 : c.N ≤ 43
+  L39 : c.L ≤ 199
+  N43 : c.N ≤ 199
   b : c.b + 1 < c.w
   cB : kb * 2 ^ c.b ≤ c.cB
   cB1 : 2 ^ c.b ≤ c.cB

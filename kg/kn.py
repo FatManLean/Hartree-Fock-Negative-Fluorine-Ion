@@ -79,7 +79,7 @@ def cellsN(c,P):
     for i in range(i0,len(c.cells)): T[i]=f;f*=1-Q(1,c.cells[i][1])
     for t_,(t,h,near,q,Sg,(b,pc,mg,er,th)) in zip(T,c.cells):
         assert abs(float(t_)-t)<1e-9*t,(float(t_),t)
-        r_=t_*y_;r=float(r_);inn=t<=1;ri=[round(Q(1<<60)/(r_*Q(h)**k))*(-1)**k for k in range(14)];ti=[round(Q(1<<44)/(t_*Q(h)**k))*(-1)**k for k in range(14)];w_,*_=c.bounds(t,h)
+        r_=t_*y_;r=float(r_);inn=t<=1;ri=[round(Q(1<<60)/(r_*Q(h)**k))*(-1)**k for k in range(24 if h<12 else 14)];ti=[round(Q(1<<44)/(t_*Q(h)**k))*(-1)**k for k in range(14)];w_,*_=c.bounds(t,h)
         p,t4=round(r_*(1<<60)),round(t_*(1<<44));yh=Y if not near else math.ceil(y*(1+th)*2**43)
         ci='⟨%d, %d, %d, %s, %s, %s, %s, %d⟩'%(p,h,t4,'true' if inn else 'false',ll(map(lit,ri)),ll(map(lit,ti)),ll([lit(-round(x*(1<<44))) for x in pc]),yh)
         rc=r*(1+ch.CW/h);pp=max(abs(c.ft(rc*c.O.f['P%d'%i](rc))).sum() for i in range(3));z=t*(1+1/h);BT=int(1.05*max(pp,y/2*max(1.,z**(2*c.L+2) if z>1 else z*z) if inn else max(r/2*(1+1/h),y/2))*2**44)+100;bs=[max(1,math.ceil(x*2**34)) for x in b] if not near else []

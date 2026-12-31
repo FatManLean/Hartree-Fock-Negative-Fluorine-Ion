@@ -52,7 +52,7 @@ structure FitQ (c : UC) (q KA KG KT kb dA dG dT : ℕ) : Prop where
   ka : c.ka = 0
   p : c.p < 16
   q0 : 0 < q
-  q39 : q ≤ 39
+  q39 : q ≤ 199
   N : c.N = c.n + q
   qs : q * 2 ^ (c.b + 1) < 2 ^ c.w
   dA : dA ≤ dT
