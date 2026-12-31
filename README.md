@@ -75,7 +75,9 @@ parts to the site.
   with the missing orbital along an axis and 0.0185 for the second extreme orientation, against a limit of 0.0239. Every other orientation lies
   below the larger of the two if the cost has the form in `HR.orient`; at five further orientations the computed totals agree with that formula to 12 digits. An earlier choice of the operator had 0.0182 against 0.0208.
   With a changed multiplier (cut at 8 instead of 20, plus a shift of the potential), one single radial inequality covers every distance from 8 to infinity: its lowest value
-  is above 0.01 in two separately written programs. With this change the same kind of certificate also passes at 4.4, 5.3, 6.4 and 7.8 (one program), and the total cost
+  is above 0.01 in two separately written programs.
+  The bound is now also certified with whole-number arithmetic and rounding bounds, from exact input data, with the reserve 0.001 (10,240 cells per sector; two elimination methods on
+  the same input; partial waves 0, 1 and one bound for all from 2 on). This is a computer-assisted proof on paper, not a Lean proof. Its programs are not in this repository. With this change the same kind of certificate also passes at 4.4, 5.3, 6.4 and 7.8 (one program), and the total cost
   stays near 0.019 (0.0190 up to distance 7.8).
   With `HR.move`, the distances from 0 to 0.0119 pass as one block, and 24 blocks reach 0.095 (one program, without the linear term).
 - **Reference energy:** the energy of the reference with one missing orbital is -99.385695 and the limit for the total cost is 0.023911 (separate programs agree; not yet in Lean).
