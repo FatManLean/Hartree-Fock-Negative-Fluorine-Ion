@@ -672,3 +672,8 @@ G. Cert2 fields hO hOh hVe hC hk hD h1 h2; reference energy; src/H3.lean.
 ## Dec 31, 3:50 PM: Astra v7 (/home/claude/astra_v7, NEVER on GitHub): FAR INEQUALITY (*) CERTIFIED (integers, t=.001, op C8 TG.12 full s, R1 12/25 R2 331/50 k 97/100)
 - certify.py and chord.py re-run by me at H=512: PASS (14 s); code and README read, formulas match QUESTION.md; same input module for both.  H=128 fails (l=0), so Lean needs ~512/unit or a better scheme.
 - NOT done: Lean checker, Lean analytic step ((*) => all y>=8), source cost y>=8.
+
+## Dec 31, 4:05 PM: Astra v8 (/home/claude/astra_v8, copy _run; NEVER on GitHub): far certificate on 552 cells/sector
+- Re-run by me: export.py regenerates all 54 batch files byte for byte; forward+reverse pass; all 1659 kernel checks OK (96 s, 2 cores), 0 errors; Reduction/Limit/FieldBound/Rounding compile, standard axioms.
+- Covers arithmetic only.  OPEN for item 2: (a) enclosures of exp/potential in Lean, (b) continuum -> matrix, (c) chaining of blocks + index argument (block output = next input NOT checked in Lean),
+  (d) singular field: apply HR.field with A=al (x-c)/(2(d+s)), weight k al+s, then H3.fieldLimit; H3.assemble then gives (*) => all y>=8, (e) source cost y>=8.
