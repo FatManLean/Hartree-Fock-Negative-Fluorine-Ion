@@ -67,6 +67,8 @@ parts to the site.
   - **the orientation of the missing orbital:** a cost built from the seven rotation and spin invariants of degree (2,2) is fixed by its values `R`, `C`, `M` at three
     orientations (`HR.orient`), and its largest value is the larger of `R` and `M` when `C` does not exceed `R` (`HR.orient_le`). Not yet proved in Lean: that the cost of the
     certificate has this form.
+  - **moving the point charge:** for every H¹ function, moving the charge by a distance `d` changes its energy by at most `d` times the kinetic integral
+    (`HR.move`). For the small distances this gives a much simpler step than the one above.
 - **Tested in Lean's kernel:** a copy of this program passes all its checks on every cell at distance 0.3 for the sectors m = 0, 1, 2, 4, and at 0.64 and 1.3 for
   m = 0 (56 to 65 cells each, 20 to 130 seconds per sector). The other distances and sectors, and the assembly for every distance, are still to be done.
 - **Floating point only, not a proof:** one program finds a certificate in every sector m = 0 to 3 at all 18 distances below 4.3. The total cost is 0.0188
@@ -75,19 +77,20 @@ parts to the site.
   With a changed multiplier (cut at 8 instead of 20, plus a shift of the potential), one single radial inequality covers every distance from 8 to infinity: its lowest value
   is above 0.01 in two separately written programs. With this change the same kind of certificate also passes at 4.4, 5.3, 6.4 and 7.8 (one program), and the total cost
   stays near 0.019 (0.0190 up to distance 7.8).
+  With `HR.move`, the distances from 0 to 0.0119 pass as one block, and 24 blocks reach 0.095 (one program, without the linear term).
 - **Reference energy:** the energy of the reference with one missing orbital is -99.385695 and the limit for the total cost is 0.023911 (separate programs agree; not yet in Lean).
 - **Known defect of the printed operator data:** in `cert/kernel/ops/s/data_r.txt` the coefficients of 1/r³ add up to -6.4e-17 instead of exactly zero, because the decimals are
   rounded. The exact operator does not have this term. The numbers for the Lean proof must be produced exactly, not from these decimals.
 - **Tried and failed:** several shorter ways to verify the two-electron inequality. One used an inequality that is false in general, the others
   miss numerically. A simpler version of the operator with purely local couplings also misses.
-- **Missing:** the certificates for all distances and sectors (about 430 distances, an estimate from floating-point runs), the kernel check of the numbers in the step between
+- **Missing:** the certificates for all distances and sectors (about 300 blocks of distances, an estimate from floating-point runs), the kernel check of the numbers in the step between
   neighbouring distances (they pass in floating point with distances 0.5 to 1.5 percent apart where tested), the link between the forms used in `PU.node_fin` and
-  `HR.between`, very small distances, the Lean proof for the distances above 5, the proof that the cost has the form in `HR.orient` and its total over all distances, the reference energy in Lean, and the final assembly.
+  `HR.between`, the certificates and the linear term for the small-distance blocks, the Lean proof for the distances above 5, the proof that the cost has the form in `HR.orient` and its total over all distances, the reference energy in Lean, and the final assembly.
 
 ## What is in this repository
 
 - [`src/`](src): the site's Lean statement (`S.lean`), the reduction (`R1.lean`), and the proofs of H1 and H2. The workflow in `.github/` compiles them with Mathlib
-- [`wip/`](wip): the Lean files for H3 so far. The 198 files listed in [`wip/VERIFIED.md`](wip/VERIFIED.md) were checked on December 30 and 31 with the official Lean 4.33.1 and
+- [`wip/`](wip): the Lean files for H3 so far. The 199 files listed in [`wip/VERIFIED.md`](wip/VERIFIED.md) were checked on December 30 and 31 with the official Lean 4.33.1 and
   the real Mathlib modules they use, with no proofs skipped: no errors, no `sorry`, standard axioms only. `wip/order` gives the compile order
 - [`cert/`](cert): the programs that search for the H3 certificate, and their data (floating point, not a proof). `cert/kernel/` holds the newest version, which writes the
   whole numbers for the test in Lean's kernel. In `cert/kernel/`, `opdata.py`, `eps.py`, `chain.py`, `cost.py` and `scan_far.py` run from any folder;
