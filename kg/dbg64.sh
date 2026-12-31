@@ -1,0 +1,1 @@
+cd /home/claude/kg; OPENBLAS_NUM_THREADS=1 python3 kn.py .64 0 .02 OPN_d.lean > OPN_d.log 2>&1; ./lo.sh OPN_d >> OPN_d.log; python3 RunD.py OPN_d 33,36 rund.log; rm -f rund.log; ./ro.sh RunD.lean 900 30 > rund.out 2>&1

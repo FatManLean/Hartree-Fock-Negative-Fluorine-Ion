@@ -26,7 +26,7 @@ lemma geo1_is {Y a b : ℕ} {C : CI} (ck : geo1 Y a b C = true) (hY : 0 < Y) (ha
   have e3 : (C.p : ℝ) * b ≤ 2 ^ 60 * a + b := by exact_mod_cast Nat.le_of_ble_eq_true k3
   have e4 : (2 : ℝ) ^ 87 * a ≤ (C.t + 1) * (Y * b) := by exact_mod_cast Nat.le_of_ble_eq_true k4
   have e5 : (C.t : ℝ) * (Y * b) ≤ 2 ^ 87 * a + Y * b := by exact_mod_cast Nat.le_of_ble_eq_true k5
-  have hh : (0 : ℝ) < C.h := by exact_mod_cast (by omega : 0 < C.h)
+  have hh : (0 : ℝ) < C.h := by exact_mod_cast (show 0 < C.h by omega)
   refine ⟨h2, ?_, ?_, fun hi => ?_, fun hi => ?_⟩
   · rw [abs_le]
     have x1 : (2 : ℝ) ^ 60 * (a / b) = 2 ^ 60 * a / b := by ring
@@ -64,7 +64,7 @@ theorem geoB_is {Y : ℕ} (hY : 0 < Y) {e : ℕ → ℕ → Bool} : ∀ (ds : Li
     obtain ⟨h2, g⟩ := geo1_is c1 hY ha hb
     have a' : 0 < Nat.mul a (Nat.sub D.C.h 1) := Nat.mul_pos ha (Nat.sub_pos_of_lt h2)
     have b' : 0 < Nat.mul b D.C.h := Nat.mul_pos hb (by omega)
-    have hh : (D.C.h : ℝ) ≠ 0 := by exact_mod_cast (by omega : D.C.h ≠ 0)
+    have hh : (D.C.h : ℝ) ≠ 0 := by exact_mod_cast (show D.C.h ≠ 0 by omega)
     have b0 : (b : ℝ) ≠ 0 := by exact_mod_cast hb.ne'
     have x : ((Nat.mul a (Nat.sub D.C.h 1) : ℕ) : ℝ) / ((Nat.mul b D.C.h : ℕ) : ℝ) = (a : ℝ) / b * (1 - 1 / D.C.h) := by
       show ((a * (D.C.h - 1) : ℕ) : ℝ) / ((b * D.C.h : ℕ) : ℝ) = _

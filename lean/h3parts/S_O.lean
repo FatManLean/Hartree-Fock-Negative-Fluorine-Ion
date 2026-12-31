@@ -66,8 +66,66 @@ lemma lnS_bm (R : OR) (m : ℕ) (h : ℕ → ℂ) {a b : ℝ} (ha : 0 < a) (l : 
   simp only [lnS_pt]
   exact BM.sum _ fun v _ => BM.ite _ ((BM.of_cont (srS_cont R m v ha)).mul (BM.const _)) (BM.const _)
 
+/-- every field is a state -/
+lemma eI_field {m L : ℕ} (q : ↥(Finset.Icc m 1) × Fin 4) (h : ¬((q.1 : ℕ) = 0 ∧ q.2 = 2)) : ∃ i, HR.eI m L i = Sum.inr q := by
+  have key : ∃ k < HR.nf m, HR.fL m k = ((q.1 : ℕ), q.2) := by
+    obtain ⟨⟨l, hl⟩, t⟩ := q
+    have hl := Finset.mem_Icc.1 hl
+    simp only at h ⊢
+    have m1 : m ≤ 1 := hl.1.trans hl.2
+    interval_cases m
+    · have : l = 0 ∨ l = 1 := by omega
+      rcases this with rfl | rfl
+      · fin_cases t
+        · exact ⟨0, by norm_num [HR.nf], rfl⟩
+        · exact ⟨1, by norm_num [HR.nf], rfl⟩
+        · exact absurd ⟨rfl, rfl⟩ h
+        · exact ⟨2, by norm_num [HR.nf], rfl⟩
+      · fin_cases t
+        · exact ⟨3, by norm_num [HR.nf], rfl⟩
+        · exact ⟨4, by norm_num [HR.nf], rfl⟩
+        · exact ⟨5, by norm_num [HR.nf], rfl⟩
+        · exact ⟨6, by norm_num [HR.nf], rfl⟩
+    · have : l = 1 := by omega
+      subst this
+      fin_cases t
+      · exact ⟨0, by norm_num [HR.nf], rfl⟩
+      · exact ⟨1, by norm_num [HR.nf], rfl⟩
+      · exact ⟨2, by norm_num [HR.nf], rfl⟩
+      · exact ⟨3, by norm_num [HR.nf], rfl⟩
+  obtain ⟨k, hk, e⟩ := key
+  refine ⟨⟨L + 1 - m + k, by omega⟩, ?_⟩
+  unfold HR.eI
+  rw [dif_neg (show ¬ ((⟨L + 1 - m + k, _⟩ : Fin (L + 1 - m + HR.nf m)) : ℕ) < L + 1 - m by show ¬ (L + 1 - m + k < _); omega)]
+  have e' : HR.fL m (L + 1 - m + k - (L + 1 - m)) = ((q.1 : ℕ), q.2) := by rw [Nat.add_sub_cancel_left]; exact e
+  refine congrArg Sum.inr (Prod.ext (Subtype.ext ?_) ?_)
+  · show (HR.fL m (L + 1 - m + k - (L + 1 - m))).1 = _; rw [e']
+  · show (HR.fL m (L + 1 - m + k - (L + 1 - m))).2 = _; rw [e']
+
+/-- the constants of the sources enter through the waves of their degree -/
+lemma hN_aux {m L n qa nb : ℕ} (hn : L + 1 - m ≤ n) {ls : ℕ → ℕ} (hls : ∀ v < nb, m ≤ ls v ∧ ls v ≤ L) (src : ℕ → ℝ → ℝ) (r : ℝ) (c A H : ℕ → ℝ) (st : Fin n → ℝ) (hst : ∀ i : Fin n, (i : ℕ) < L + 1 - m → st i = c (m + i)) :
+    ∑ i : Fin n, ∑ a : Fin (qa + nb), NS m L qa ls src r i a * st i * (if (a : ℕ) < qa then A a else H (a - qa)) = 1 * ∑ l ∈ Finset.Icc m L, (∑ v ∈ range nb, if l = ls v then src v r * H v else 0) * c l := by
+  rw [Finset.sum_comm, one_mul]
+  let G : ℕ → ℝ := fun a => ∑ i : Fin n, (if qa ≤ a ∧ (i : ℕ) < L + 1 - m ∧ m + i = ls (a - qa) then src (a - qa) r else 0) * st i * (if a < qa then A a else H (a - qa))
+  have e : ∑ a : Fin (qa + nb), ∑ i : Fin n, NS m L qa ls src r i a * st i * (if (a : ℕ) < qa then A a else H (a - qa)) = ∑ a ∈ range (qa + nb), G a := Fin.sum_univ_eq_sum_range G (qa + nb)
+  rw [e, Finset.sum_range_add, Finset.sum_eq_zero (s := range qa) fun a ha => ?_, zero_add]
+  · have R : ∑ l ∈ Finset.Icc m L, (∑ v ∈ range nb, if l = ls v then src v r * H v else 0) * c l = ∑ v ∈ range nb, ∑ l ∈ Finset.Icc m L, (if l = ls v then src v r * H v else 0) * c l := by
+      rw [Finset.sum_comm]; exact Finset.sum_congr rfl fun l _ => Finset.sum_mul _ _ _
+    rw [R]
+    refine Finset.sum_congr rfl fun v hv => ?_
+    obtain ⟨l1, l2⟩ := hls v (Finset.mem_range.1 hv)
+    rw [Finset.sum_eq_single (ls v) (fun l _ h => by rw [if_neg h, zero_mul]) fun h => absurd (Finset.mem_Icc.2 ⟨l1, l2⟩) h, if_pos rfl]
+    show ∑ i : Fin n, (if qa ≤ qa + v ∧ (i : ℕ) < L + 1 - m ∧ m + i = ls (qa + v - qa) then src (qa + v - qa) r else 0) * st i * (if qa + v < qa then A (qa + v) else H (qa + v - qa)) = _
+    rw [Nat.add_sub_cancel_left, if_neg (show ¬ qa + v < qa by omega)]
+    rw [Finset.sum_eq_single (⟨ls v - m, by omega⟩ : Fin n) (fun i _ h => ?_) fun h => absurd (Finset.mem_univ _) h]
+    · rw [if_pos ⟨by omega, by show ls v - m < _; omega, by show m + (ls v - m) = _; omega⟩, hst _ (by show ls v - m < _; omega)]
+      show src v r * c (m + (ls v - m)) * H v = _
+      rw [show m + (ls v - m) = ls v by omega]; ring
+    · rw [if_neg fun q => h (Fin.ext (by show (i : ℕ) = ls v - m; omega))]; ring
+  · exact Finset.sum_eq_zero fun i _ => by rw [if_neg fun h => absurd h.1 (by have := Finset.mem_range.1 ha; omega)]; ring
+
 /-- **one real sector**: its certificate bounds the density with the linear term -/
-theorem sec_low {D : RD} {F : Fs} (h1 : F.C1) {R : OR} {L n : ℕ} (l2 : 2 ≤ L) {s : ℤ} (sL : s.natAbs ≤ L) (hn : n = L + 1 - s.natAbs + HR.nf s.natAbs) {y : ℝ} (hy : 0 < y) (ka : ∀ r, D.ka r = 1)
+theorem sec_low {D : RD} {F : Fs} (h1 : F.C1) {R : OR} {L n : ℕ} (l3 : 3 ≤ L) {s : ℤ} (sL : s.natAbs ≤ L) (hn : n = L + 1 - s.natAbs + HR.nf s.natAbs) {y : ℝ} (hy : 0 < y) (ka : ∀ r, D.ka r = 1)
     {κ : ℝ → Fin n → ℝ} (hκ : ∀ r i, 1 / κ r i = KlS s.natAbs L i / 2 ^ 10)
     (U : HU.UCert (Fin n ⊕ Fin (qS s.natAbs)) (HU.Ab (fun r (i j : Fin n) => HR.Mx s.natAbs L r 1 (D.W r) (D.R1 r) (D.R2 r) (D.q2 r) (D.lam r) (HR.gp L r y) (D.b r s.natAbs) (HR.eI s.natAbs L (i.cast hn)) (HR.eI s.natAbs L (j.cast hn)))
       (NS s.natAbs L (qaS s.natAbs) (fun v => lbS (b0S s.natAbs + v)) (srS R s.natAbs) (k := qS s.natAbs))) (HU.Gb (FS R s.natAbs n)) HU.eb (HU.Kb κ))
@@ -107,7 +165,7 @@ theorem sec_low {D : RD} {F : Fs} (h1 : F.C1) {R : OR} {L n : ℕ} (l2 : 2 ≤ L
   have hx : ∀ q : ↥(Finset.Icc s.natAbs 1) × Fin 4, Sum.inr q ∈ Set.range (fun i : Fin n => HR.eI s.natAbs L (i.cast hn)) ∨ ((q.1 : ℕ) = 0 ∧ q.2 = 2) := fun q => by
     by_cases q0 : (q.1 : ℕ) = 0 ∧ q.2 = 2
     · exact Or.inr q0
-    · refine Or.inl (rng _ (eI_field l2 q q0))
+    · refine Or.inl (rng _ (eI_field q q0))
   have hs : ∀ r ∈ Set.Icc (U.ρ 0) (U.ρ U.n), ∀ a : Fin (qS s.natAbs), HasDerivAt (fun r => if (a : ℕ) < qaS s.natAbs then acS R F.u s τ a r else pt2 τ (h (a - qaS s.natAbs)))
       (∑ j : Fin n, FS R s.natAbs n r a j * stv s.natAbs L (fun l => pt2 τ (co (wR F.u r) s l)) (fun l => pt2 τ (co (wR F.f1 r) s l)) (fun l => pt2 τ (co (wR F.f2 r) s l))
         (fun l => pt2 τ (coA (fun ν => wR (F.f3 ν) r) s l)) (fun l => pt2 τ (coB (fun ν => wR (F.f3 ν) r) s l)) (HR.eI s.natAbs L (j.cast hn))) r := fun r hr a => by
@@ -149,9 +207,13 @@ theorem sec_low {D : RD} {F : Fs} (h1 : F.C1) {R : OR} {L n : ℕ} (l2 : 2 ≤ L
       stv s.natAbs L (fun l => pt2 τ (co (wR F.u r) s l)) (fun l => pt2 τ (co (wR F.f1 r) s l)) (fun l => pt2 τ (co (wR F.f2 r) s l))
         (fun l => pt2 τ (coA (fun ν => wR (F.f3 ν) r) s l)) (fun l => pt2 τ (coB (fun ν => wR (F.f3 ν) r) s l)) (HR.eI s.natAbs L (i.cast hn)) * (if (a : ℕ) < qaS s.natAbs then acS R F.u s τ a r else pt2 τ (h (a - qaS s.natAbs))) =
       1 * ∑ l ∈ Finset.Icc s.natAbs L, pt2 τ (lnS R s.natAbs h r l) * pt2 τ (co (wR F.u r) s l) := fun r _ => by
-    sorry
+    simp only [lnS_pt]
+    refine hN_aux (qa := qaS s.natAbs) (nb := nbS s.natAbs) (by omega) (fun v hv => ?_) (srS R s.natAbs) r (fun l => pt2 τ (co (wR F.u r) s l)) (fun a => acS R F.u s τ a r) (fun v => pt2 τ (h v)) _ fun i hi => ?_
+    · obtain ⟨a1, a2⟩ := lbS_rng s.natAbs v hv
+      exact ⟨a1, by omega⟩
+    · unfold HR.eI; rw [dif_pos (show ((i.cast hn : Fin _) : ℕ) < L + 1 - s.natAbs from hi)]; rfl
   have ic := (sr_bm h1 p0 hy hD sL (by omega) τ (σ := fun r l => pt2 τ (lnS R s.natAbs h r l)) fun l _ => lnS_bm R s.natAbs h p0 l τ).int
-  have key := HU.sector_lowU l2 inj U pκ (ka := D.ka) (fun r _ i => by rw [ka r]; exact hκ' r i) (W := D.W) (R1 := D.R1) (R2 := D.R2) (q2 := D.q2) (lam := D.lam) (g := D.g) (b := fun r => D.b r s.natAbs)
+  have key := HU.sector_lowU (by omega) inj U pκ (ka := D.ka) (fun r _ i => by rw [ka r]; exact hκ' r i) (W := D.W) (R1 := D.R1) (R2 := D.R2) (q2 := D.q2) (lam := D.lam) (g := D.g) (b := fun r => D.b r s.natAbs)
     (fun r hr i j => by rw [ka r, hD.g r hr]) (coef (co_coef h1.u s L)) (coef (co_coef h1.f1 s 1)) (coef (co_coef h1.f2 s 1)) (coef (coA_coef h1.f3 s)) (coef (coB_coef h1.f3 s))
     (fun e r => z0 _ e) (fun e r => z0 _ e) hl hx hs hN ic
   exact key

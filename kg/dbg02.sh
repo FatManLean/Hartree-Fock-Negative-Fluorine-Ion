@@ -1,0 +1,1 @@
+cd /home/claude/kg; while pgrep -f dbg64.sh > /dev/null; do sleep 3; done; cp rund.log rund64.log; OPENBLAS_NUM_THREADS=1 python3 kn.py .02 0 .02 OPN_e.lean > OPN_e.log 2>&1; ./lo.sh OPN_e >> OPN_e.log; python3 RunD.py OPN_e 0 rund2.log; ./ro.sh RunD.lean 60 30 > rund2.out 2>&1
