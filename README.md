@@ -561,3 +561,5 @@ USER'S ORDER (2:52 PM, supersedes "stop Lean"): same strategy, three tasks: (1) 
 - (Dec 30, 7:00 PM ET) MILESTONE: kernel step stepN/stD (kg/NF.py -> NF.lean, exporter kn.py -> OPN.lean, runner RunN.py -> RunN.lean, runn.log): y=.3 m=0, ALL 62 cells: main inequality test and row-by-row error budget pass in the official Lean kernel (chain of start values computed inside the kernel).  Only flags left: size constants BT (bnd3) and KG in the outer cells (exporter constants).  2.2 s per cell.
 
 - (Dec 30, 7:11 PM ET) y=.3 m=0: ALL 62 CELLS PASS EVERY FLAG in the official kernel (go.sh .3 0 .02; 146 s, 2.35 s per cell).  Couplings: gl = rnd 112 15 24 s2 (mz s1 (fO ..)) so the kernel computes the cut-off error itself (no tA/tB).
+
+- (Dec 30, 7:29 PM ET) Faster: families packed over all powers (FR/FN/ON, famN), frH marks, dq/tq products with fixed shifts; 62 cells y=.3 m=0 in 98 s (1.57 s per cell), all flags pass.  OPN.lean elaborates in 2 min (long lists of Int literals: improve later).

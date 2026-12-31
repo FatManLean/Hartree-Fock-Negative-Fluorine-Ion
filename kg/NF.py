@@ -44,7 +44,7 @@ def hoB2L (BR MK Y m L : Nat) (gs : List Nat) (k : List Nat → List Nat → Boo
   List.rec (motive := fun _ => (List Nat → List Nat → Bool → δ) → δ) (fun k => k [] [] true) (fun g _ ih k => hoB2 BR MK Y (fun b e o => ih fun bs es o' => frB (and o o') fun o => k (b :: bs) (e :: es) o) (mp (fun k => Nat.mul 4224 (Nat.add (Nat.mul m k) g)) (io L 0))) gs k
 /-- a family at a cell: packed values and the bounds of its functions -/
 def famN (BS BR MK : Nat) (F : FN) (xs : List MD) (R : Nat) (k : Int → List Nat → List Nat → Bool → δ) : δ :=
-  frML (selG F.gp xs) fun ms => frL (mp (ebn BS) ms) fun Es => frB (List.rec (motive := fun _ => Bool) true (fun a _ ih => and (and a.ok (Nat.ble a.B (Nat.pow 2 62))) ih) ms) fun o1 =>
+  frML (selG F.gp xs) fun ms => frL (mp (ebn BS) ms) fun Es => frB (List.rec (motive := fun _ => Bool) true (fun a _ ih => and (and a.ok (and (Nat.ble a.B (Nat.pow 2 62)) (Nat.ble a.d (Nat.pow 2 62)))) ih) ms) fun o1 =>
   frL (mp (fun m : MD => Nat.add m.B (Nat.shiftLeft m.d 2000)) ms) fun Bd => frc (List.rec (motive := fun _ => Nat) 0 (fun a _ ih => Nat.add (Nat.add a.B a.d) ih) ms) fun s0 =>
   frH (Nat.sub (Nat.add F.P (dtN F.cp Es)) (Nat.add F.M (dtN F.cn Es))) fun X => frH (Nat.add (dtN F.ab Bd) (Nat.mul (Nat.shiftLeft s0 2000) F.J1)) fun Y =>
   frc F.m fun m => frc F.L fun L => hoB2L BR MK Y m L (io m 0) fun bs es o2 => frB (and o1 o2) fun o =>
