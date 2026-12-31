@@ -90,12 +90,9 @@ The line `import Mathlib` was replaced by the list of modules in `HFM.lean`, so 
 | W_S | c45de83bc4d881a0 | Classical.choice, Quot.sound, propext |
 | W_T | e12e52318ebb34b3 | Classical.choice, Quot.sound, propext |
 | U_A | 2cc3a663804d1b71 | Classical.choice, Quot.sound, propext |
-| U_B | f8bd9dcb2e92d735 | not printed |
 | U_C | 59d99247efc34644 | Classical.choice, Quot.sound, propext |
 | U_D | afe4a59573a378a8 | Classical.choice, Quot.sound, propext |
 | U_E | e7a39739484043b1 | Classical.choice, Quot.sound, propext |
-| U_F | 99f40a727efda1f3 | Classical.choice, Quot.sound, propext |
-| U_G | b12f00f336cf289b | Classical.choice, Quot.sound, propext |
 | U_H | 0456e5d050e19dc6 | Classical.choice, Quot.sound, propext |
 | U_I | ff49b5c2b91a9ebf | Classical.choice, Quot.sound, propext |
 | U_J | 84154fe2fb5a2290 | Classical.choice, Quot.sound, propext |
@@ -110,9 +107,7 @@ The line `import Mathlib` was replaced by the list of modules in `HFM.lean`, so 
 | U_S | d4e142f26143c524 | Classical.choice, Quot.sound, propext |
 | T_A | 6f944edb885235d4 | Classical.choice, Quot.sound, propext |
 | T_B | 67b7272ddde79152 | Classical.choice, Quot.sound, propext |
-| T_C | 16b8fad21a25ca0b | Classical.choice, Quot.sound, propext |
 | T_D | 07a41c4d935636b2 | Classical.choice, Quot.sound, propext |
-| T_E | c0faaf81955c2e9c | Classical.choice, Quot.sound, propext |
 | T_F | e36b03a39ce78182 | Classical.choice, Quot.sound, propext |
 | T_G | 61babb7ed5a0c574 | Classical.choice, Quot.sound, propext |
 | T_H | 9e4b53c0470ee09e | Classical.choice, Quot.sound, propext |
@@ -131,9 +126,7 @@ The line `import Mathlib` was replaced by the list of modules in `HFM.lean`, so 
 | T_U | e0fa28a0ae95e46d | Classical.choice, Quot.sound, propext |
 | T_W | 75c0963e8c4c70d4 | Classical.choice, Quot.sound, propext |
 | T_X | d2c7bb40dc00305a | Classical.choice, Quot.sound, propext |
-| T_Y | 3be16dd952aff8d4 | Classical.choice, Quot.sound, propext |
 | T_V | f9500c1d27fa08f1 | Classical.choice, Quot.sound, propext |
-| T_Z | 5754db4a9be993ea | Classical.choice, Quot.sound, propext |
 | S_A | d53c0e2145556d14 | Classical.choice, Quot.sound, propext |
 | S_B | 8c92462fa587b9f0 | Classical.choice, Quot.sound, propext |
 | S_C | d8f51afc05726352 | Classical.choice, Quot.sound, propext |
@@ -148,3 +141,40 @@ The line `import Mathlib` was replaced by the list of modules in `HFM.lean`, so 
 | S_L | 131cf5dc3e2cff0a | Classical.choice, Quot.sound, propext |
 | S_M | 07a1703f0fa5ad5d | Classical.choice, Quot.sound, propext |
 | S_N | 80c5648d0cff6258 | Classical.choice, Quot.sound, propext |
+| U_B | bf21ac7530d18042 | standard (through the files that use it) |
+| U_F | da472262b9747f39 | Classical.choice, Quot.sound, propext |
+| U_G | 000cbc1f7a439391 | Classical.choice, Quot.sound, propext |
+| T_C | 16c81d97a077a19e | Classical.choice, Quot.sound, propext |
+| T_E | 7ae262bac2f8fc2b | Classical.choice, Quot.sound, propext |
+| T_Y | 49e999be9de1c45d | Classical.choice, Quot.sound, propext |
+| T_Z | 8f8d3555f6adc83f | Classical.choice, Quot.sound, propext |
+| S_P | 3e657e3d5e8fbef8 | Classical.choice, Quot.sound, propext |
+| S_Q | d534786e5f50ca4d | Classical.choice, Quot.sound, propext |
+| S_R | 983eba8b62c7783e | Quot.sound, propext |
+| S_S | f6233ae3266c9551 | Classical.choice, Quot.sound, propext |
+| S_T | 13993c473527a27f | Classical.choice, Quot.sound, propext |
+| S_U | d878fff58c2111b4 | Quot.sound, propext |
+| S_V | ed0f2e992f5ec992 | Classical.choice, Quot.sound, propext |
+| S_W | 20c12aff7c9dcf02 | Classical.choice, Quot.sound, propext |
+| S_X | cac5686a336fbfbd | Classical.choice, Quot.sound, propext |
+| S_Y | 8ba0a8af96e4a049 | Classical.choice, Quot.sound, propext |
+| S_Z | e16885dad8d0ca12 | Classical.choice, Quot.sound, propext |
+| R_A | 7858d088abea2851 | Classical.choice, Quot.sound, propext |
+| R_B | 684c7b626f2a959b | Classical.choice, Quot.sound, propext |
+| R_C | 19dc564b19e9b50f | Classical.choice, Quot.sound, propext |
+| R_D | bc82ee89f85abc0b | Classical.choice, Quot.sound, propext |
+| R_E | 7a28da117bca99f8 | Classical.choice, Quot.sound, propext |
+| R_F | 0d152f99f88882d3 | Classical.choice, Quot.sound, propext |
+| R_G | efe82646ecec790e | Classical.choice, Quot.sound, propext |
+| R_H | 81889e6788d62e75 | standard (through the files that use it) |
+| R_I | fb4c0bfc83cf5977 | Classical.choice, Quot.sound, propext |
+| R_J | 079d37df2125adaf | Classical.choice, Quot.sound, propext |
+| R_K | f495d35915168ddb | Classical.choice, Quot.sound, propext |
+| R_L | ec88ad1be28c59ce | Classical.choice, Quot.sound, propext |
+| S_O | 6fa85575682e178a | Classical.choice, Quot.sound, propext |
+| R_M | 4318575296ccf3c0 | Classical.choice, Quot.sound, propext |
+| R_N | 129c6ee04080fa8f | Classical.choice, Quot.sound, propext |
+| R_O | 5caf1d2fa3b741fb | Classical.choice, Quot.sound, propext |
+| R_P | 7ed8d5d3329fc32f | Classical.choice, Quot.sound, propext |
+| R_Q | 36c48d470a36042c | Classical.choice, Quot.sound, propext |
+| R_R | 773a4dcf633f7d57 | Classical.choice, Quot.sound, propext |

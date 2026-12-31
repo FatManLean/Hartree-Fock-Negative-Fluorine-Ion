@@ -63,7 +63,7 @@ lemma acp_id (N q : ℕ) (W J bb C2 cg : ℤ) (v : ℕ → ℤ) (V : ℕ → ℕ
   · ring
 
 /-- **the rows with couplings** -/
-theorem acp_ok {KA KG kb dA dG : ℕ} (hf : Fit c KA KG kb dA dG) {q q0 : ℕ} (hq : 0 < q) (hq39 : q ≤ 39) (hN : c.N = c.n + q) (hqs : q * 2 ^ (c.b + 1) < 2 ^ c.w)
+theorem acp_ok {KA KG kb dA dG : ℕ} (hf : Fit c KA KG kb dA dG) {q q0 : ℕ} (hq : 0 < q) (hq39 : q ≤ 199) (hN : c.N = c.n + q) (hqs : q * 2 ^ (c.b + 1) < 2 ^ c.w)
     {d : ℕ → ℕ → ℕ} (hd : ∀ a < c.p + 1, ∀ j < c.N * c.N, d a j < 2 ^ (c.b + 1)) {an gn : ℕ → ℕ → ℤ} {As Gb : ℕ → ℕ} {gq : ℕ → ℕ → ℕ} {C2 cg : ℕ}
     (hAs : ∀ r < c.N, (As r : ℤ) = ∑ j ∈ range c.N, an r j * ((2 : ℤ) ^ c.u) ^ j + c.AB)
     (hGb : ∀ a < q, (Gb a : ℤ) = ∑ j ∈ range c.N, gn a j * ((2 : ℤ) ^ c.u) ^ j + C2)

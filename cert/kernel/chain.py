@@ -83,7 +83,7 @@ class Chain:
             i=nc+k;A[i,i,0]+=k_*(k_+1);A[i,l_-m]-=w_*p[p_];A[l_-m,i]-=w_*p[p_]
         for a in range(s.q): G[a,s.al[a]]=s.asc[a]*s.ft(rc*f[s.nm[a]](rc))
         if s.nb:
-            for b,(i,v) in enumerate(s.srcs(rc)): f_=s.SB*s.ft(rc*rc*v);A[i,s.n+s.q+b]+=f_;A[s.n+s.q+b,i]+=f_
+            for j_,(i,v) in enumerate(s.srcs(rc)): f_=s.SB*s.ft(rc*rc*v);A[i,s.n+s.q+j_]+=f_;A[s.n+s.q+j_,i]+=f_
         s.eG=np.array([s.asc[a]*f[s.nm[a]].tail(r,h,1)+np.abs(G[a,s.al[a],15:]).sum() for a in range(s.q)]);G[:,:,15:]=0;s.eA=(f['W0'].tail(r,h,2),max(f['P%d'%i].tail(r,h,1) for i in range(3)));s.th=th
         return A,G,b,pc
     def mg(s,t,h,near):
