@@ -12,7 +12,7 @@ noncomputable section
 lemma int_half {f : ℝ → ℝ} (h : ∀ a b, 0 < a → BM a b f) {ρ C R0 : ℝ} (hρ : 0 < ρ) (h0 : ∀ r, 0 < r → r < ρ → |f r| ≤ C) (h1 : ∀ r, R0 < r → f r = 0) : IntegrableOn f (Ioi 0) := by
   have ms : AEStronglyMeasurable f (volume.restrict (Ioi 0)) := by
     have e : Ioi (0 : ℝ) = ⋃ n : ℕ, Icc (((n : ℝ) + 1)⁻¹) ((n : ℝ) + 1) := by
-      ext r; simp only [mem_Ioi, mem_iUnion, mem_Icc]
+      ext r; simp only [Set.mem_Ioi, Set.mem_iUnion, Set.mem_Icc]
       constructor
       · intro hr
         obtain ⟨n, hn⟩ := exists_nat_gt (max r r⁻¹)
@@ -31,7 +31,8 @@ lemma int_half {f : ℝ → ℝ} (h : ∀ a b, 0 < a → BM a b f) {ρ C R0 : �
       · rw [h1 r ((le_max_right _ _).trans_lt q'), abs_zero]
         exact ((abs_nonneg _).trans (hC' ρ ⟨le_rfl, le_max_left _ _⟩)).trans (le_max_right _ _), fun q' => h1 r ((le_max_right _ _).trans_lt q')⟩
   have g : IntegrableOn f (Ioc 0 (max ρ R0)) := by
-    refine Measure.integrableOn_of_bounded (M := max C C') (by simp) (ms.mono_set Ioc_subset_Ioi_self) ?_
+    haveI : IsFiniteMeasure (volume.restrict (Set.Ioc 0 (max ρ R0))) := isFiniteMeasure_restrict_Ioc
+    refine Integrable.of_bound (ms.mono_set Set.Ioc_subset_Ioi_self) (max C C') ?_
     filter_upwards [ae_restrict_mem measurableSet_Ioc] with r hr
     exact (bd r hr.1).1
   refine g.of_forall_diff_eq_zero measurableSet_Ioi fun r hr => ?_
@@ -67,12 +68,14 @@ lemma lin_int {R : OR} {u : E3 → ℂ} (cu : ContDiff ℝ 1 u) {R0 : ℝ} (zu :
           linarith [abs_nonneg (R.sf 0 (ρ / 2))]
         positivity
     · have r0 : 0 < r := (le_max_right _ _).trans_lt hr
-      have z : ∀ ω : sphere (0 : E3) 1, wR u r ω.1 = 0 := fun ω => by
+      have z : ∀ ω : Metric.sphere (0 : E3) 1, wR u r ω.1 = 0 := fun ω => by
         unfold wR uR
         rw [zu _ (by rw [norm_smul, sph_norm, mul_one, Real.norm_eq_abs, abs_of_pos r0]; exact (le_max_left _ _).trans_lt hr), mul_zero]
       have : co (wR u r) s l = 0 := by
         unfold co ip
-        exact integral_eq_zero_of_ae (Eventually.of_forall fun ω => by simp [z ω])
+        exact integral_eq_zero_of_ae (Eventually.of_forall fun ω => by
+          show conj (Ys s l ω.1) * wR u r ω.1 = 0
+          rw [z ω, mul_zero])
       rw [this]; cases τ <;> simp [pt2]
   have e : linS R u L h = fun r => ∑ s ∈ Finset.Icc (-(L : ℤ)) L, ∑ l ∈ Finset.Icc s.natAbs L, (pt2 true (lnS R s.natAbs (h s) r l) * pt2 true (co (wR u r) s l) + pt2 false (lnS R s.natAbs (h s) r l) * pt2 false (co (wR u r) s l)) := by
     funext r; unfold linS
