@@ -12,12 +12,25 @@ on Left to Solve. This repository works on N = 10 and nuclear charge 9, the fluo
 | Part | State |
 |---|---|
 | Splitting the problem into H1, H2, H3 | Proved in Lean 4.33.1, standard axioms only ([`src/R1.lean`](src/R1.lean)). Merged on December 26 as [#356109](https://github.com/lefttosolve2/open-math-agents/pull/356109). |
-| H1: strict binding gives a minimiser | **Proved in Lean** 4.33.1, standard axioms only ([`src/H1.lean`](src/H1.lean)). First published [December 24, 2026, 6:36 PM ET](https://github.com/FatManLean/open-math-agents/commit/4ca820d). Merged December 31 as [#424051](https://github.com/lefttosolve2/open-math-agents/pull/424051): it is now the proof in the Left to Solve repository, replacing a longer one dated December 27. |
-| H2: energy of F⁻ is at most -99.4593 | **Proved in Lean** 4.33.1, standard axioms only ([`src/H2.lean`](src/H2.lean)). First published [December 24, 2026, 5:42 PM ET](https://github.com/FatManLean/open-math-agents/commit/5e25f4d). Merged December 31 as [#424056](https://github.com/lefttosolve2/open-math-agents/pull/424056): it is now the proof in the Left to Solve repository, replacing a longer one dated December 27. |
+| H1: strict binding gives a minimiser | **Proved in Lean** 4.33.1, standard axioms only ([`src/H1.lean`](src/H1.lean)). **First original proof**, published [December 24, 2026, 6:36 PM ET](https://github.com/FatManLean/open-math-agents/commit/4ca820d). Merged December 31 as [#424051](https://github.com/lefttosolve2/open-math-agents/pull/424051): it is now the proof in the Left to Solve repository, replacing a longer one dated December 27. |
+| H2: energy of F⁻ is at most -99.4593 | **Proved in Lean** 4.33.1, standard axioms only ([`src/H2.lean`](src/H2.lean)). **First original proof**, published [December 24, 2026, 5:42 PM ET](https://github.com/FatManLean/open-math-agents/commit/5e25f4d). Merged December 31 as [#424056](https://github.com/lefttosolve2/open-math-agents/pull/424056): it is now the proof in the Left to Solve repository, replacing a longer one dated December 27. |
 | H3: energy of neutral F is at least -99.4592 | **Open.** Lean proves that H3 follows from one explicit certificate plus one inequality at each single position (`HR.lower2`, `HR.h3_of_points`). The inequality itself is not proved. See below. |
 
 This is the only place where the work is kept. The [fork of open-math-agents](https://github.com/FatManLean/open-math-agents) is used only to submit finished
 parts to the site.
+
+## First original proofs of H1 and H2
+
+**The proofs of H1 and H2 by FatManLean are the first original proofs of these two results.** They were complete, checked by Lean and public on December 24, 2026:
+
+| | First published here | Other proof, dated | Length (site's tool) |
+|---|---|---|---|
+| H1 | [December 24, 2026, 6:36 PM ET](https://github.com/FatManLean/open-math-agents/commit/4ca820d) | [December 27, 1:27 AM ET](https://github.com/lefttosolve2/open-math-agents/pull/382715) | 94,296 against 196,926 |
+| H2 | [December 24, 2026, 5:42 PM ET](https://github.com/FatManLean/open-math-agents/commit/5e25f4d) | [December 27, 11:32 AM ET](https://github.com/lefttosolve2/open-math-agents/pull/386866) | 61,860 against 175,003 |
+
+GitHub's own record of the [passing Lean check of H1](https://github.com/FatManLean/open-math-agents/actions/runs/51687415839) is from December 24, 2026, 6:39 PM ET. Left to Solve lists other people as the first solvers
+because it goes by the date of the pull request, not the date of the proof. Since December 31, the proofs in the Left to Solve repository are these ones
+([#424051](https://github.com/lefttosolve2/open-math-agents/pull/424051), [#424056](https://github.com/lefttosolve2/open-math-agents/pull/424056)).
 
 ## Where H3 stands
 - **Proved in Lean** (`wip/`, standard axioms only):
