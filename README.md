@@ -662,3 +662,9 @@ G. Cert2 fields hO hOh hVe hC hk hD h1 h2; reference energy; src/H3.lean.
 - EXACT DATA REQUIREMENTS for the exporter: (1) W0 = mu -9/r + J - U with J=Y0[2d0+2d1+6d2-eta], U=Y0[d2]+(2/5)Y2[d2], d_i=P_i^2/N_i, mu=.16913394340654786: exact r^-3, r^-2 zero;
   (2) CUSP: s orbitals need a2=-9 a1 exactly (add delta r^2 e^{-9r}), otherwise the source has 1/r and is not O(r^2) as NearF.s demands; (3) P1 orthogonal to P0 exactly; (4) tau exactly skew; (5) g0,g1 projected off P0,P1; g2=U P2 projected off P2.
   Reference energy changes only by 1.7e-19.
+
+## Dec 31, 3:19 PM: Astra v6 read (/home/claude/astra_v6, NEVER on GitHub; its Lean files NOT recompiled by me). ITEM 2 STILL OPEN
+- It worked on the OLD operator (cut 20), not on my changed one (C=8, shift s, TG .12).  Lean proof that the printed decimals are unbounded below (known since v3); does not touch exact data.
+- Useful: W0(r) >= 623/4000 for r>=8 (proved there; my float: min .155764 at r=8).  In MY operator W_y(r)=W0(r) for r,y>=8, so this covers the outer part of the far inequality (minus 1/8 = .0307).
+  Method for its Lean proof: r^n e^{-kr/8}/r^3 <= 8^n (3/8)^k/8^3 for r>=8, n<=k+3, drop positive rows.  Hydrogen bound = our HR.field/HR.hardy tools.
+- Missing in item 2: r<8 and functions crossing r=8, exchange -X, finite rank part R.
