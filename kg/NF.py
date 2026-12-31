@@ -105,6 +105,8 @@ structure CN where
   mg : List Nat
   BT : Nat
   bm : Nat
+  near : Bool
+  pd : PD
 /-- constants of a sector used in every cell, computed once -/
 structure KN where
   K : UK
@@ -129,11 +131,12 @@ def mkKN (P : SP) (k : KN → δ) : δ :=
 /-- start values of the next cell: value at the inner end (`x = -1`) with offset -/
 def nxF (Jm : Nat) (V : List Nat) : List Nat := mp (fun V => Nat.sub (ev0 112 Jm [0, 2, 4, 6, 8, 10, 12] V) (ev0 112 Jm [1, 3, 5, 7, 9, 11] V)) V
 /-- one cell: data, generator, tests, next cell -/
-def stepN (O : ON) (P : SP) (G : GC) (X : KN) (D : CN) (S : List Nat) (k : List Nat → Bool) : Bool :=
+def stepN (O : ON) (P : SP) (G : GC) (X : KN) (K Y : Nat) (D : CN) (S : List Nat) (k : List Nat → Bool) : Bool :=
   datN O D.C X.MK X.nK X.b0 X.nb fun ph gl o1 =>
   and (and o1 (and (Nat.ble (Nat.add D.C.p (Nat.div D.C.p D.C.h)) O.BR) (and (bnd3 D.BT P.B0 X.nK ph) (and (allB (fun a => and a.ok (Nat.ble a.B P.KG)) gl)
     (and (Nat.ble 2 D.C.h) (and (Nat.ble D.C.h P.H) (and (Nat.ble (lenN D.C.ri) 24) (and (Nat.ble (lenN D.C.ti) 14) (and (Nat.ble (lenN D.C.ep) 24)
     (and (Nat.ble D.BT (Nat.pow 2 111)) (and (Nat.ble (lenN D.bl) P.nc) (and (allN (fun x => Nat.ble x D.bm) D.bl) (and (Nat.ble (2 ^ 34 * P.B0 + P.CM * D.BT + (P.km + D.bm * D.BT)) P.KA) (Nat.beq (lenN D.er) P.N))))))))))))))
+  (and (Bool.rec (motive := fun _ => Bool) (and (Nat.beq D.C.yh Y) (penB P.m P.L K Y D.C (nlm ph 5) D.bl D.pd)) (nearB P.L Y D.C (nlm ph 5) D.pd) D.near)
   ((fun k' : List RW → List (List Nat) → Bool => Bool.rec (motive := fun _ => Bool) (k' X.RF X.EF) (k' X.RT X.ET) D.C.inn) fun Rl RE =>
   rowL P.BI Rl D.bl ph fun As =>
   frL (lstK X.q fun a => tn (ia (im (Int.ofNat (Nat.pow 2 (Nat.mul 3024 (alS P.m a)))) (giS P.m a gl).N) (Int.ofNat P.C2))) fun Gb =>
@@ -141,7 +144,7 @@ def stepN (O : ON) (P : SP) (G : GC) (X : KN) (D : CN) (S : List Nat) (k : List 
   frL (zp (fun i x => Nat.mul x (Nat.pow 2 (Nat.mul 3024 i))) (io P.N 0) D.mg) fun mg =>
   gnF G D.C.h X.Kl As Gb Gq mg S P.C2 P.cg fun V =>
   and (Nat.beq (lenN V) P.N) (and (budF P.m P.N P.n P.nc P.q0 X.nK X.nC (qaS P.m) X.HN X.oH (dp P.n V) RE Rl D.bl D.er ph gl)
-    (and (ucvF X.K D.C.h P.N P.n P.C2 P.cg X.q X.Kl V Gb Gq As D.er) (frHL (nxF G.Jm V) k))))
+    (and (ucvF X.K D.C.h P.N P.n P.C2 P.cg X.q X.Kl V Gb Gq As D.er) (k V)))))
 end PU
 end
 '''

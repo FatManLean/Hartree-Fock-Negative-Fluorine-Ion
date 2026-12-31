@@ -33,7 +33,7 @@ def cst(A0,Y,p,h,t,inn,an,kin):
     return awC(Y,t+1,t-1-u,u),awC(Y,(t+1)*(h-1),(t-1)*(h-1)-h*u,h*u)
 def lin(dig,err):
     """un, vn, cc from the digits of the potential (scale 1)"""
-    u=2.**44;r=int(sum(abs(x) for x in dig[2:])*u+err*u)+(1<<17);c0=int(dig[0]*u);c1=int(dig[1]*u);return c0-r+(1<<50),c1+(1<<50),2*r
+    u=2.**44;r=int(sum(abs(x) for x in dig[2:])*u+err*u)+(1<<21);c0=int(dig[0]*u);c1=int(dig[1]*u);return c0-r+(1<<50),c1+(1<<50),2*r
 def pen(m,L,Y,p,h,t,inn,bl,dig,err):
     """data of the penalty test, or None"""
     A0=(L+1)*(L+2);un,vn,cc=lin(dig,err);best=None

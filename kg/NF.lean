@@ -93,7 +93,7 @@ def budF (m N n nc q0 nK nC qa HN offH : Nat) (Vs : List Nat) (RE : List (List N
   frL (mp (fun m : MD => m.d) ph) fun ds => frL (mp (fun m : MD => m.B) ph) fun Bs => frL (lstK nC fun a => (giS m a gl).d) fun dg => frL (mp (fun V => mS 112 HN (Nat.add V offH)) (tk nC Vs)) fun sg =>
   frc (sN (tk 3 ds)) fun d3 => frc (sN (tk nK (dp 6 ds))) fun dt => frL (tk nK (dp 6 ds)) fun dk => frL (dp nK (dp 6 ds)) fun dq =>
   frc (Nat.mul N (Nat.add (Nat.add d3 (sN (tk 3 Bs))) (Nat.mul 2 (Nat.add dt (sN (tk nK (dp 6 Bs))))))) fun EP => frL (zp Nat.mul sg dg) fun cs => frc (sN cs) fun cT =>
-  frc (Nat.add (Nat.mul 17179869184 (Nat.add (Nat.add (Nat.mul 9 d3) (sN (tk 3 (dp 3 ds)))) (sN dq))) (Nat.add EP cT)) fun eW => frc (Nat.add (Nat.mul 34359738368 d3) (Nat.add EP cT)) fun eF =>
+  frc (Nat.add (Nat.mul 17179869184 (Nat.add (Nat.add (Nat.mul 14 d3) (sN (tk 3 (dp 3 ds)))) (sN dq))) (Nat.add EP cT)) fun eW => frc (Nat.add (Nat.mul 34359738368 d3) (Nat.add EP cT)) fun eF =>
   andl (zp (fun (f : Nat → Bool) x => f x) (zp (fun (f : RW → Nat → Bool) x => f x) (zp (fun (i : Nat) (RE : List Nat) (R : RW) (e : Nat) => Nat.ble (Nat.add
      (Bool.rec (motive := fun _ => Nat) (Bool.rec (motive := fun _ => Nat) (Nat.add cT (Nat.mul 17179869184 (nlt dq (Nat.sub i (Nat.add n qa))))) (Bool.rec (motive := fun _ => Nat) cT eF (Nat.blt i n)) (Nat.blt i (Nat.add n qa))) (Nat.add (Nat.add eW (dtN RE dk)) (Nat.mul (nlt bl i) (nlt ds R.jb))) (Nat.blt i nc))
      (Bool.rec (motive := fun _ => Nat) 0 (sN (zp (fun a c => if alS m a = i then c else 0) (io nC 0) cs)) (Nat.blt i q0))) e) (io N 0) RE) Rl) er)
@@ -105,6 +105,8 @@ structure CN where
   mg : List Nat
   BT : Nat
   bm : Nat
+  near : Bool
+  pd : PD
 /-- constants of a sector used in every cell, computed once -/
 structure KN where
   K : UK
@@ -129,11 +131,12 @@ def mkKN (P : SP) (k : KN → δ) : δ :=
 /-- start values of the next cell: value at the inner end (`x = -1`) with offset -/
 def nxF (Jm : Nat) (V : List Nat) : List Nat := mp (fun V => Nat.sub (ev0 112 Jm [0, 2, 4, 6, 8, 10, 12] V) (ev0 112 Jm [1, 3, 5, 7, 9, 11] V)) V
 /-- one cell: data, generator, tests, next cell -/
-def stepN (O : ON) (P : SP) (G : GC) (X : KN) (D : CN) (S : List Nat) (k : List Nat → Bool) : Bool :=
+def stepN (O : ON) (P : SP) (G : GC) (X : KN) (K Y : Nat) (D : CN) (S : List Nat) (k : List Nat → Bool) : Bool :=
   datN O D.C X.MK X.nK X.b0 X.nb fun ph gl o1 =>
   and (and o1 (and (Nat.ble (Nat.add D.C.p (Nat.div D.C.p D.C.h)) O.BR) (and (bnd3 D.BT P.B0 X.nK ph) (and (allB (fun a => and a.ok (Nat.ble a.B P.KG)) gl)
     (and (Nat.ble 2 D.C.h) (and (Nat.ble D.C.h P.H) (and (Nat.ble (lenN D.C.ri) 24) (and (Nat.ble (lenN D.C.ti) 14) (and (Nat.ble (lenN D.C.ep) 24)
     (and (Nat.ble D.BT (Nat.pow 2 111)) (and (Nat.ble (lenN D.bl) P.nc) (and (allN (fun x => Nat.ble x D.bm) D.bl) (and (Nat.ble (2 ^ 34 * P.B0 + P.CM * D.BT + (P.km + D.bm * D.BT)) P.KA) (Nat.beq (lenN D.er) P.N))))))))))))))
+  (and (Bool.rec (motive := fun _ => Bool) (and (Nat.beq D.C.yh Y) (penB P.m P.L K Y D.C (nlm ph 5) D.bl D.pd)) (nearB P.L Y D.C (nlm ph 5) D.pd) D.near)
   ((fun k' : List RW → List (List Nat) → Bool => Bool.rec (motive := fun _ => Bool) (k' X.RF X.EF) (k' X.RT X.ET) D.C.inn) fun Rl RE =>
   rowL P.BI Rl D.bl ph fun As =>
   frL (lstK X.q fun a => tn (ia (im (Int.ofNat (Nat.pow 2 (Nat.mul 3024 (alS P.m a)))) (giS P.m a gl).N) (Int.ofNat P.C2))) fun Gb =>
@@ -141,6 +144,6 @@ def stepN (O : ON) (P : SP) (G : GC) (X : KN) (D : CN) (S : List Nat) (k : List 
   frL (zp (fun i x => Nat.mul x (Nat.pow 2 (Nat.mul 3024 i))) (io P.N 0) D.mg) fun mg =>
   gnF G D.C.h X.Kl As Gb Gq mg S P.C2 P.cg fun V =>
   and (Nat.beq (lenN V) P.N) (and (budF P.m P.N P.n P.nc P.q0 X.nK X.nC (qaS P.m) X.HN X.oH (dp P.n V) RE Rl D.bl D.er ph gl)
-    (and (ucvF X.K D.C.h P.N P.n P.C2 P.cg X.q X.Kl V Gb Gq As D.er) (frHL (nxF G.Jm V) k))))
+    (and (ucvF X.K D.C.h P.N P.n P.C2 P.cg X.q X.Kl V Gb Gq As D.er) (k V)))))
 end PU
 end
