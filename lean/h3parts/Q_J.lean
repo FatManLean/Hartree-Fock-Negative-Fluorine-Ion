@@ -31,7 +31,7 @@ lemma int_half {f : ℝ → ℝ} (h : ∀ a b, 0 < a → BM a b f) {ρ C R0 : �
       · rw [h1 r ((le_max_right _ _).trans_lt q'), abs_zero]
         exact ((abs_nonneg _).trans (hC' ρ ⟨le_rfl, le_max_left _ _⟩)).trans (le_max_right _ _), fun q' => h1 r ((le_max_right _ _).trans_lt q')⟩
   have g : IntegrableOn f (Ioc 0 (max ρ R0)) := by
-    haveI : IsFiniteMeasure (volume.restrict (Set.Ioc 0 (max ρ R0))) := isFiniteMeasure_restrict_Ioc
+    haveI : IsFiniteMeasure (volume.restrict (Set.Ioc 0 (max ρ R0))) := ⟨by simp⟩
     refine Integrable.of_bound (ms.mono_set Set.Ioc_subset_Ioi_self) (max C C') ?_
     filter_upwards [ae_restrict_mem measurableSet_Ioc] with r hr
     exact (bd r hr.1).1

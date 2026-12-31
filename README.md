@@ -600,3 +600,15 @@ D. y in [Y1,Y2] (about 5..26): chain on [0,R1], R1=.6 y, start value -R1/4 for t
 E. Cost: h_k(y), three orientations (R, C, M; formula a+bX+cd), integral over y by intervals.
 F. Rotation to general direction of y, spinor components, density of C1_c in H1 (HR.dens).
 G. Cert2 fields hO hOh hVe hC hk hD h1 h2; reference energy; src/H3.lean.
+
+## 11:30 PM ET Dec 30: PU.node_fin PROVED (real library) and pushed
+- node_fin (Q_K): secB for every m<=L (cgF chain with operator lists per cell, literal end matrices T0,T1, Cholesky factor ch) + positions geoB + NearF/FarF bounds + keys k1..k4 => costL <= T/2 + int W|u|^2 - N/2 - Exq + 2 linS.
+- Zones have lam=0 (no multipoles).  Chain should start at rho0 >= 20 (multiplier constant beyond) and end at rho_i ~ 1e-4.
+- Operator s is final (optimiser stopped, needs 3-6 GB and slows Lean by 5-10x).  fyo_w_2325.pkl = last state.  Publishing the optimiser files on GitHub was blocked by the permission check: do not retry.
+- Loss table: kg/loss.py (complete).  delta about .0045 at y=.17, .013-.015 elsewhere.
+
+## 11:50 PM ET Dec 30: DESIGN of the step between distances (B), final form
+- s_i=y_i/y, theta: (1-theta)s1+theta s2=1, weights a1=(1-theta)/s1, a2=theta/s2.  Loss of node pair <= per node: eps_i(r).  In a cell k: eps_i(r)=c_k/r^2 (ep list = one number -c_k), near zone eps_in, far zone eps_out.
+- multiplier: sum|tau_ab| = 3e9 (cancellation!) so derivatives cannot be bounded by absolute sums.  Taylor of g(lambda)=lambda^2 H(r lambda, y_i lambda) to order 7 at the node, d_k = k-th derivative (family in r, coefficients from e^(-z y_i)), remainder |tau|_1 (1.05 Delta)^8 ~ 1e-6.
+  c_k >= rho_k^2 sup_cell { Delta^2/4 [ (d2/2)_+ + sum_{k=3..7} Delta^(k-2)(k-1)/k! |d_k| ] + Delta^2 V(r) }, V = positive exponentials >= (exchange + rest of rank + crumbs)/8.
+- cut of the multiplier at r=.012, 20 (kinks): cells touching them get an extra constant; nodes exactly at y=.012 and y=20.

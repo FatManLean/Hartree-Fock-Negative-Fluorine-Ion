@@ -5,7 +5,6 @@ open scoped ComplexConjugate
 /-! ### one distance: from the kernel tests to the inequality in space -/
 namespace PU
 open PK HR
-open HE (pd e)
 noncomputable section
 
 /-- bounds of the functions near the nucleus, for `r < ρ` -/
@@ -45,7 +44,7 @@ theorem node_fin {O1 O0 O2 : OR0} {Q1 Q0 Q2 R : OR} (h1 : O1.Ok Q1) (h0 : O0.Ok 
     (k3 : ∀ m ≤ L, (S m).x.n * gF + (S m).x.n * qS m * ((s2 + (Po m + t / ρo) * g2) ^ 2 / t) ≤ gw + (S m).sw / 2 ^ 34 - 2 * ((S m).sw / 2 ^ 34) ^ 2)
     (k4 : ∀ m ≤ L, (S m).x.n * gF + (S m).x.n * qS m * ((s2 + (Po m + t / ρo) * g2) ^ 2 / t) ≤ (S m).sf / 2 ^ 34 - ((S m).sf / 2 ^ 34) ^ 2)
     {u : E3 → ℂ} (cu : ContDiff ℝ 1 u) {R0 : ℝ} (r0 : 0 < R0) (zu : ∀ x, R0 ≤ ‖x‖ → u x = 0) (iW : Integrable fun x : E3 => W ‖x‖ * ‖u x‖ ^ 2) (h : ℤ → ℕ → ℂ) :
-    costL R u R0 L S μ t ρi ρo h ≤ 1 / 2 * (∫ x, ∑ α, ‖pd u α x‖ ^ 2) + (∫ x, W ‖x‖ * ‖u x‖ ^ 2) - 1 / 2 * (∫ x, ‖x - pz y‖⁻¹ * ‖u x‖ ^ 2) - Exq (fun x => R1 ‖x‖) u - Exq (fun x => R2 ‖x‖) u - ∑ ν, Exq (Ap q ν) u + 2 * ∫ r in Ioi (0 : ℝ), linS R u L h r := by
+    costL R u R0 L S μ t ρi ρo h ≤ 1 / 2 * (∫ x, ∑ α, ‖HE.pd u α x‖ ^ 2) + (∫ x, W ‖x‖ * ‖u x‖ ^ 2) - 1 / 2 * (∫ x, ‖x - pz y‖⁻¹ * ‖u x‖ ^ 2) - Exq (fun x => R1 ‖x‖) u - Exq (fun x => R2 ‖x‖) u - ∑ ν, Exq (Ap q ν) u + 2 * ∫ r in Ioi (0 : ℝ), linS R u L h r := by
   have y0 : 0 < y := by rw [ey]; exact div_pos (by exact_mod_cast hY) (by positivity)
   set sh := (D :: cs).map shN with hsh
   set M := cs.length + 1 with hM
@@ -104,7 +103,7 @@ theorem node_fin {O1 O0 O2 : OR0} {Q1 Q0 Q2 R : OR} (h1 : O1.Ok Q1) (h0 : O0.Ok 
       show (((kx (fL m ((i : ℕ) - (L + 1 - m))).1 (fL m ((i : ℕ) - (L + 1 - m))).2 + 1) * 2 ^ 34 - (S m).sf : ℕ) : ℝ) / 2 ^ 34 ≤ _
       rw [Nat.cast_sub (by have := sf1 m hm; nlinarith [Nat.zero_le (kx (fL m ((i : ℕ) - (L + 1 - m))).1 (fL m ((i : ℕ) - (L + 1 - m))).2)])]
       refine le_of_eq ?_
-      push_cast; field_simp
+      push_cast; field_simp; norm_num
   have M0 : 0 < M := Nat.succ_pos _
   have cu1 : Continuous R1 := c1.continuous
   have su := zsupp cu r0 zu
@@ -116,7 +115,7 @@ theorem node_fin {O1 O0 O2 : OR0} {Q1 Q0 Q2 R : OR} (h1 : O1.Ok Q1) (h0 : O0.Ok 
   have hu : ∀ x, R0 < ‖x‖ → u x = 0 := fun x hx => zu x hx.le
   have ilin := lin_int cu hu ρi0 (fun r hr hr' b hb => NF.s r hr hr' b hb) L h
   -- the chains for all admissible fields
-  have key : ∀ F : Fs, F.C1 → FDec F → F.u = u → IntegrableOn (DD.den F) (Set.Ioi 0) → costL R u R0 L S μ t ρi ρo h ≤ (∫ r in Set.Ioi (0 : ℝ), DD.den F r) + 2 * ∫ r in Set.Ioi (0 : ℝ), linS R u L h r := fun F f1 f2 fu iden => by
+  have key : ∀ F : HR.Fs, F.C1 → FDec F → F.u = u → IntegrableOn (DD.den F) (Set.Ioi 0) → costL R u R0 L S μ t ρi ρo h ≤ (∫ r in Set.Ioi (0 : ℝ), DD.den F r) + 2 * ∫ r in Set.Ioi (0 : ℝ), linS R u L h r := fun F f1 f2 fu iden => by
     have K' := node_grid (R := R) (Rk := fun k => orG Q1 Q0 Q2 (shC (D :: cs) k).g) (K := K) l4 hK ey hY M0 (C := fun k => (shC (D :: cs) k).C) (nr := fun k => (shC (D :: cs) k).near) (ρ := ρ) (x := fun m => (S m).x) hP (cd := cd) (fun m hm k hk => (gt m hm k hk).2.1) (fun m hm k hk => (gt m hm k hk).2.2) (V := V) ag
       (fun m hm k hk => by have := v1 m hm k hk; rwa [rh m hm k hk.le] at this) v2 ρpos hs ge hWb (fun a b _ => BM.of_cont cu1.continuousOn) (fun a b _ => BM.of_cont c2.continuous.continuousOn) (fun a b _ => BM.of_cont (c3.continuous.mul continuous_id).continuousOn) hR1 hR2 hq2 hW
       (Bi := bNear aa) (Bo := bFar y) (fun a b ha l => bNear_bm a b ha l) (fun a b ha l => bFar_bm (by rw [ρ0]; exact yo) a b ha l) (D := DD) rfl Zi Zo (fun _ _ => rfl) (fun _ _ => rfl) (fun m hm r hr => ?_) (fun m hm r hr => ?_) (fun m hm => ?_) (fun m hm => ?_) (fun r hr hr' ne => ?_) (fun r hr ne => ?_)
@@ -125,7 +124,6 @@ theorem node_fin {O1 O0 O2 : OR0} {Q1 Q0 Q2 R : OR} (h1 : O1.Ok Q1) (h0 : O0.Ok 
       refine le_trans (le_of_eq ?_) K'
       unfold costL
       rw [← Finset.sum_attach]
-      rfl
     · obtain ⟨z1, z2⟩ := nodeD_zi (W := W) (R1 := R1) (R2 := R2) (q2 := fun r => q r * r) (C := fun k => (shC (D :: cs) k).C) (nr := fun k => (shC (D :: cs) k).near) (L := L) (y := y) (bl := fun m k => (cd m k).bl) (Bi := bNear aa) (Bo := bFar y) hr.2.le (by rw [ρM, ρ0]; exact ρiρo)
       have hr' : r < ρi := by rw [← ρM]; exact hr.2
       refine near_ok (Zi m hm) hr.1 hr'.le aa0 aa1 z1 (fun l => z2 m l) rfl (hc m hm) (fun _ => rfl) (hPi m hm) (NF.W r hr.1 hr') (NF.H r hr.1 hr') cW0 cH0 ⟨fun l hl t' => ?_, NF.G r hr.1 hr', NF.s r hr.1 hr'⟩ gN0 g10 s10 (Pi0 m hm) (σ0 m hm) (k1 m hm)
@@ -146,7 +144,7 @@ theorem node_fin {O1 O0 O2 : OR0} {Q1 Q0 Q2 R : OR} (h1 : O1.Ok Q1) (h0 : O0.Ok 
       exact gw0.trans this
   have fin := den_phys (D := DD) (L := L) y0 (fun _ => rfl) (fun _ => rfl) c1 c2 c3 (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) cu r0 zu iW (S := costL R u R0 L S μ t ρi ρo h - 2 * ∫ r in Set.Ioi (0 : ℝ), linS R u L h r) fun F f1 f2 fu iden => by
     have := key F f1 f2 fu iden; linarith
-  change _ ≤ 1 / 2 * (∫ x, ∑ α, ‖pd u α x‖ ^ 2) + (∫ x, W ‖x‖ * ‖u x‖ ^ 2) - 1 / 2 * (∫ x, ‖x - pz y‖⁻¹ * ‖u x‖ ^ 2) - Exq (fun x => R1 ‖x‖) u - Exq (fun x => R2 ‖x‖) u - ∑ ν, Exq (Ap q ν) u at fin
+  change _ ≤ 1 / 2 * (∫ x, ∑ α, ‖HE.pd u α x‖ ^ 2) + (∫ x, W ‖x‖ * ‖u x‖ ^ 2) - 1 / 2 * (∫ x, ‖x - pz y‖⁻¹ * ‖u x‖ ^ 2) - Exq (fun x => R1 ‖x‖) u - Exq (fun x => R2 ‖x‖) u - ∑ ν, Exq (Ap q ν) u at fin
   linarith
 end
 end PU
