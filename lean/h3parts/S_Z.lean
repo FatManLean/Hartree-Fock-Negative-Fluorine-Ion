@@ -25,7 +25,7 @@ theorem cell_sec2 {c : UC} {m L q qa nb q0 KA KG KT kb dA dG dT : ℕ} (hmL : m 
     -- numbers of the test
     {K V er : ℕ → ℕ} {C2 cg : ℕ} (hcg : cg = rep c.w (2 ^ bg) (dG + 1)) (hC2 : C2 = ∑ j ∈ range q0, cg * (2 ^ (c.w * c.Dx)) ^ j) (hK : ∀ i < c.n, K i ≤ kb)
     (bA : ∀ i < c.N, ∀ j < c.N, ∑ t ∈ range S, (cm i t j).natAbs * Bs t + (if j = i then k i + b i * Bs (RL i).jb else 0) ≤ KA)
-    (bud : ∀ d : ℕ → ℕ → ℕ, (∀ a < c.p + 1, ∀ j < c.N * c.N, d a j < 2 ^ (c.b + 1)) → (∀ r < c.N, V r = dv c.u (vb c d r) c.N) → ∀ i < c.N, ∑ j ∈ range c.N, (EA S cm Bs δs ε b (fun i => (RL i).jb) i j +
+    (bud : ∀ d : ℕ → ℕ → ℕ, (∀ a < c.p + 1, ∀ j < c.N * c.N, d a j < 2 ^ (c.b + 1)) → (∀ r < c.N, V r = dv c.u (vb c d r) c.N) → (∀ i < c.N, ∀ j < c.N, ∀ a < c.p + 1, d a (i * c.N + j) = d a (j * c.N + i)) → ∀ i < c.N, ∑ j ∈ range c.N, (EA S cm Bs δs ε b (fun i => (RL i).jb) i j +
       (∑ a ∈ range q, sbd c d i (c.n + a) * (if j = al a then DG a else 0) + ∑ a ∈ range q, sbd c d (c.n + a) j * (if i = al a then DG a else 0))) ≤ er i)
     (ck : ucv c C2 cg q (lst c.n K) (lst c.N V) (lst q fun a => tn (ia (im (Int.ofNat (Nat.pow 2 (Nat.mul (Nat.mul c.w c.Dx) (al a)))) (g a)) (Int.ofNat C2)))
       (lst c.N fun i => if i < q0 then lst q (fun a => tn (ia (if al a = i then g a else 0) (Int.ofNat cg))) else [])
@@ -179,8 +179,8 @@ theorem cell_sec2 {c : UC} {m L q qa nb q0 KA KG KT kb dA dG dT : ℕ} (hmL : m 
     · exact hF x hx' ⟨a, ha⟩ j
     · show (0 : ℝ) = if c.n + (b' : ℕ) = al a then fg a x else 0
       rw [if_neg (by have := al0 a ha; omega)]
-  · intro d hd hV i hi
-    have := bud d hd hV i hi
+  · intro d hd hV sy i hi
+    have := bud d hd hV sy i hi
     rw [ld, ln]
     simp only [ite_self, mul_one]
     exact this

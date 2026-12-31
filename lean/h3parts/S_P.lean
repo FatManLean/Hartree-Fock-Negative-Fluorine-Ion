@@ -217,7 +217,7 @@ theorem cell_go2 {q q0 KA KG KT kb dA dG dT : ℕ} (hf : FitQ c q KA KG KT kb dA
     {ρ : ℝ} (hρ : 0 < ρ) {A : ℝ → Fin n ⊕ Fin q → Fin n ⊕ Fin q → ℝ} {G : ℝ → ℕ → Fin n ⊕ Fin q → ℝ} {Kr : Fin n → ℝ} (hKr : ∀ i : Fin n, Kr i = K i / 2 ^ c.e)
     (sA : ∀ r i j, A r i j = A r j i)
     (mA : ∀ x ∈ Set.Icc (-1 : ℝ) 0, ∀ i j, A (ρ * (1 + x / c.h)) i j = fA (ix n i) (ix n j) x) (mG : ∀ x ∈ Set.Icc (-1 : ℝ) 0, ∀ a < q, ∀ j, G (ρ * (1 + x / c.h)) a j = fG a (ix n j) x)
-    (bud : ∀ d : ℕ → ℕ → ℕ, (∀ a < c.p + 1, ∀ j < c.N * c.N, d a j < 2 ^ (c.b + 1)) → (∀ r < c.N, V r = dv c.u (vb c d r) c.N) → ∀ i < c.N, ∑ j ∈ range c.N, (δA i j + (∑ a ∈ range q, sbd c d i (c.n + a) * δG a j + ∑ a ∈ range q, sbd c d (c.n + a) j * δG a i)) * (if j < c.n then c.ld else c.ln) ≤ er i * (if i < c.n then c.ld else c.ln)) :
+    (bud : ∀ d : ℕ → ℕ → ℕ, (∀ a < c.p + 1, ∀ j < c.N * c.N, d a j < 2 ^ (c.b + 1)) → (∀ r < c.N, V r = dv c.u (vb c d r) c.N) → (∀ i < c.N, ∀ j < c.N, ∀ a < c.p + 1, d a (i * c.N + j) = d a (j * c.N + i)) → ∀ i < c.N, ∑ j ∈ range c.N, (δA i j + (∑ a ∈ range q, sbd c d i (c.n + a) * δG a j + ∑ a ∈ range q, sbd c d (c.n + a) j * δG a i)) * (if j < c.n then c.ld else c.ln) ≤ er i * (if i < c.n then c.ld else c.ln)) :
     ∃ d : ℕ → ℕ → ℕ, (∀ a < c.p + 1, ∀ j < c.N * c.N, d a j < 2 ^ (c.b + 1)) ∧ (∀ r < c.N, V r = dv c.u (vb c d r) c.N) ∧ (∀ i < c.N, ∀ j < c.N, ∀ r, sR c d ρ i j r = sR c d ρ j i r) ∧
       ∀ r ∈ Set.Icc (ρ * (1 - 1 / c.h)) ρ, ∀ z, 0 ≤ HU.Xq r (A r) (fun i j => sR c d ρ (ix n i) (ix n j) r) (fun i j => dRr c d ρ (ix n i) (ix n j) r)
         (fun i j => Sum.elim (fun _ => 0) (fun a : Fin q => G r a j) i) (Sum.elim (fun _ => 1) fun _ => 0) (Sum.elim Kr fun _ => 0) z := by
@@ -254,7 +254,7 @@ theorem cell_go2 {q q0 KA KG KT kb dA dG dT : ℕ} (hf : FitQ c q KA KG KT kb dA
       have e := g2 ⟨a, ha⟩ ⟨ix n j, ixN j⟩ x (abs_le.2 ⟨hx.1, hx.2.trans zero_le_one⟩)
       rw [show G (ρ * (1 + x / (wka c q).h)) a j = _ from mG x hx a ha j, eGq a ha _ (ixN j)]; exact e)
     (fun i hi => by
-      have := bud d hd hV i hi
+      have := bud d hd hV sy i hi
       have h2 : ((∑ j ∈ range c.N, (δA i j + (∑ a ∈ range q, sbd c d i (c.n + a) * δG a j + ∑ a ∈ range q, sbd c d (c.n + a) j * δG a i)) * (if j < c.n then c.ld else c.ln) : ℕ) : ℝ) ≤ ((er i * (if i < c.n then c.ld else c.ln) : ℕ) : ℝ) := by exact_mod_cast this
       push_cast at h2
       exact h2)

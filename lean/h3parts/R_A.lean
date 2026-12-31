@@ -24,10 +24,10 @@ theorem cell_true2 {m L n N AB BI εT CM km : ℕ} {RL : Bool → ℕ → RW} {c
     (ck : ucv (cuS N n AB C.h) C2 cg (qS m) (lst n (KlS m L)) (lst N V) (lst (qS m) fun a => tn (ia (im (Int.ofNat (Nat.pow 2 (Nat.mul (Nat.mul 112 27) (alS m a)))) (giS m a (lst 9 g)).N) (Int.ofNat C2)))
       (lst N fun i => if i < q0 then lst (qS m) (fun a => tn (ia (if alS m a = i then (giS m a (lst 9 g)).N else 0) (Int.ofNat cg))) else [])
       (lst N fun i => rowF BI (lst (S0 L + nbS m) fun t => tn (ia (pv t).N (Int.ofNat BI))) (RL C.inn i) (b i)) (lst N er) = true)
-    (bud : ∀ d : ℕ → ℕ → ℕ, (∀ a < 13, ∀ j < N * N, d a j < 2 ^ 41) → (∀ r < N, V r = dv (cuS N n AB C.h).u (vb (cuS N n AB C.h) d r) N) → ∀ i < N, ∑ j ∈ range N, (EA (S0 L + nbS m) cm (fun t => if cW L t then B0 else BT) (fun t => (pv t).d) (epS L εT) b (fun i => (RL C.inn i).jb) i j +
+    (bud : ∀ d : ℕ → ℕ → ℕ, (∀ a < 13, ∀ j < N * N, d a j < 2 ^ 41) → (∀ r < N, V r = dv (cuS N n AB C.h).u (vb (cuS N n AB C.h) d r) N) → (∀ i < N, ∀ j < N, ∀ a < 13, d a (i * N + j) = d a (j * N + i)) → ∀ i < N, ∑ j ∈ range N, (EA (S0 L + nbS m) cm (fun t => (pv t).B) (fun t => (pv t).d) (epS L εT) b (fun i => (RL C.inn i).jb) i j +
       (∑ a ∈ range (qS m), sbd (cuS N n AB C.h) d i (n + a) * (if j = alS m a then (giS m a (lst 9 g)).d else 0) + ∑ a ∈ range (qS m), sbd (cuS N n AB C.h) d (n + a) j * (if i = alS m a then (giS m a (lst 9 g)).d else 0))) ≤ er i)
     {y ρ : ℝ} (hy : 0 < y) (hρ : 0 < ρ) (hp : |2 ^ 60 * ρ - C.p| ≤ 1) (ht : |2 ^ 44 * (ρ / y) - C.t| ≤ 1) (s1 : C.inn = true → ρ ≤ y) (s2 : C.inn = false → y ≤ ρ * (1 - 1 / C.h))
-    (D1 : ∀ t < S0 L + nbS m, Mo 112 24 44 (C.fn R (2 * L + 1) (b0S m) n3 ep ρ (ρ / y) t) (pv t).N (if cW L t then B0 else BT) (pv t).d) (D2 : ∀ a < 9, Mo 112 15 44 (fun x => R.G a (ρ * (1 + x / C.h))) (g a).N KG (g a).d)
+    (D1 : ∀ t < S0 L + nbS m, Mo 112 24 44 (C.fn R (2 * L + 1) (b0S m) n3 ep ρ (ρ / y) t) (pv t).N (pv t).B (pv t).d) (hBs : ∀ t < S0 L + nbS m, (pv t).B ≤ if cW L t then B0 else BT) (D2 : ∀ a < 9, Mo 112 15 44 (fun x => R.G a (ρ * (1 + x / C.h))) (g a).N KG (g a).d)
     {W R1 R2 q2 : ℝ → ℝ} {bp : ℝ → ℕ → ℝ} (hR1 : ∀ r, 0 < r → R.A r 0 = r ^ 2 * (√(4 * Real.pi) * R1 r)) (hR2 : ∀ r, 0 < r → R.A r 1 = r ^ 2 * (√(4 * Real.pi) * R2 r))
     (hq2 : ∀ r, 0 < r → R.B r 0 = r ^ 2 * (√(4 * Real.pi) * (q2 r / √3)))
     (hW : ∀ x ∈ Set.Icc (-1 : ℝ) 0, C.fn R (2 * L + 1) (b0S m) n3 ep ρ (ρ / y) 3 x ≤ (ρ * (1 + x / C.h)) ^ 2 * W (ρ * (1 + x / C.h)))
@@ -60,21 +60,21 @@ theorem cell_true2 {m L n N AB BI εT CM km : ℕ} {RL : Bool → ℕ → RW} {c
   let bc : ℝ → ℕ → ℝ := fun r l => (β (l - m) * φ (jb (l - m)) (xx r) + ex l (xx r)) / r ^ 2
   have hs := cell_sec2 (c := cuS N n AB C.h) (m := m) (L := L) (q := qS m) (qa := qaS m) (nb := nbS m) (q0 := q0) (KA := KA) (KG := KG) (KT := KT) (kb := 2048) (dA := 23) (dG := 14) (dT := 26) mL hf hS.hn rfl rfl rfl
     hS.hAB hKA (show 2 < 112 by norm_num) (show 23 + 1 ≤ 27 by norm_num) h2 (ls := fun v => lbS (b0S m + v)) (src := srS R m) (S := S0 L + nbS m) (s1 := 44) (s2 := 34) (BI := BI) rfl rfl (φ := φ) (Ns := fun t => (pv t).N)
-    (Nn := fun t => tn (ia (pv t).N (Int.ofNat BI))) (Bs := fun t => if cW L t then B0 else BT) (δs := fun t => (pv t).d) D1
-    (fun t htt => shiftN (by rw [hS.hBI]; exact shift_nn (D1 t htt) (by split_ifs <;> [exact hB.1; exact hB.2]))) (RL := RL C.inn) (cm := cm) (k := fun i => if i < n then kkS m L i else 0) (b := b) (ε := epS L εT)
+    (Nn := fun t => tn (ia (pv t).N (Int.ofNat BI))) (Bs := fun t => (pv t).B) (δs := fun t => (pv t).d) D1
+    (fun t htt => shiftN (by rw [hS.hBI]; exact shift_nn (D1 t htt) ((hBs t htt).trans (by split_ifs <;> [exact hB.1; exact hB.2])))) (RL := RL C.inn) (cm := cm) (k := fun i => if i < n then kkS m L i else 0) (b := b) (ε := epS L εT)
     (c1 C.inn) c2 (κd := fun i => if i < n then HR.kac m L i else 0) (β := β) (fun i => rfl) (fun i _ => by split_ifs <;> [exact kkS_eq m L i; simp]) (fun i _ => by rw [hβ]; field_simp) (fg := fun a x => gS R m a (ρ * (1 + x / C.h))) (g := fun a => (giS m a (lst 9 g)).N) (al := alS m) (bg := bg) (DG := fun a => (giS m a (lst 9 g)).d)
     (gSv D2 m) hal hq0 hbg (K := KlS m L) (V := V) (er := er) (C2 := C2) (cg := cg) hcg hC2 (fun i _ => by unfold KlS; split_ifs <;> norm_num)
     ?bA bud ck hy hρ (W := Wc) (R1 := R1) (R2 := R2) (q2 := q2) (lam := fun _ => C.yh / 2 ^ 43 / y) (bp := bc) (F := FS R m n) (κ := κ) (c1 := cc1) (c2 := cc2) hκ ?hF ?hx ?hsrc ?β0 ?al0 ?jb0
   case bA =>
     intro i hi j hj
-    refine le_trans (add_le_add (sum_BA (c3 i hi j hj) (c4 i hi j hj)) (?_ : _ ≤ km + bm * BT)) n1
+    refine le_trans (add_le_add ((Finset.sum_le_sum fun t ht => Nat.mul_le_mul_left _ (hBs t (Finset.mem_range.1 ht))).trans (sum_BA (c3 i hi j hj) (c4 i hi j hj))) (?_ : _ ≤ km + bm * BT)) n1
     by_cases q : j = i
     · rw [if_pos q]
       refine add_le_add (by split_ifs with h <;> [exact hS.hkm i h; exact Nat.zero_le _]) ?_
       by_cases h : i < L + 1 - m
       · have := hS.jb C.inn i h
         unfold S0 at this
-        rw [if_neg (by unfold cW; omega)]; exact Nat.mul_le_mul_right _ (hb i h)
+        exact Nat.mul_le_mul (hb i h) ((hBs _ (by unfold S0; omega)).trans (le_of_eq (if_neg (by unfold cW; omega))))
       · rw [b0 i (by omega), zero_mul]; exact Nat.zero_le _
     · rw [if_neg q]; exact Nat.zero_le _
   case hF =>
