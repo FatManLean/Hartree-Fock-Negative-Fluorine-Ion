@@ -1,5 +1,5 @@
 import Lean
-import OPN_d
+import OPN_c
 import NF
 set_option linter.unusedVariables false
 open Lean Meta Elab PU PK

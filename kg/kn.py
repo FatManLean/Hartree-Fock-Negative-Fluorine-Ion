@@ -93,7 +93,7 @@ def cellsN(c,P):
 def main():
     from ch3 import Ch
     y,m,dl,out=float(A[1]),int(A[2]),float(A[3]),A[4];L=int(A[5]) if len(A)>5 else LL(y);c=Ch(y,m,L,dl);assert c.steps(),c.fail
-    S0=c.start(c.cells[0][0]*y);P=sector(c,52,1<<51,1<<30,1<<49,1<<54,1<<42);N,n=c.N,c.n;na=c.q;J=lambda k:sum(1<<(3024*j) for j in range(k));pre='S%d'%m
+    S0=c.start(c.cells[0][0]*y);P=sector(c,52,1<<51,1<<30,1<<49,1<<57,1<<42);N,n=c.N,c.n;na=c.q;J=lambda k:sum(1<<(3024*j) for j in range(k));pre='S%d'%m
     sc=[(4,0),(1,0),(1,2)]+[(1,0)]*6
     if m<2:
         for a,(k_,g) in enumerate(c.ia):

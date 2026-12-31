@@ -1,10 +1,10 @@
 import Lean
-import OPN_d
+import OPN_e
 import NF
 set_option linter.unusedVariables false
 open Lean Meta Elab PU PK
 def lg (s : String) : IO Unit := do
-  let h ← IO.FS.Handle.mk "/home/claude/kg/rund.log" .append
+  let h ← IO.FS.Handle.mk "/home/claude/kg/rund2.log" .append
   h.putStrLn s
   h.flush
 def cpu : IO Nat := do
@@ -91,10 +91,10 @@ def run : CoreM Unit := do
     let t := (← cpu) - c1; tot := tot + t
     let f := natv v[0]!; if f != 2^18-1 then bad := bad + 1
     lg s!"cell {i} {t/1000} ms flags {(List.range 18).map fun k => if f.testBit k then 1 else 0}"
-    if [33].contains i then
+    if [0].contains i then
       let r := (← fL fN (mkAppN (mkConst ``PU.stB) #[if i < nHi then O1 else O0, P, G, X, D, S]))
       lg s!"cell {i} budget {r.map natv}"
-    if i > 33 then return
+    if i > 0 then return
     S := mkL tN (v.extract 1 (N+1)); i := i + 1
   lg s!"cells {i} not passed {bad} time {tot/1000} ms"
 set_option maxRecDepth 1000000

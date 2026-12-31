@@ -47,7 +47,6 @@ lemma dgT_qf (σ : Fin n → ℝ) (T : Fin k → Fin k → ℝ) (z : Fin n ⊕ F
 /-- weighted product bound for a rectangular matrix -/
 lemma rect_le {Q : Fin n → Fin k → ℝ} {q t : ℝ} (hq : ∑ i, ∑ b, Q i b ^ 2 ≤ q ^ 2) (ht : 0 < t) (w : Fin n → ℝ) (s : Fin k → ℝ) :
     -(t * ∑ b, s b ^ 2 + q ^ 2 / t * ∑ i, w i ^ 2) ≤ 2 * ∑ i, ∑ b, w i * s b * Q i b := by
-  have key : ∀ i, -(t * ∑ b, s b ^ 2 * 0 + 0) ≤ (0 : ℝ) := fun _ => by simp
   -- the sum over the columns first
   set v : Fin k → ℝ := fun b => ∑ i, w i * Q i b with hv
   have e : ∑ i, ∑ b, w i * s b * Q i b = ∑ b, s b * v b := by
