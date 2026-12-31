@@ -91,7 +91,7 @@ class Chain:
         r=t*s.y;rl=r*(1-1/h);nz=1/(1+(r/.15)**4);x=5e-8*h;mw=(5e-5*rl*rl+1e-5+5e-5*nz)*.9*s.ms+x;mf=2.7e-5*s.ms+x;ma=rl*(5e-5/(1+r)**1.5+1e-3/(r+.001)*nz)*.9*s.ms+x*min(rl,1)
         return np.array([mw]*s.nc+[mf]*s.ne+[ma]*s.q+list(s.mb(r,rl,x)))
     def mb(s,r,rl,x): return [s.MB*b*b*rl/(1+r)**2+s.MB0+x for b in s.sbv] if s.nb else []
-    MB=1e-5;MB0=0.
+    MB=1e-5;MB0=0.;LACC=1
     def gen(s,S0,A,G,h,mg):
         N,n=s.N,s.n;S=np.zeros((N,N,P+1));S[:,:,0]=S0;ee=s.e[:,None]+s.e[None,:]-1
         for o in range(P):
@@ -133,6 +133,7 @@ class Chain:
         for k,(l_,k_,p_,w_) in enumerate(s.fl): S[s.nc+k,s.nc+k]=k_+1-.02
         if s.q:
             B=np.zeros((s.q,s.q));dl=s.dl;b0,b1=s.O.b0,s.O.b1
+            if s.LACC==0: dl=0.
             if s.m==0: B[0,0],B[0,1],B[1,1]=b0;B[1,0]=B[0,1];B[0,2]=B[2,0]=B[1,3]=B[3,1]=1;B[4,4]=B[5,5]=-dl**2;B[6,6]=b1[0];B[6,7]=B[7,6]=1;B[8,8]=-dl**2
             else: B[0,0]=b1[0];B[0,1]=B[1,0]=1;B[2,2]=-dl**2
             D=np.diag(1/s.asc);S[n:n+s.q,n:n+s.q]=R*D@B@D-np.diag([1e-6]*s.q)

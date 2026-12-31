@@ -7,9 +7,9 @@ namespace PU
 open PK HR
 noncomputable section
 
-/-- a radius outside of the chains at which the penalties suffice -/
-def PenAt (D : RD) (L : ℕ) (y r : ℝ) : Prop := r ≠ y ∧ D.lam r = 1 ∧ ∃ (K : ℕ) (v Gl : ℕ → ℝ) (β : ℕ → ℕ → ℝ), L + 1 ≤ K ∧ (∀ m ≤ L, v m < 1) ∧ (∀ m ≤ L, ∀ l, 0 < β m l) ∧
-  (∀ m ≤ L, Pform m L r y (v m) (D.b r m) (β m)) ∧ (∀ m ≤ L, Sg m L K (β m) y (v m) ≤ Gl m) ∧ (∀ m ≤ L, 0 < Gl m) ∧ ∀ m ≤ L, Gty L r y (D.Wl r) (Gl m)
+/-- a radius in a zone: the charge is bounded by `α`, `β`, and the high degrees have non-negative energy -/
+def ZoneAt (D : RD) (L : ℕ) (y r : ℝ) (B : ℝ → ℕ → ℝ) : Prop := ∃ α β : ℝ, (∀ l ≤ L, B r l = α * (l * (l + 1)) + β) ∧ (∀ h : E3 → ℂ, ContDiff ℝ 1 h → HasCompactSupport h → nw (fun z => 1 / 2 * Kc r y z) h ≤ α * ad h + β * nq h) ∧
+  α ≤ 1 / 2 / r ^ 2 ∧ 0 ≤ (1 / 2 / r ^ 2 - α) * ((L + 1) * (L + 2)) + (D.Wl r - β)
 
 theorem node_grid {R : OR} {Rk : ℕ → OR} {L K Y M : ℕ} (l4 : 4 ≤ L) (hK : L + 2 ≤ K) {y : ℝ} (ey : y = Y / 2 ^ 43) (hY : 0 < Y) (hM : 0 < M) {C : ℕ → CI} {nr : ℕ → Bool} {ρ : ℕ → ℝ} {x : ℕ → SPr} {na : ℕ → ℕ} {a : ℕ → ℕ → ℕ}
     (hP : ∀ m ≤ L, ((x m).sp m L).Okc (na m) (a m)) {cd : ℕ → ℕ → CN} (hC : ∀ m ≤ L, ∀ k < M, (cd m k).C = C k) (hnr : ∀ m ≤ L, ∀ k < M, (cd m k).near = nr k) {V : ℕ → ℕ → List ℕ} (ag : ∀ k < M, Agr (Rk k) R)
@@ -17,11 +17,11 @@ theorem node_grid {R : OR} {Rk : ℕ → OR} {L K Y M : ℕ} (l4 : 4 ≤ L) (hK 
     (hρ : ∀ k ≤ M, 0 < ρ k) (hs : ∀ k < M, ρ (k + 1) = ρ k * (1 - 1 / (C k).h)) (hg : ∀ k < M, Geo (C k) y (ρ k))
     {W R1 R2 q2 : ℝ → ℝ} (hWb : ∀ a b, 0 < a → BM a b W) (b1 : ∀ a b, 0 < a → BM a b R1) (b2 : ∀ a b, 0 < a → BM a b R2) (b3 : ∀ a b, 0 < a → BM a b q2)
     (hR1 : ∀ r, 0 < r → R.A r 0 = r ^ 2 * (√(4 * Real.pi) * R1 r)) (hR2 : ∀ r, 0 < r → R.A r 1 = r ^ 2 * (√(4 * Real.pi) * R2 r)) (hq2 : ∀ r, 0 < r → R.B r 0 = r ^ 2 * (√(4 * Real.pi) * (q2 r / √3)))
-    (hW : ∀ k < M, ∀ u ∈ Set.Icc (-1 : ℝ) 0, (C k).fL (Rk k) 0 L (ρ k) (ρ k / y) 3 u ≤ (ρ k * (1 + u / (C k).h)) ^ 2 * W (ρ k * (1 + u / (C k).h))) {Bi Bo : ℝ} {D : RD} (eD : D = nodeD W R1 R2 q2 M C nr ρ L y (fun m k => (cd m k).bl) Bi Bo)
+    (hW : ∀ k < M, ∀ u ∈ Set.Icc (-1 : ℝ) 0, (C k).fL (Rk k) 0 L (ρ k) (ρ k / y) 3 u ≤ (ρ k * (1 + u / (C k).h)) ^ 2 * W (ρ k * (1 + u / (C k).h))) {Bi Bo : ℝ → ℕ → ℝ} (hBi : ∀ a b, 0 < a → ∀ l, BM a b fun r => if r ≤ ρ 0 then (if r ≤ ρ M then Bi r l else 0) else 0) (hBo : ∀ a b, 0 < a → ∀ l, BM a b fun r => if r ≤ ρ 0 then 0 else Bo r l) {D : RD} (eD : D = nodeD W R1 R2 q2 M C nr ρ L y (fun m k => (cd m k).bl) Bi Bo)
     (Zi Zo : ∀ m (hm : m ≤ L), Zone D R L (x m).n m (hP m hm).S.hn y (κS m L (x m).n))
     (zb : ∀ m hm, (Zi m hm).b = 0) (zc : ∀ m hm, (Zo m hm).c = 0) (o0 : ∀ m hm, ∀ r ∈ Ioo 0 (ρ M), (Zi m hm).Ok r) (o1 : ∀ m hm, ∀ r, ρ 0 < r → (Zo m hm).Ok r)
     (he : ∀ m hm, EndOk ((x m).sp m L) (V m (M - 1)) ((Zi m hm).S (ρ M))) (hbeg : ∀ m hm, BegOk ((x m).sp m L) (V m 0) ((Zo m hm).S (ρ 0)))
-    (pi : ∀ r, 0 < r → r < ρ M → PenAt D L y r) (po : ∀ r, ρ 0 < r → PenAt D L y r)
+    (pi : ∀ r, 0 < r → r < ρ M → r ≠ y → ZoneAt D L y r Bi) (po : ∀ r, ρ 0 < r → r ≠ y → ZoneAt D L y r Bo)
     {F : HR.Fs} (h1 : F.C1) (hF : FDec F) (su : HasCompactSupport F.u) {σ : ℝ} (hσ : 0 ≤ σ) (hu : ∀ x, σ < ‖x‖ → F.u x = 0)
     (iden : IntegrableOn (D.den F) (Ioi 0)) (h : ℤ → ℕ → ℂ) (ilin : IntegrableOn (linS R F.u L h) (Ioi 0)) :
     ∑ s ∈ (Finset.Icc (-(L : ℤ)) L).attach, ∑ τ : Bool, (qP (Zi s.1.natAbs (by have := Finset.mem_Icc.1 s.2; omega)).P (sc0 s.1.natAbs (h s.1) τ) - qP (Zo s.1.natAbs (by have := Finset.mem_Icc.1 s.2; omega)).P (sc1 R F.u σ s.1 (h s.1) τ)) ≤
@@ -86,12 +86,15 @@ theorem node_grid {R : OR} {Rk : ℕ → OR} {L K Y M : ℕ} (l4 : 4 ≤ L) (hK 
     filter_upwards [fin] with r hr r0
     have ny : r ≠ y := fun e => hr (Set.mem_insert_iff.2 (Or.inl e))
     have nk : ∀ k ≤ M, r ≠ ρ k := fun k hk e => hr (Set.mem_insert_iff.2 (Or.inr (Finset.mem_coe.2 (Finset.mem_image.2 ⟨k, Finset.mem_range.2 (by omega), e.symm⟩))))
-    have zone : PenAt D L y r → ∑ s ∈ Finset.Icc (-(L : ℤ)) L, D.sc F L s r ≤ D.den F r := fun ⟨_, hl, K', v, Gl, β, c0, c1, c2, c3, c4, c5, c6⟩ =>
-      dens_away h1 su (by omega) c0 r0 y0 ny (ka r) (eg r) hl c1 c2 c3 c4 c5 c6
+    have ρM : ρ M ≤ ρ 0 := anti_le mo 0 M (Nat.zero_le _) le_rfl
+    have zone : ∀ B, D.lam r = 0 → (∀ m l, D.b r m l = B r l) → ZoneAt D L y r B → ∑ s ∈ Finset.Icc (-(L : ℤ)) L, D.sc F L s r ≤ D.den F r := fun B hl hb ⟨α, β, c0, c1, c2, c3⟩ =>
+      dens_zone h1 su (by omega) r0 y0 ny (ka r) (eg r) hl (fun m _ l hl' => by rw [hb]; exact c0 l (Finset.mem_Icc.1 hl').2) c1 c2 c3
     rcases lt_or_ge r (ρ M) with q | q
-    · exact zone (pi r r0 q)
+    · obtain ⟨z1, z2⟩ := nodeD_zi (W := W) (R1 := R1) (R2 := R2) (q2 := q2) (C := C) (nr := nr) (L := L) (y := y) (bl := fun m k => (cd m k).bl) (Bi := Bi) (Bo := Bo) q.le ρM
+      exact zone Bi (by rw [eD]; exact z1) (by rw [eD]; exact z2) (pi r r0 q ny)
     rcases lt_or_ge (ρ 0) r with q' | q'
-    · exact zone (po r q')
+    · obtain ⟨z1, z2⟩ := nodeD_zo (W := W) (R1 := R1) (R2 := R2) (q2 := q2) (M := M) (C := C) (nr := nr) (L := L) (y := y) (bl := fun m k => (cd m k).bl) (Bi := Bi) (Bo := Bo) q'
+      exact zone Bo (by rw [eD]; exact z1) (by rw [eD]; exact z2) (po r q' ny)
     obtain ⟨k, hk, hc⟩ := cell_ex mo (lt_of_le_of_ne q (nk M le_rfl).symm) (lt_of_le_of_ne q' (nk 0 (Nat.zero_le _))) nk
     have hk0 := hρ k hk.le
     have p1' := hh k hk
@@ -121,7 +124,7 @@ theorem node_grid {R : OR} {Rk : ℕ → OR} {L K Y M : ℕ} (l4 : 4 ≤ L) (hK 
       · rw [el k hk r hc, yh, ← ey, div_self y0.ne']
       · have := (b m hm).2; rwa [hC m hm k hk] at this
       · rw [eb k hk r hc, ← ey]; unfold gk; rw [if_neg qn]
-  have key := node_low h1 hF hσ hu (R := R) (by omega : 3 ≤ L) y0 ka p (fun a b ha => by rw [eD]; exact nodeD_bd mo y0 hWb b1 b2 b3 a b ha) hden iden h ilin
+  have key := node_low h1 hF hσ hu (R := R) (by omega : 3 ≤ L) y0 ka p (fun a b ha => by rw [eD]; exact nodeD_bd mo y0 hWb b1 b2 b3 hBi hBo a b ha) hden iden h ilin
   simpa only [p1, p2] using key
 end
 end PU
