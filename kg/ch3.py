@@ -13,6 +13,18 @@ class Ch(kx.Chain):
         v=super().mg(t,h,near)
         if s.q: v[s.n:s.n+s.q]*=s.lam**2
         r=t*s.y;v[s.n+s.q:]*=1+(r/5)**3;return v
+    def pot(s,t,h):
+        """digits of phi5 = W - c1 (P0^2+P1^2) - P2^2/2 (times r^2) and its error"""
+        y=s.y;r=t*y;rc=r*(1+kx.ch.CW/h);f=s.O.f;xs=np.cos(np.pi*(np.arange(9)+.5)/9)*.5-.5;ff=s.eps(r*(1+xs/h))*(r*(1+xs/h))**2;pc=np.polynomial.polynomial.polyfit(xs,ff,6);pc[0]+=1.5*np.abs(np.polynomial.polynomial.polyval(xs,pc)-ff).max()
+        side=-1 if r*(1-.5/h)<kx.ch.RLO else 1 if r*(1-.5/h)>kx.ch.RHI else 0;W=s.ft(s.wf(rc,side)*rc*rc);xx=r*(1+np.linspace(-1,0,33)/h);W[:7]-=pc;W[0]-=1.001*max(0.,float(((s.wf(xx,side)-s.wf(xx))*xx*xx).max()))
+        p=[rc*f['P%d'%i](rc) for i in range(3)];return W-s.ft((p[0]**2+p[1]**2)*(183251937963/2**40)+.5*p[2]**2),2*s.bounds(t,h)[0]
+    def bl(s,t,h):
+        b=super().bl(t,h)
+        if b is None: return None
+        import pen
+        Y=round(s.y*2**43);d,e=s.pot(t,h);D=pen.pen(s.m,s.L,Y,round(t*s.y*2**60),h,round(t*2**44),t<=1,[max(1,math.ceil(x*2**34)) for x in b],d,e)
+        if D is None: return None
+        return b*max(1.,D['ratio']*1.002)
     def bounds(s,t,h):
         r=t*s.y;b=s.bd[0 if r*(1-.5/h)>=kx.ch.RLO else -1];B,d=b.exps(r,h);BR=r*(1+1/h)*2.**60;U=2.**-44
         e=lambda k,g:(b.e(k,B,d,BR,g)/2**16+25)*U;w=e('C',0)+e('C',1)*(1+1/r)+80*U;pd=[e('A',0)+30*U,e('A',1)+30*U,e('B',0)+30*U]

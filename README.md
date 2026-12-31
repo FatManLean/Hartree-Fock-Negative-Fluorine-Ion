@@ -563,3 +563,6 @@ USER'S ORDER (2:52 PM, supersedes "stop Lean"): same strategy, three tasks: (1) 
 - (Dec 30, 7:11 PM ET) y=.3 m=0: ALL 62 CELLS PASS EVERY FLAG in the official kernel (go.sh .3 0 .02; 146 s, 2.35 s per cell).  Couplings: gl = rnd 112 15 24 s2 (mz s1 (fO ..)) so the kernel computes the cut-off error itself (no tA/tB).
 
 - (Dec 30, 7:29 PM ET) Faster: families packed over all powers (FR/FN/ON, famN), frH marks, dq/tq products with fixed shifts; 62 cells y=.3 m=0 in 98 s (1.57 s per cell), all flags pass.  OPN.lean elaborates in 2 min (long lists of Int literals: improve later).
+
+- (Dec 30, 7:48 PM ET) LEAN (h3parts, local quick check, not yet real library): S_P cell_core2/cell_go2 (digit sums sbd), S_Q Fv (per-function bounds), S_R frc.. = plain, S_S sumv/block, S_T hoV, S_U selG/FR.Ok, S_V famN_ok, S_W/S_X datN_ok (cell data = models of C.fn and R.G).  Kernel definitions in kg/NF.py final form: budF with rtl (angular sums) and exact jb; all 62 cells y=.3 m=0 pass (94 s); m=1,2,3 passed with the previous budget (rerun with go2.sh).
+- NEXT: S_Y = SecC (explicit cmS, row sums), cell_sec2 with row budgets, stepN soundness, then target theorems S_G/S_H..S_N for the new cells.

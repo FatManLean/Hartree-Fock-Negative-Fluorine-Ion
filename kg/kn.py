@@ -70,14 +70,26 @@ def sector(c,bg,KG,DG,BT,B0,bm=1<<34):
     CM=(2*L+4)<<35;km=max(kk(i) for i in range(n));KA=(B0<<34)+CM*BT+km+bm*BT;qq=N-n;KT=KA+2*qq*(13*(1<<40)*KG);cg=sum(1<<(112*i+bg) for i in range(15));C2=sum(cg<<(3024*j) for j in range(q0))
     return dict(m=m,L=L,n=n,N=N,nc=nc,s=s,AB=AB,BI=BI,q0=q0,cg=cg,C2=C2,txt='⟨%s⟩'%', '.join(map(str,[m,L,n,N,nc,AB,BI,s,ll(map(lit,aq)),40000,KA,KT,KG,DG,1<<26,B0,CM,km,bg,q0,C2,cg])))
 def cellsN(c,P):
-    """cells for PU.stepN; whole numbers only"""
-    y=c.y;o=[];U=1<<78
-    for t,h,near,q,Sg,(b,pc,mg,er,th) in c.cells:
-        r=t*y;inn=t<=1;ri=[round(Q(1<<60)/(Q(r)*Q(h)**k))*(-1)**k for k in range(14)];ti=[round(Q(1<<44)/(Q(t)*Q(h)**k))*(-1)**k for k in range(14)];c.bounds(t,h)
-        ci='⟨%d, %d, %d, %s, %s, %s, %s, %d⟩'%(round(Q(r)*(1<<60)),h,round(Q(t)*(1<<44)),'true' if inn else 'false',ll(map(lit,ri)),ll(map(lit,ti)),ll([lit(-round(x*(1<<44))) for x in pc]),math.ceil(y*(1+th)*2**43))
-        rc=r*(1+ch.CW/h);pp=max(abs(c.ft(rc*c.O.f['P%d'%i](rc))).sum() for i in range(3));z=t*(1+1/h);BT=int(1.05*max(pp,y/2*max(1.,z**(2*c.L+2) if z>1 else z*z) if inn else max(r/2*(1+1/h),y/2))*2**44)+100;bs=[math.ceil(x*2**34) for x in b]
-        o.append('⟨%s, %s, %s, %s, %d, %d⟩'%(ci,ll(bs),ll([int(x*U) for x in er]),ll([int(x*U) for x in mg]),BT,max(bs)))
-    return o
+    """cells for PU.stepN; whole numbers only, positions as exact fractions"""
+    import pen
+    y=c.y;Y=round(y*2**43);y_=Q(Y,2**43);o=[];U=1<<78;w=0.
+    i0=next(i for i,x in enumerate(c.cells) if abs(x[0]-1)<1e-9);T=[None]*len(c.cells);f=Q(1)
+    for i in range(i0-1,-1,-1): f*=Q(c.cells[i][1],c.cells[i][1]-1);T[i]=f
+    f=Q(1)
+    for i in range(i0,len(c.cells)): T[i]=f;f*=1-Q(1,c.cells[i][1])
+    for t_,(t,h,near,q,Sg,(b,pc,mg,er,th)) in zip(T,c.cells):
+        assert abs(float(t_)-t)<1e-9*t,(float(t_),t)
+        r_=t_*y_;r=float(r_);inn=t<=1;ri=[round(Q(1<<60)/(r_*Q(h)**k))*(-1)**k for k in range(14)];ti=[round(Q(1<<44)/(t_*Q(h)**k))*(-1)**k for k in range(14)];w_,*_=c.bounds(t,h)
+        p,t4=round(r_*(1<<60)),round(t_*(1<<44));yh=Y if not near else math.ceil(y*(1+th)*2**43)
+        ci='⟨%d, %d, %d, %s, %s, %s, %s, %d⟩'%(p,h,t4,'true' if inn else 'false',ll(map(lit,ri)),ll(map(lit,ti)),ll([lit(-round(x*(1<<44))) for x in pc]),yh)
+        rc=r*(1+ch.CW/h);pp=max(abs(c.ft(rc*c.O.f['P%d'%i](rc))).sum() for i in range(3));z=t*(1+1/h);BT=int(1.05*max(pp,y/2*max(1.,z**(2*c.L+2) if z>1 else z*z) if inn else max(r/2*(1+1/h),y/2))*2**44)+100;bs=[max(1,math.ceil(x*2**34)) for x in b] if not near else []
+        # potential of the high channels: phi5 = W - c1 (P0^2+P1^2) - 1/2 P2^2
+        d5,w_=c.pot(t,h);w_/=2
+        D=pen.near(c.L,Y,yh,p,h,d5,w_*2) if near else pen.pen(c.m,c.L,Y,p,h,t4,inn,bs,d5,w_*2)
+        assert D is not None and (D['ok'] if near else D['ratio']<=1),(t,h,near,D and D.get('ratio'),D and D['kin'])
+        w=max(w,0 if near else D['ratio'])
+        o.append('⟨%s, %s, %s, %s, %d, %d, %s, ⟨%s, %d, %d, %d, %d, %d, %s⟩⟩'%(ci,ll(bs),ll([int(x*U) for x in er]),ll([int(x*U) for x in mg]),BT,max(bs+[1]),'true' if near else 'false','true' if D['kin'] else 'false',D['an'],D['un'],D['vn'],D['cc'],D['Gn'],ll(D['ds'])))
+    print('penalties: largest ratio %.4f'%w);return o
 def main():
     from ch3 import Ch
     y,m,dl,out=float(A[1]),int(A[2]),float(A[3]),A[4];L=int(A[5]) if len(A)>5 else LL(y);c=Ch(y,m,L,dl);assert c.steps(),c.fail
@@ -92,6 +104,6 @@ def main():
     M=(1<<3024)-1;m112=(1<<112)-1
     o.append('def GG : GC := ⟨%s⟩'%', '.join(map(str,[n,N,c.q,sum(Kl),1<<52,J(N),J(n),J(P['q0']) if c.q else 0,m112*J(N),1<<(3024*n),M,sum(1<<(112*i) for i in range(13)),sum(1<<(112*i+111) for i in range(27*N))])))
     o.append('def S00 : List Nat := '+ll([sum((int(round(S0[i,j]*2**34))+(1<<40))<<(3024*j) for j in range(N)) for i in range(N)]))
-    cs=cellsN(c,P);low=sum(1 for t,h,*_ in c.cells if t*y*(1-.5/h)>=ch.RLO);o.append('def cells : List CN := ['+',\n '.join(cs)+']');o.append('def nHi : Nat := %d'%low);o.append('end PU\nend')
+    cs=cellsN(c,P);low=sum(1 for t,h,*_ in c.cells if t*y*(1-.5/h)>=ch.RLO);o.append('def cells : List CN := ['+',\n '.join(cs)+']');o.append('def nHi : Nat := %d'%low);o.append('def Ych : Nat := %d'%round(y*2**43));o.append('end PU\nend')
     open(out,'w').write('\n'.join(o)+'\n');print('y',y,'m',m,'L',L,'N',N,'n',n,'cells',len(cs),'above the cut',low,'size %.1f MB'%(os.path.getsize(out)/1e6),'worst',round(max(x[3] for x in c.cells),3))
 main()

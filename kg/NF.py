@@ -93,7 +93,7 @@ def budF (m N n nc q0 nK nC qa HN offH : Nat) (Vs : List Nat) (RE : List (List N
   frL (mp (fun m : MD => m.d) ph) fun ds => frL (mp (fun m : MD => m.B) ph) fun Bs => frL (lstK nC fun a => (giS m a gl).d) fun dg => frL (mp (fun V => mS 112 HN (Nat.add V offH)) (tk nC Vs)) fun sg =>
   frc (sN (tk 3 ds)) fun d3 => frc (sN (tk nK (dp 6 ds))) fun dt => frL (tk nK (dp 6 ds)) fun dk => frL (dp nK (dp 6 ds)) fun dq =>
   frc (Nat.mul N (Nat.add (Nat.add d3 (sN (tk 3 Bs))) (Nat.mul 2 (Nat.add dt (sN (tk nK (dp 6 Bs))))))) fun EP => frL (zp Nat.mul sg dg) fun cs => frc (sN cs) fun cT =>
-  frc (Nat.add (Nat.mul 17179869184 (Nat.add (Nat.add (Nat.mul 9 d3) (sN (tk 3 (dp 3 ds)))) (sN dq))) (Nat.add EP cT)) fun eW => frc (Nat.add (Nat.mul 34359738368 d3) (Nat.add EP cT)) fun eF =>
+  frc (Nat.add (Nat.mul 17179869184 (Nat.add (Nat.add (Nat.mul 14 d3) (sN (tk 3 (dp 3 ds)))) (sN dq))) (Nat.add EP cT)) fun eW => frc (Nat.add (Nat.mul 34359738368 d3) (Nat.add EP cT)) fun eF =>
   andl (zp (fun (f : Nat → Bool) x => f x) (zp (fun (f : RW → Nat → Bool) x => f x) (zp (fun (i : Nat) (RE : List Nat) (R : RW) (e : Nat) => Nat.ble (Nat.add
      (Bool.rec (motive := fun _ => Nat) (Bool.rec (motive := fun _ => Nat) (Nat.add cT (Nat.mul 17179869184 (nlt dq (Nat.sub i (Nat.add n qa))))) (Bool.rec (motive := fun _ => Nat) cT eF (Nat.blt i n)) (Nat.blt i (Nat.add n qa))) (Nat.add (Nat.add eW (dtN RE dk)) (Nat.mul (nlt bl i) (nlt ds R.jb))) (Nat.blt i nc))
      (Bool.rec (motive := fun _ => Nat) 0 (sN (zp (fun a c => if alS m a = i then c else 0) (io nC 0) cs)) (Nat.blt i q0))) e) (io N 0) RE) Rl) er)
