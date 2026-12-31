@@ -668,3 +668,7 @@ G. Cert2 fields hO hOh hVe hC hk hD h1 h2; reference energy; src/H3.lean.
 - Useful: W0(r) >= 623/4000 for r>=8 (proved there; my float: min .155764 at r=8).  In MY operator W_y(r)=W0(r) for r,y>=8, so this covers the outer part of the far inequality (minus 1/8 = .0307).
   Method for its Lean proof: r^n e^{-kr/8}/r^3 <= 8^n (3/8)^k/8^3 for r>=8, n<=k+3, drop positive rows.  Hydrogen bound = our HR.field/HR.hardy tools.
 - Missing in item 2: r<8 and functions crossing r=8, exchange -X, finite rank part R.
+
+## Dec 31, 3:50 PM: Astra v7 (/home/claude/astra_v7, NEVER on GitHub): FAR INEQUALITY (*) CERTIFIED (integers, t=.001, op C8 TG.12 full s, R1 12/25 R2 331/50 k 97/100)
+- certify.py and chord.py re-run by me at H=512: PASS (14 s); code and README read, formulas match QUESTION.md; same input module for both.  H=128 fails (l=0), so Lean needs ~512/unit or a better scheme.
+- NOT done: Lean checker, Lean analytic step ((*) => all y>=8), source cost y>=8.
