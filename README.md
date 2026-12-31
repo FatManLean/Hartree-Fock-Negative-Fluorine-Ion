@@ -617,3 +617,12 @@ G. Cert2 fields hO hOh hVe hC hk hD h1 h2; reference energy; src/H3.lean.
 - y=4.4 and 7.8 m=0 PASS with source scale 2 instead of 8 (the "failures" were the 62 limit of a P1 source, not negativity).  Independent program astra_q/check.py: lowest value positive for all y (min .0068 at y=20, state near r=1.3).
 - My plan D (cut at R1, boundary -1/4) FAILS (kg/far_try.py: -.46..-.08).  Open: method for y>=8..infinity.
 - P_A.lean (dilation) compiles in the quick check.  Next in Lean: Newton potential of radial functions, Schur bound for exchange, P_B interpolation.
+
+## PAUSED Dec 31, 12:18 AM (user order: pause after the step between neighbouring distances)
+- P_A..P_G confirmed with the real library and pushed (main). HR.between = step between two distances (statement in P_G.lean; form QY, Fr, Li in P_F.lean).
+- NEXT when he says continue:
+  1. link node_fin (costL, matrix Pf T0) -> hypothesis N1/N2 of HR.between (form QY with dd>0, all R', no hypothesis on the end radius of the cells beyond node_fin's);
+  2. kernel check for the hypotheses of HR.between: Tri data (value, derivative, 2nd derivative bounds d,e,F,D,E), XB data, hL/hA, Vm, hW incl. multiplier loss (Taylor order 7), sources hS;
+  3. exporter kg/kn.py for ch5 data (one grid, literal T0/T1, Cholesky factor, 3 operator lists, ep list); run about 430 distances x sectors (~50 h one core; estimate);
+  4. y <= .002; y 5-8; y >= 8 (Astra question sent as ZIP); orientation a+bX+cd; integral over y; Cert2 fields; src/H3.lean; lake build.
+- Quick check: cd lw; ./er.sh NAME. Real: cd lf; ./sync.sh; add name to order.full; ./runall.sh.

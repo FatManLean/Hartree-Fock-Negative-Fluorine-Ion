@@ -7,8 +7,8 @@ namespace HR
 open HE (pd e)
 noncomputable section
 
-lemma pt2_sq (z : ℂ) : ∑ τ : Bool, PU.pt2 τ z ^ 2 = ‖z‖ ^ 2 := by
-  rw [Fintype.sum_bool, ← Complex.normSq_eq_norm_sq, Complex.normSq_apply]; unfold PU.pt2; simp; ring
+lemma pt2_sq (z : ℂ) : ∑ τ : Bool, pt2 τ z ^ 2 = ‖z‖ ^ 2 := by
+  rw [Fintype.sum_bool, ← Complex.normSq_eq_norm_sq, Complex.normSq_apply]; unfold pt2; simp; ring
 
 /-- Bessel's inequality for the components of one wave -/
 lemma bes_all (L : ℕ) {f : E3 → ℂ} (cf : Continuous f) : ∑ s ∈ Finset.Icc (-(L : ℤ)) L, ∑ l ∈ Finset.Icc s.natAbs L, ‖co f s l‖ ^ 2 ≤ nq f := by
@@ -28,8 +28,11 @@ lemma bes_two {f : E3 → ℂ} (cf : Continuous f) : ‖co f 0 0‖ ^ 2 + ∑ s 
   have e0 : Finset.Icc (0 : ℤ).natAbs 1 = {0, 1} := by decide
   have e1 : Finset.Icc (1 : ℤ).natAbs 1 = {1} := by decide
   have e2 : Finset.Icc (-1 : ℤ).natAbs 1 = {1} := by decide
-  simp only [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton, Finset.sum_singleton, e0, e1, e2]
-  norm_num; ring
+  rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_singleton, Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_singleton, e0, e1, e2, Finset.sum_singleton, Finset.sum_singleton, Finset.sum_insert (by decide), Finset.sum_singleton]
+  ring
+lemma sum3 (f : ℤ → ℝ) : ∑ s ∈ Finset.Icc (-1 : ℤ) 1, f s = f (-1) + f 0 + f 1 := by
+  have e' : Finset.Icc (-1 : ℤ) 1 = {-1, 0, 1} := by decide
+  rw [e', Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_singleton]; ring
 
 section
 variable {u : E3 → ℂ} (cu : ContDiff ℝ 1 u) {R : ℝ} (hR : 0 < R) (zu : ∀ x, R ≤ ‖x‖ → u x = 0) {V : ℝ → ℝ} (cV : Continuous V) (V0 : ∀ r, 0 < r → 0 ≤ V r)
@@ -110,7 +113,7 @@ theorem between {B : RC} {O : RF} {R1 R2 q W W1 W2 : ℝ → ℝ} {m : J → ℤ
         simp only [PiLp.smul_apply, smul_eq_mul]; ring
       rw [e, abs_mul]; exact (mul_le_mul_of_nonneg_left (xn x ν) (abs_nonneg _)).trans (e3' _ (norm_nonneg x))) cu.continuous hR zu' X3.hYa X3.hYb
   have x3' := Finset.sum_le_sum fun ν (_ : ν ∈ (Finset.univ : Finset (Fin 3))) => x3 ν
-  simp only [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at x3'
+  simp only [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat] at x3'
   -- components
   have cw0 : ∀ τ, Continuous (cw u 0 0 τ) := fun τ => cw_c cu 0 (by simp) τ
   have cw1 : ∀ s ∈ Finset.Icc (-1 : ℤ) 1, ∀ τ, Continuous (cw u s 1 τ) := fun s hs τ => cw_c cu s (by have := Finset.mem_Icc.1 hs; omega) τ
@@ -118,7 +121,7 @@ theorem between {B : RC} {O : RF} {R1 R2 q W W1 W2 : ℝ → ℝ} {m : J → ℤ
   obtain ⟨a1, a2, a3⟩ := o1; obtain ⟨b1, b2, b3⟩ := o2; obtain ⟨c1', c2', c3'⟩ := o3; obtain ⟨d1, d2, d3⟩ := o4
   obtain ⟨f1, f2, f3⟩ := o5; obtain ⟨g1, g2, g3⟩ := o6; obtain ⟨i1, i2, i3⟩ := o7; obtain ⟨j1, j2, j3⟩ := o8
   set V0' := l0V B.b00 B.b01 B.b11 dd B.l0 η (t * (1 - t) * B.b00 * (1 + 1 / η)) (1 / (dd * (1 - η) * B.l0) * (1 + 1 / η)) t P0 P1 G0 G1 TL TA ρL ρA with hV0'
-  have r0 := fun τ : Bool => rank0_step hR.le (cw0 τ) t0 t1 hb hd hl0 hη hη1 P0 P1 G0 G1 TL TA ρL ρA hL hA kL kA
+  have r0 := fun τ : Bool => rank0_step (b11 := B.b11) hR.le (cw0 τ) t0 t1 hb hd hl0 hη hη1 P0 P1 G0 G1 TL TA ρL ρA hL hA kL kA
   have r1 := fun s (hs : s ∈ Finset.Icc (-1 : ℤ) 1) (τ : Bool) => rank1_step hR.le (cw1 s hs τ) t0 t1 B.b1 P2 G2
   simp only [a1, a2, a3, b1, b2, b3, c1', c2', c3', d1, d2, d3, f1, f2, f3, g1, g2, g3] at r0
   simp only [i1, i2, i3, j1, j2, j3] at r1
@@ -142,7 +145,7 @@ theorem between {B : RC} {O : RF} {R1 R2 q W W1 W2 : ℝ → ℝ} {m : J → ℤ
     simp only [e]
     have k1 : IntervalIntegrable (fun r => ∑ τ : Bool, Vm r * cw u 0 0 τ r ^ 2) volume 0 R := (continuous_finsetSum _ fun τ _ => cVm.mul ((cw0 τ).pow 2)).intervalIntegrable _ _
     have k2 : IntervalIntegrable (fun r => ∑ s ∈ Finset.Icc (-1 : ℤ) 1, ∑ τ : Bool, Vm r * cw u s 1 τ r ^ 2) volume 0 R := (continuous_finsetSum _ fun s hs => continuous_finsetSum _ fun τ _ => cVm.mul ((cw1 s hs τ).pow 2)).intervalIntegrable _ _
-    rw [intervalIntegral.integral_add k1 k2, intervalIntegral.integral_finset_sum fun τ _ => ii (cw0 τ), intervalIntegral.integral_finset_sum fun s hs => (continuous_finsetSum _ fun τ _ => cVm.mul ((cw1 s hs τ).pow 2)).intervalIntegrable _ _]
+    rw [intervalIntegral.integral_add k1 k2, intervalIntegral.integral_finset_sum fun τ _ => ii (cw0 τ), intervalIntegral.integral_finset_sum (f := fun s r => ∑ τ : Bool, Vm r * cw u s 1 τ r ^ 2) fun s hs => (continuous_finsetSum _ fun τ _ => cVm.mul ((cw1 s hs τ).pow 2)).intervalIntegrable _ _]
     congr 1
     exact Finset.sum_congr rfl fun s hs => (intervalIntegral.integral_finset_sum fun τ _ => ii (cw1 s hs τ)).symm
   -- sources
@@ -213,8 +216,7 @@ theorem between {B : RC} {O : RF} {R1 R2 q W W1 W2 : ℝ → ℝ} {m : J → ℤ
     refine (add_le_add (mul_le_mul_of_nonneg_left (mono _ _ hd1) u1) (mul_le_mul_of_nonneg_left (mono _ _ hd2) t0)).trans ?_
     refine le_trans ?_ (add_le_add (le_refl (Fr B O R 0 u)) vm)
     unfold Fr RF.map qz
-    simp only [Finset.sum_add_distrib, Finset.mul_sum, mul_add] at r0' r1' ⊢
-    simp only [zero_mul, sub_zero, Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.mul_sum, mul_add, mul_sub] at r0' r1' ⊢
+    simp only [sum3, Fintype.sum_bool] at r0' r1' ⊢
     linarith
   unfold QY
   have hκ := mul_nonneg κ0 (le_refl (0 : ℝ))
