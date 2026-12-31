@@ -640,3 +640,13 @@ G. Cert2 fields hO hOh hVe hC hk hD h1 h2; reference energy; src/H3.lean.
 - Cost with the change C8 TG.1 (costf.py, 18 distances, m=0-3): R .018804 C .008677 M .018462 below 4.3 (before .01876/.00864/.01846); limit .02391.
 - 4.4, 5.3, 6.4, 7.8 m=0 PASS with source scale 2 and L = 18, 22, 26, 30 (costg.py), both TG.
 - So 5-8 and >=8 have a passing method.  To do in Lean: field step (HR.field exists), s as sums of r^n e^(-zr) or envelopes, jump of W at r=C (cell border), waves l>=2 local bound.
+
+## Dec 31, 10:36 AM: Astra v4 reviewed (/home/claude/astra_v4, NEVER on GitHub). ORIENTATION + REFERENCE ENERGY
+- O_A.lean (mine, real library OK, pushed): V : Fin 3 -> Fin 2 -> C; oN norm^2, oB circular share, oD entangled share, oO 7 invariants; HR.orient (F = R N^2 + (C-R) B + (M-R) D), HR.orient_le.
+- WHY the cost has bidegree (2,2) (paper argument, checked by me): A=|v><v|, G=P-A, Q=1-P, O=F0-L(A), L(A)=J_v-K_v, (J_v v)=(K_v v) => L(A)A=0 => kernel H=Q O G = Q F0 P - Q F0 A - Q L(A) P is AFFINE in A;
+  the extra term A O G = 0 because P F0 P is scalar on the p shell and has no s-p coupling.  So the cost (real quadratic form in Re/Im of the source coefficients, same form for cos/sin) is a
+  polynomial of degree (2,2) in V, invariant under rotations and spin rotations -> 7 orbit sums (45 of 441 monomials) -> 3 numbers.  Needs: no V-dependent truncation, grid or scale.
+- Direction average: polynomial of degree <= 4 in the direction: exact with 14 points (6 axes weight 1/15, 8 corners weight 3/40, times 4 pi).
+- C <= R only needed approximately: C-R <= E costs E extra.
+- Reference: E10 -99.157613227247, E9 -99.385695140919, D/2 .049593865846, limit .023910993235 (Astra exact fractions; my far4/eref.py gives E10, E9 to 10 digits).  P1 must be orthogonalised to P0 exactly (coefficient 1.1e-17), all normalised.
+- Cost with operator change C8 TG.12, 8 orientations, 22 distances up to 7.8, source scale 2 (far4/cost8.py, tot8.py): R .018961 C .008824 M .018608; the five others agree with the formula to 5e-13.
