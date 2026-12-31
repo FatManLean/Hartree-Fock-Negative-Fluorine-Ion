@@ -35,11 +35,11 @@ lemma eps_sum (L nb N : ℕ) (B δ : ℕ → ℕ) : N * ∑ t ∈ range (S0 L + 
     have := Finset.mem_range.1 hk
     unfold epS S0; rw [if_neg (by omega), if_neg (by omega), if_pos (by omega)]; ring
   rw [z, t]
-  simp only [epS]; norm_num; ring_nf
+  simp only [epS]; norm_num; ring_nf; simp
 
-lemma nC_le (m : ℕ) : nCS' m ≤ qaS m := by unfold nCS' qaS; split_ifs <;> omega
-lemma gi0 {m a : ℕ} (h : nCS' m ≤ a) (gl : List MD) : (giS m a gl).d = 0 := by
-  unfold nCS' at h; unfold giS
+lemma nC_le (m : ℕ) : nCS m ≤ qaS m := by unfold nCS qaS; split_ifs <;> omega
+lemma gi0 {m a : ℕ} (h : nCS m ≤ a) (gl : List MD) : (giS m a gl).d = 0 := by
+  unfold nCS at h; unfold giS
   split_ifs at h with h1 h2
   · rw [if_neg (by omega), if_neg (by omega)]; rfl
   · rw [if_neg (by omega), if_neg (by omega)]; rfl
@@ -49,7 +49,7 @@ lemma gi0 {m a : ℕ} (h : nCS' m ≤ a) (gl : List MD) : (giS m a gl).d = 0 := 
 theorem bud_ok {m L nc n N AB AB' BI s na q0 h : ℕ} {a : ℕ → ℕ} {v : Bool} (hnc : nc = L + 1 - m) (hn : n = nc + HR.nf m) (hN : N = n + (qaS m + nbS m)) (hN1 : N ≤ 1000) (hna : nc + (2 * L + 1) ≤ na)
     (hk : ∀ i < nc, tbk (tbR s nc (2 * L + 1) (lst na fun i => ((a i : ℕ) : ℤ)) i) = true) (hal : ∀ a < qS m, alS m a < q0) (hq0 : q0 ≤ n) {bl : List ℕ} (hbl : lenN bl ≤ nc) {pv g : ℕ → MD} {V er : ℕ → ℕ}
     (hjb : ∀ i < N, (RLf m L nc n AB BI s (lst na fun i => ((a i : ℕ) : ℤ)) v i).jb < S0 L + nbS m)
-    (ck : budF m N n nc q0 (2 * L + 1) (nCS' m) (qaS m) (mH 112 (27 * N)) (Nat.sub (mH 112 (27 * N)) (Nat.mul (cuS N n AB' h).bb ((cuS N n AB' h).jn N))) (lst (N - n) fun a => V (n + a)) (lst N fun i => rtl (2 ^ 3024 - 1) (2 * L + 1) (RLf m L nc n AB BI s (lst na fun i => ((a i : ℕ) : ℤ)) v i))
+    (ck : budF m N n nc q0 (2 * L + 1) (nCS m) (qaS m) (mH 112 (27 * N)) (Nat.sub (mH 112 (27 * N)) (Nat.mul (cuS N n AB' h).bb ((cuS N n AB' h).jn N))) (lst (N - n) fun a => V (n + a)) (lst N fun i => rtl (2 ^ 3024 - 1) (2 * L + 1) (RLf m L nc n AB BI s (lst na fun i => ((a i : ℕ) : ℤ)) v i))
       (lst N (RLf m L nc n AB BI s (lst na fun i => ((a i : ℕ) : ℤ)) v)) bl (lst N er) (lst (6 + (2 * L + 1) + nbS m) pv) (lst 9 g) = true)
     (d : ℕ → ℕ → ℕ) (hd : ∀ a < 13, ∀ j < N * N, d a j < 2 ^ 41) (hV : ∀ r < N, V r = dv (cuS N n AB' h).u (vb (cuS N n AB' h) d r) N) (hs : ∀ i < N, ∀ j < N, ∀ a < 13, d a (i * N + j) = d a (j * N + i)) :
     ∀ i < N, ∑ j ∈ range N, (EA (S0 L + nbS m) (cmS m L nc n s (αS a na s m)) (fun t => (pv t).B) (fun t => (pv t).d) (epS L 2) (nlt bl) (fun i => (RLf m L nc n AB BI s (lst na fun i => ((a i : ℕ) : ℤ)) v i).jb) i j +
@@ -61,10 +61,10 @@ theorem bud_ok {m L nc n N AB AB' BI s na q0 h : ℕ} {a : ℕ → ℕ} {v : Boo
   -- couplings
   set dg : ℕ → ℕ := fun a => (giS m a (lst 9 g)).d with hdg
   set σ : ℕ → ℕ := fun a => ∑ j ∈ range N, sbd (cuS N n AB' h) d (n + a) j with hσ
-  have eσ : ∀ a < nCS' m, mS 112 (mH 112 (27 * N)) (Nat.add (V (n + a)) (Nat.sub (mH 112 (27 * N)) (Nat.mul (cuS N n AB' h).bb ((cuS N n AB' h).jn N)))) = σ a := fun a ha => by
+  have eσ : ∀ a < nCS m, mS 112 (mH 112 (27 * N)) (Nat.add (V (n + a)) (Nat.sub (mH 112 (27 * N)) (Nat.mul (cuS N n AB' h).bb ((cuS N n AB' h).jn N)))) = σ a := fun a ha => by
     rw [hV (n + a) (by omega)]; exact sig_ok hd hN1 (by omega)
-  have cut : ∀ F : ℕ → ℕ, (∀ a, nCS' m ≤ a → F a = 0) → ∑ a ∈ range (qS m), F a = ∑ a ∈ range (nCS' m), F a := fun F hF => by
-    obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le (show nCS' m ≤ qS m by omega)
+  have cut : ∀ F : ℕ → ℕ, (∀ a, nCS m ≤ a → F a = 0) → ∑ a ∈ range (qS m), F a = ∑ a ∈ range (nCS m), F a := fun F hF => by
+    obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le (show nCS m ≤ qS m by omega)
     rw [hk, Finset.sum_range_add, Finset.sum_eq_zero fun a _ => hF _ (Nat.le_add_right _ _), add_zero]
   have sy : ∀ a < qS m, sbd (cuS N n AB' h) d i (n + a) ≤ σ a := fun a ha => by
     have e : sbd (cuS N n AB' h) d i (n + a) = sbd (cuS N n AB' h) d (n + a) i := by
@@ -75,7 +75,7 @@ theorem bud_ok {m L nc n N AB AB' BI s na q0 h : ℕ} {a : ℕ → ℕ} {v : Boo
         rw [this]
     rw [e]; exact Finset.single_le_sum (f := fun j => sbd (cuS N n AB' h) d (n + a) j) (fun _ _ => Nat.zero_le _) (Finset.mem_range.2 hi)
   have cp : ∑ j ∈ range N, (∑ a ∈ range (qS m), sbd (cuS N n AB' h) d i (n + a) * (if j = alS m a then dg a else 0) + ∑ a ∈ range (qS m), sbd (cuS N n AB' h) d (n + a) j * (if i = alS m a then dg a else 0)) ≤
-      ∑ a ∈ range (nCS' m), σ a * dg a + (if i < q0 then cpC (nCS' m) m (fun a => σ a * dg a) i else 0) := by
+      ∑ a ∈ range (nCS m), σ a * dg a + (if i < q0 then cpC (nCS m) m (fun a => σ a * dg a) i else 0) := by
     rw [Finset.sum_add_distrib]
     refine add_le_add ?_ ?_
     · rw [Finset.sum_comm, ← cut (fun a => σ a * dg a) fun a ha => by rw [hdg]; dsimp only; rw [gi0 ha, mul_zero]]
@@ -91,19 +91,19 @@ theorem bud_ok {m L nc n N AB AB' BI s na q0 h : ℕ} {a : ℕ → ℕ} {v : Boo
       · exact le_rfl
       · refine le_of_eq (Finset.sum_eq_zero fun a ha => if_neg fun h => hq ?_)
         rw [← h]; exact hal a (by have := Finset.mem_range.1 ha; omega)
-  have cpe : cpC (nCS' m) m (fun a => mS 112 (mH 112 (27 * N)) (Nat.add (V (n + a)) (Nat.sub (mH 112 (27 * N)) (Nat.mul (cuS N n AB' h).bb ((cuS N n AB' h).jn N)))) * dg a) i = cpC (nCS' m) m (fun a => σ a * dg a) i :=
+  have cpe : cpC (nCS m) m (fun a => mS 112 (mH 112 (27 * N)) (Nat.add (V (n + a)) (Nat.sub (mH 112 (27 * N)) (Nat.mul (cuS N n AB' h).bb ((cuS N n AB' h).jn N)))) * dg a) i = cpC (nCS m) m (fun a => σ a * dg a) i :=
     Finset.sum_congr rfl fun a ha => by dsimp only; rw [eσ a (Finset.mem_range.1 ha)]
-  have cpT : ∑ a ∈ range (nCS' m), mS 112 (mH 112 (27 * N)) (Nat.add (V (n + a)) (Nat.sub (mH 112 (27 * N)) (Nat.mul (cuS N n AB' h).bb ((cuS N n AB' h).jn N)))) * dg a = ∑ a ∈ range (nCS' m), σ a * dg a :=
-    Finset.sum_congr rfl fun a ha => by dsimp only; rw [eσ a (Finset.mem_range.1 ha)]
+  have cpT : ∑ a ∈ range (nCS m), mS 112 (mH 112 (27 * N)) (Nat.add (V (n + a)) (Nat.sub (mH 112 (27 * N)) (Nat.mul (cuS N n AB' h).bb ((cuS N n AB' h).jn N)))) * dg a = ∑ a ∈ range (nCS m), σ a * dg a :=
+    Finset.sum_congr rfl fun a ha => by rw [eσ a (Finset.mem_range.1 ha)]
   rw [Finset.sum_add_distrib, EA_sum hi, eps_sum]
   set δ : ℕ → ℕ := fun t => (pv t).d with hδ
   set B : ℕ → ℕ := fun t => (pv t).B with hB
   set EP := N * (δ 0 + δ 1 + δ 2 + (B 0 + B 1 + B 2) + 2 * (∑ k ∈ range (2 * L + 1), δ (6 + k) + ∑ k ∈ range (2 * L + 1), B (6 + k))) with hEP
-  set cT := ∑ a ∈ range (nCS' m), σ a * dg a with hcT
+  set cT := ∑ a ∈ range (nCS m), σ a * dg a with hcT
   show _ ≤ (if i < nc then 2 ^ 34 * (14 * (δ 0 + δ 1 + δ 2) + (δ 3 + δ 4 + δ 5) + ∑ v ∈ range (nbS m), δ (6 + (2 * L + 1) + v)) + (EP + _) + dtN _ (lst (2 * L + 1) fun k => δ (6 + k)) + nlt bl i * nlt (lst (6 + (2 * L + 1) + nbS m) δ) _ else
         if i < n then 2 ^ 35 * (δ 0 + δ 1 + δ 2) + (EP + _) else if i < n + qaS m then _ + EP else _ + EP + 2 ^ 34 * nlt (lst (nbS m) fun v => δ (6 + (2 * L + 1) + v)) (i - (n + qaS m))) + (if i < q0 then _ else 0)
   rw [cpT, cpe]
-  set cI := (if i < q0 then cpC (nCS' m) m (fun a => σ a * dg a) i else 0) with hcI
+  set cI := (if i < q0 then cpC (nCS m) m (fun a => σ a * dg a) i else 0) with hcI
   refine (add_le_add_right cp _).trans ?_
   have b0 : nc ≤ i → nlt bl i = 0 := fun h => nlt_out bl i (by omega)
   -- sums of the coefficients
@@ -114,10 +114,13 @@ theorem bud_ok {m L nc n N AB AB' BI s na q0 h : ℕ} {a : ℕ → ℕ} {v : Boo
       (if i < nc then 2 ^ 34 * (14 * (δ 0 + δ 1 + δ 2) + (δ 3 + δ 4 + δ 5) + ∑ v ∈ range (nbS m), δ (6 + (2 * L + 1) + v)) + dtN (rtl (2 ^ 3024 - 1) (2 * L + 1) (RLf m L nc n AB BI s (lst na fun i => ((a i : ℕ) : ℤ)) v i)) (lst (2 * L + 1) fun k => δ (6 + k)) +
           nlt bl i * nlt (lst (6 + (2 * L + 1) + nbS m) δ) (RLf m L nc n AB BI s (lst na fun i => ((a i : ℕ) : ℤ)) v i).jb else
         if i < n then 2 ^ 35 * (δ 0 + δ 1 + δ 2) else if i < n + qaS m then 0 else 2 ^ 34 * nlt (lst (nbS m) fun v => δ (6 + (2 * L + 1) + v)) (i - (n + qaS m))) by
+    change (∑ t ∈ range (S0 L + nbS m), c t * δ t) + EP + nlt bl i * δ (RLf m L nc n AB BI s (lst na fun i => ((a i : ℕ) : ℤ)) v i).jb + (cT + cI) ≤ _
+    generalize ∑ t ∈ range (S0 L + nbS m), c t * δ t = X1 at h ⊢
+    generalize nlt bl i * δ (RLf m L nc n AB BI s (lst na fun i => ((a i : ℕ) : ℤ)) v i).jb = X2 at h ⊢
     split_ifs at h ⊢ <;> omega
   rw [sumS]
   by_cases h1 : i < nc
-  · rw [if_pos h1, nlt_eq _ _ _ (hjb i hi)]
+  · rw [if_pos h1, nlt_eq (6 + (2 * L + 1) + nbS m) δ _ (hjb i hi)]
     obtain ⟨Sr, er1, er2⟩ := rtl_ok (AB := AB) (BI := BI) (v := v) (N := N) h1 nn (by omega) nN hna (hk i h1)
     rw [er1, dtN_eq]
     have k3 : ∀ t < 3, c t ≤ 7 * 2 ^ 35 := fun t ht => cs_w3 hn h1 ht nN
@@ -149,7 +152,7 @@ theorem bud_ok {m L nc n N AB AB' BI s na q0 h : ℕ} {a : ℕ → ℕ} {v : Boo
       have lo : ∀ t < 6 + (2 * L + 1), c t * δ t = 0 := fun t ht => z t fun h => absurd h.1 (by unfold S0; omega)
       rw [lo 0 (by omega), lo 1 (by omega), lo 2 (by omega), lo 3 (by omega), lo 4 (by omega), lo 5 (by omega), Finset.sum_eq_zero fun k hk => lo (6 + k) (by have := Finset.mem_range.1 hk; omega)]
       by_cases h3 : i < n + qaS m
-      · rw [if_pos h3, Finset.sum_eq_zero fun v _ => z _ fun h => by omega]
+      · rw [if_pos h3, Finset.sum_eq_zero fun v _ => z _ fun h => by omega]; simp
       · rw [if_neg h3, nlt_eq _ _ _ (show i - (n + qaS m) < nbS m by omega)]
         rw [Finset.sum_eq_single (i - (n + qaS m)) (fun v _ hv => z _ fun h => hv (by have := h.2; unfold S0 at this; omega)) fun h => absurd (Finset.mem_range.2 (by omega)) h]
         simp only [zero_add, add_zero]

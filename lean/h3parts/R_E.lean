@@ -69,8 +69,10 @@ theorem rtl_ok {m L nc n N AB BI s na i : ℕ} {a : ℕ → ℕ} {v : Bool} (hi 
         unfold cmS cmF
         rw [if_pos (show i < n by omega), if_pos (show j < n by omega), if_pos (show 6 + k < S0 L by unfold S0; omega), if_neg (show ¬ 6 + k < 6 by omega), if_pos ⟨hi, hj⟩, Int.natAbs_neg, Nat.add_sub_cancel_left]
       · unfold cmS cmF
-        rw [if_pos (show i < n by omega), if_pos (show 6 + k < S0 L by unfold S0; omega), if_neg (show ¬ 6 + k < 6 by omega), if_neg (show ¬ (i < nc ∧ nc + j < nc) by omega), if_neg (fun h => absurd h.1 (by unfold S0; omega))]
-        split_ifs <;> rfl
+        rw [if_pos (show i < n by omega)]
+        by_cases hjn : nc + j < n
+        · rw [if_pos hjn, if_pos (show 6 + k < S0 L by unfold S0; omega), if_neg (show ¬ 6 + k < 6 by omega), if_neg (show ¬ (i < nc ∧ nc + j < nc) by omega)]; rfl
+        · rw [if_neg hjn, if_neg (show ¬ (S0 L ≤ 6 + k ∧ _) from fun h => absurd h.1 (by unfold S0; omega))]; rfl
     rw [z]
     exact Finset.sum_le_sum fun j _ => by omega
 end

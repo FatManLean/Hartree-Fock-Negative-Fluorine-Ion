@@ -24,7 +24,7 @@ lemma andl_lst : ∀ (n : ℕ) (b : ℕ → Bool), andl (lst n b) = true → ∀
     rw [lst_succ] at h
     have h0 : (Bool.rec (motive := fun _ => Bool) false (andl (lst n fun i => b (i + 1))) (b 0)) = true := h
     cases hb : b 0 with
-    | false => rw [hb] at h0; exact absurd h0 (by decide)
+    | false => rw [hb] at h0; exact absurd (show false = true from h0) Bool.false_ne_true
     | true =>
       rw [hb] at h0
       rcases i with _ | i
@@ -32,7 +32,7 @@ lemma andl_lst : ∀ (n : ℕ) (b : ℕ → Bool), andl (lst n b) = true → ∀
       · exact andl_lst n _ h0 i (by omega)
 
 /-- number of couplings that are not zero -/
-def nCS' (m : ℕ) : ℕ := if m = 0 then 9 else if m = 1 then 3 else 0
+def nCS (m : ℕ) : ℕ := if m = 0 then 9 else if m = 1 then 3 else 0
 /-- cost of the couplings for the row `i` -/
 def cpC (nC m : ℕ) (cs : ℕ → ℕ) (i : ℕ) : ℕ := ∑ a ∈ range nC, if alS m a = i then cs a else 0
 
@@ -53,21 +53,26 @@ theorem budF_un {m N n nc q0 nK nC qa HN offH S nb : ℕ} {W : ℕ → ℕ} {re 
     rw [dp_lst (by omega), dp_lst (by omega), show 6 + nK + nb - 6 - nK = nb by omega]; exact lst_congr fun i _ => by rw [Nat.add_assoc]
   rw [tk_lst hC] at ck
   simp only [r1, r2, r3, r4, sN3, mp_lstM, zp_eq, io_eq, sN_eq, Nat.zero_add] at ck
+  have s3 : ∀ f : ℕ → ℕ, ∑ i ∈ range 3, f i = f 0 + f 1 + f 2 := fun f => by simp [Finset.sum_range_succ]
+  have p34 : (17179869184 : ℕ) = 2 ^ 34 := by norm_num
+  have p35 : (34359738368 : ℕ) = 2 ^ 35 := by norm_num
+  simp only [s3] at ck
+  rw [p34, p35] at ck
   intro i hi
   have k := Nat.le_of_ble_eq_true (andl_lst N _ ck i hi)
-  have bl1 : ∀ a b : ℕ, a < b → Nat.blt a b = true := fun a b h => Nat.ble_eq.2 h
+  have bl1 : ∀ a b : ℕ, a < b → Nat.blt a b = true := fun a b h => Nat.ble_eq_true_of_le h
   have bl0 : ∀ a b : ℕ, ¬ a < b → Nat.blt a b = false := fun a b h => by
     cases hh : Nat.blt a b with
     | false => rfl
     | true => exact absurd (Nat.le_of_ble_eq_true hh) h
   refine le_trans (le_of_eq ?_) k
-  show _ + _ = _ + _
+  beta_reduce
   have e2 : (if i < q0 then cpC nC m (fun a => mS 112 HN (Nat.add (W a) offH) * (giS m a (lst 9 g)).d) i else 0) =
       Bool.rec (motive := fun _ => ℕ) 0 (∑ x ∈ range nC, if alS m x = i then Nat.mul (mS 112 HN (Nat.add (W x) offH)) (giS m x (lst 9 g)).d else 0) (Nat.blt i q0) := by
     by_cases h : i < q0
     · rw [if_pos h, bl1 _ _ h]; rfl
     · rw [if_neg h, bl0 _ _ h]
-  refine congrArg₂ (· + ·) ?_ e2
+  refine congrArg₂ Nat.add ?_ e2
   by_cases h1 : i < nc
   · rw [if_pos h1, bl1 _ _ h1]; rfl
   · rw [if_neg h1, bl0 _ _ h1]
