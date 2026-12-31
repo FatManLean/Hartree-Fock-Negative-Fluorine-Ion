@@ -69,11 +69,16 @@ parts to the site.
 - **Floating point only, not a proof:** one program finds a certificate in every sector m = 0 to 3 at all 18 distances below 4.3. The total cost is 0.0188
   with the missing orbital along an axis and 0.0185 for the second extreme orientation, against a limit of 0.0239. For this kind of cost every other orientation lies
   below the larger of the two (tested numerically, not yet proved in Lean). An earlier choice of the operator had 0.0182 against 0.0208.
+  With a changed multiplier (cut at 8 instead of 20, plus a shift of the potential), one single radial inequality covers every distance from 8 to infinity: its lowest value
+  is above 0.01 in two separately written programs. With this change the same kind of certificate also passes at 4.4, 5.3, 6.4 and 7.8 (one program), and the total cost
+  stays at 0.0188.
+- **Known defect of the printed operator data:** in `cert/kernel/ops/s/data_r.txt` the coefficients of 1/r³ add up to -6.4e-17 instead of exactly zero, because the decimals are
+  rounded. The exact operator does not have this term. The numbers for the Lean proof must be produced exactly, not from these decimals.
 - **Tried and failed:** several shorter ways to verify the two-electron inequality. One used an inequality that is false in general, the others
   miss numerically. A simpler version of the operator with purely local couplings also misses.
 - **Missing:** the certificates for all distances and sectors (about 430 distances, an estimate from floating-point runs), the kernel check of the numbers in the step between
   neighbouring distances (they pass in floating point with distances 0.5 to 1.5 percent apart where tested), the link between the forms used in `PU.node_fin` and
-  `HR.between`, very small and very large distances, the total cost for every orientation of the missing orbital, the reference energy, and the final assembly.
+  `HR.between`, very small distances, the Lean proof for the distances above 5, the total cost for every orientation of the missing orbital, the reference energy, and the final assembly.
 
 ## What is in this repository
 
