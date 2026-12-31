@@ -76,13 +76,13 @@ def cellsN(c,P):
     for t,h,near,q,Sg,(b,pc,mg,er,th) in c.cells:
         r=t*y;inn=t<=1;ri=[round(Q(1<<60)/(Q(r)*Q(h)**k))*(-1)**k for k in range(14)];ti=[round(Q(1<<44)/(Q(t)*Q(h)**k))*(-1)**k for k in range(14)];c.bounds(t,h)
         ci='⟨%d, %d, %d, %s, %s, %s, %s, %d⟩'%(round(Q(r)*(1<<60)),h,round(Q(t)*(1<<44)),'true' if inn else 'false',ll(map(lit,ri)),ll(map(lit,ti)),ll([lit(-round(x*(1<<44))) for x in pc]),math.ceil(y*(1+th)*2**43))
-        T=t if inn else t*(1-1/h);tl=max(y/2*max(T**2 if inn else 0,0 if inn else t),1.6);BT=int(tl*1.05*2**44)
-        o.append('⟨%s, %s, %s, %s, %d, %d, %d, %d⟩'%(ci,ll([math.ceil(x*2**34) for x in b]),ll([int(x*U) for x in er]),ll([int(x*U) for x in mg]),BT,1<<34,int(math.log2(c.tt[0])),int(math.log2(c.tt[1]))))
+        rc=r*(1+ch.CW/h);pp=max(abs(c.ft(rc*c.O.f['P%d'%i](rc))).sum() for i in range(3));z=t*(1+1/h);BT=int(1.05*max(pp,y/2*max(1.,z**(2*c.L+2) if z>1 else z*z) if inn else max(r/2*(1+1/h),y/2))*2**44)+100;bs=[math.ceil(x*2**34) for x in b]
+        o.append('⟨%s, %s, %s, %s, %d, %d, %d, %d⟩'%(ci,ll(bs),ll([int(x*U) for x in er]),ll([int(x*U) for x in mg]),BT,max(bs),int(math.log2(c.tt[0])),int(math.log2(c.tt[1]))))
     return o
 def main():
     from ch3 import Ch
     y,m,dl,out=float(A[1]),int(A[2]),float(A[3]),A[4];L=int(A[5]) if len(A)>5 else LL(y);c=Ch(y,m,L,dl);assert c.steps(),c.fail
-    S0=c.start(c.cells[0][0]*y);P=sector(c,52,1<<52,1<<30,1<<48,1<<54);N,n=c.N,c.n;na=c.q;J=lambda k:sum(1<<(3024*j) for j in range(k));pre='S%d'%m
+    S0=c.start(c.cells[0][0]*y);P=sector(c,52,1<<51,1<<30,1<<49,1<<54,1<<42);N,n=c.N,c.n;na=c.q;J=lambda k:sum(1<<(3024*j) for j in range(k));pre='S%d'%m
     sc=[(4,0),(1,0),(1,2)]+[(1,0)]*6
     if m<2:
         for a,(k_,g) in enumerate(c.ia):

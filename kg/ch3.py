@@ -16,7 +16,7 @@ class Ch(kx.Chain):
     def bounds(s,t,h):
         r=t*s.y;b=s.bd[0 if r*(1-.5/h)>=kx.ch.RLO else -1];B,d=b.exps(r,h);BR=r*(1+1/h)*2.**60;U=2.**-44
         e=lambda k,g:(b.e(k,B,d,BR,g)/2**16+25)*U;w=e('C',0)+e('C',1)*(1+1/r)+80*U;pd=[e('A',0)+30*U,e('A',1)+30*U,e('B',0)+30*U]
-        tA=max(1.,2.**math.ceil(math.log2(b.tails('A',r,h).max())));tB=max(1.,2.**math.ceil(math.log2(b.tails('B',r,h).max())))
+        ea=np.array([e(k,g)/U for k,g in s.ia]+[1.]);c_=lambda k,m:max(8.,2.**math.ceil(math.log2(1.2*b.tails(k,r,h).max())),2.**math.floor(math.log2(m.max()/64)));tA=c_('A',ea[:6] if s.m==0 else ea);tB=c_('B',ea[6:] if s.m==0 else ea)
         dc=np.array([(e(k,g)+9*(tA if k=='A' else tB)*U)*s.asc[a]+17*U for a,(k,g) in enumerate(s.ia)])
         w12=[e('C',2),e('C',3)];dD=[e('D',s.D[k]) for _,k,_ in s.sq];s.tt=(tA,tB);return w,pd,dc,w12,dD
     def ratio(s,S,A,G,h,mg,er):
