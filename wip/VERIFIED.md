@@ -178,3 +178,9 @@ The line `import Mathlib` was replaced by the list of modules in `HFM.lean`, so 
 | R_P | 7ed8d5d3329fc32f | Classical.choice, Quot.sound, propext |
 | R_Q | 36c48d470a36042c | Classical.choice, Quot.sound, propext |
 | R_R | 773a4dcf633f7d57 | Classical.choice, Quot.sound, propext |
+| R_S | a19b42e289bd81df | Classical.choice, Quot.sound, propext |
+| R_T | 89c8494b5a23eff2 | Classical.choice, Quot.sound, propext |
+| R_U | 9ebe710107058d7b | Classical.choice, Quot.sound, propext |
+| R_V | 0b94abdf6233ae31 | Classical.choice, Quot.sound, propext |
+| R_W | 6e74ace632f80bfc | Classical.choice, Quot.sound, propext |
+| R_X | 1ca0024c21bfbb9b | Classical.choice, Quot.sound, propext |
