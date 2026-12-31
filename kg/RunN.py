@@ -16,7 +16,7 @@ def PU.stD (O : ON) (P : SP) (G : GC) (X : KN) (D : CN) (S : List Nat) : Nat :=
   frLL (lstK P.N fun i => if i < P.q0 then lstK X.q (fun a => tn (ia (if alS P.m a = i then (giS P.m a gl).N else 0) (Int.ofNat P.cg))) else []) fun Gq =>
   frL (zp (fun i x => Nat.mul x (Nat.pow 2 (Nat.mul 3024 i))) (io P.N 0) D.mg) fun mg =>
   gnF G D.C.h X.Kl As Gb Gq mg S P.C2 P.cg fun V =>
-  frc (bits [budF P.m P.N P.n P.q0 X.nK X.nC X.HN X.oH (dp P.n V) RE Rl D.bl D.er ph gl, ucvF X.K D.C.h P.N P.n P.C2 P.cg X.q X.Kl V Gb Gq As D.er, o1, Nat.ble (Nat.add D.C.p (Nat.div D.C.p D.C.h)) O.BR, bnd3 D.BT P.B0 X.nK ph, allB (fun a => and a.ok (Nat.ble a.B P.KG)) gl,
+  frc (bits [budF P.m P.N P.n P.nc P.q0 X.nK X.nC (qaS P.m) X.HN X.oH (dp P.n V) RE Rl D.bl D.er ph gl, ucvF X.K D.C.h P.N P.n P.C2 P.cg X.q X.Kl V Gb Gq As D.er, o1, Nat.ble (Nat.add D.C.p (Nat.div D.C.p D.C.h)) O.BR, bnd3 D.BT P.B0 X.nK ph, allB (fun a => and a.ok (Nat.ble a.B P.KG)) gl,
     Nat.ble 2 D.C.h, Nat.ble D.C.h P.H, Nat.ble (lenN D.C.ri) 24, Nat.ble (lenN D.C.ti) 14, Nat.ble (lenN D.C.ep) 24, Nat.ble D.BT (Nat.pow 2 111), Nat.ble (lenN D.bl) P.nc, allN (fun x => Nat.ble x D.bm) D.bl, Nat.ble (2 ^ 34 * P.B0 + P.CM * D.BT + (P.km + D.bm * D.BT)) P.KA, Nat.beq (lenN D.er) P.N, Nat.beq (lenN V) P.N]) fun f =>
   pk (f :: nxF G.Jm V))
 end

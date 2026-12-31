@@ -37,6 +37,20 @@ lemma geomZ {z : ℕ} (hz : 0 < z) (L : ℕ) : (2 ^ (z * L) - 1) / (2 ^ z - 1) =
   rw [Nat.geomSum_eq (by calc 2 = 2 ^ 1 := rfl
                            _ ≤ 2 ^ z := Nat.pow_le_pow_right (by norm_num) hz) L, ← pow_mul]
 
+lemma hoS_lt {BR : ℕ} : ∀ (ys : List ℕ) (q B d : ℕ) (o : Bool), q + ys.length ≤ 1000 → B < 2 ^ 175 → (hoS BR ys q B d o).2.2 = true → (hoS BR ys q B d o).1 < 2 ^ 175
+  | [], _, _, _, _, _, h, _ => h
+  | y :: ys, q, B, d, o, hq, h, ok => by
+    have h1 := hoS_ok ys _ _ _ _ ok
+    obtain ⟨-, h3⟩ := (Bool.and_eq_true_iff).1 h1
+    obtain ⟨h4, h5⟩ := (Bool.and_eq_true_iff).1 h3
+    have h4 := Nat.le_of_ble_eq_true h4; have h5 := Nat.le_of_ble_eq_true h5
+    simp only [List.length_cons] at hq
+    refine hoS_lt ys (q + 1) _ _ _ (by omega) ?_ ok
+    have e1 : B * BR / 2 ^ 60 ≤ 2 ^ 115 := Nat.div_le_of_le_mul (by rw [← pow_add]; omega)
+    have e2 : y % 2 ^ 2000 / 2 ^ 44 ≤ 2 ^ 131 := Nat.div_le_of_le_mul (by rw [← pow_add]; omega)
+    have e3 : 2 ^ 115 + 1001 + (2 ^ 131 + 14) < 2 ^ 175 := by norm_num
+    omega
+
 /-- shifted values -/
 lemma X_val {J BS H : ℕ} {cp cn Es : ℕ → ℕ} {E : ℕ → ℤ} (h : ∀ j < J, ((Es j : ℕ) : ℤ) = E j + BS) (h0 : 0 ≤ ∑ j ∈ range J, ((cp j : ℤ) - cn j) * E j + H) :
     (((BS * ∑ j ∈ range J, cn j + H + ∑ j ∈ range J, cp j * Es j) - (BS * ∑ j ∈ range J, cp j + ∑ j ∈ range J, cn j * Es j) : ℕ) : ℤ) = ∑ j ∈ range J, ((cp j : ℤ) - cn j) * E j + H := by
@@ -50,8 +64,8 @@ lemma X_val {J BS H : ℕ} {cp cn Es : ℕ → ℕ} {E : ℕ → ℤ} (h : ∀ j
 
 /-- **a family at a cell** -/
 theorem famN_ok {F : FR} {zl : List ℕ} {m L J : ℕ} {z : ℕ → ℕ} {a : ℕ → ℕ → ℕ → ℝ} (hF : F.Ok zl m L J z a) {f : ℝ → ℝ} {xs : List MD} (hl : EL MCd f xs zl) (hlen : xs.length = zl.length)
-    {BS : ℕ} (hBS : BS = rep 176 (2 ^ 62) 14) {R BR : ℕ} (hR : Mo 176 2 60 f (R : ℤ) BR 3) (k : ℤ → List ℕ → List ℕ → Bool → β) :
-    ∃ (A : ℤ) (b e : ℕ → ℕ) (o : Bool), famN BS BR (2 ^ 4224 - 1) (toFN BS F) xs R k = k A (lst m b) (lst m e) o ∧ (o = true → Fv 176 24 (14 + L) m 60 (fun g x => fnF L J z a (f x) g) A b e) := by
+    {BS : ℕ} (hBS : BS = rep 176 (2 ^ 62) 14) {R BR : ℕ} (hR : Mo 176 2 60 f (R : ℤ) BR 3) :
+    ∃ (A : ℤ) (b e : ℕ → ℕ) (o : Bool), (∀ k : ℤ → List ℕ → List ℕ → Bool → β, famN BS BR (2 ^ 4224 - 1) (toFN BS F) xs R k = k A (lst m b) (lst m e) o) ∧ (o = true → Fv 176 24 (14 + L) m 60 (fun g x => fnF L J z a (f x) g) A b e ∧ ∀ g < m, b g < 2 ^ 175) := by
   obtain ⟨g, e1, e2⟩ := hF.gp
   obtain ⟨Ap, An, c1, c2, c3, c4⟩ := hF.cf
   have m0 := hF.m0
@@ -59,25 +73,19 @@ theorem famN_ok {F : FR} {zl : List ℕ} {m L J : ℕ} {z : ℕ → ℕ} {a : �
   have sel : selG (toFN BS F).gp xs = lst J M := by
     show selG F.gp xs = _
     rw [e1]; exact selG_eq J g xs fun j hj => by rw [hlen]; exact (e2 j hj).1
-  rw [famN_eq, sel]
-  obtain ⟨o, h1, h2⟩ := hoB2L_eq (β := β) BR (2 ^ 4224 - 1) (Yn (toFN BS F) (lst J M)) (toFN BS F).m (toFN BS F).L (io (toFN BS F).m 0)
-    fun bs es o2 => hoN (Nat.mul 24 (toFN BS F).m) (toFN BS F).MT (toFN BS F).hT (Xn BS (toFN BS F) (lst J M)) R (fun a => k a bs es (and (okl (lst J M)) o2)) (mp (fun k => Nat.mul (Nat.mul 4224 (toFN BS F).m) k) (io (toFN BS F).L 0)) (Int.ofNat 0)
-  rw [h1, hoN_eq]
+  obtain ⟨o, h1, h2⟩ := hoB2L_eq (β := β) BR (2 ^ 4224 - 1) (Yn (toFN BS F) (lst J M)) m L (io m 0)
   have em : (toFN BS F).m = m := hF.em
   have eL : (toFN BS F).L = L := hF.eL
   have eMT : (toFN BS F).MT = 2 ^ (4224 * m) - 1 := by rw [← hF.em]; rfl
   have ehT : (toFN BS F).hT = 2 ^ (4224 * m - 1) := by rw [← hF.em]; rfl
-  rw [em, eL, eMT, ehT, io_eq m 0]
-  rw [em, eL, io_eq m 0] at h2
+  rw [io_eq m 0] at h1 h2
   have im : ∀ G : ℕ → ℕ, (lst m fun i => 0 + i).map G = lst m G := fun G => by
     unfold lst; rw [List.map_map]; exact List.map_congr_left fun i _ => by simp
-  rw [im, im]
   have esh : (mp (fun k => Nat.mul (Nat.mul 4224 m) k) (io L 0)).map (fun s => sn (Nat.land (Nat.shiftRight (Xn BS (toFN BS F) (lst J M)) s) (2 ^ (4224 * m) - 1)) (2 ^ (4224 * m - 1))) =
       lst L fun k => sn (Nat.land (Nat.shiftRight (Xn BS (toFN BS F) (lst J M)) (4224 * m * k)) (2 ^ (4224 * m) - 1)) (2 ^ (4224 * m - 1)) := by
     rw [io_eq, mp_eq]; unfold lst; rw [List.map_map]
     exact List.map_congr_left fun i _ => by simp only [Function.comp, Nat.zero_add]; rfl
-  rw [esh]
-  refine ⟨_, _, _, _, rfl, fun ho => ?_⟩
+  refine ⟨_, _, _, _, fun k => by rw [famN_eq, sel, em, eL, eMT, ehT, io_eq m 0, h1, hoN_eq, im, im, esh], fun ho => ?_⟩
   obtain ⟨o1, o2⟩ := (Bool.and_eq_true_iff).1 ho
   have ok1 := okl_lst J M o1
   have ok2 := h2 o2
@@ -180,6 +188,8 @@ theorem famN_ok {F : FR} {zl : List ℕ} {m L J : ℕ} {z : ℕ → ℕ} {a : �
         rw [Nat.mul_add_div m0, Nat.div_eq_of_lt hg, Nat.add_zero, Nat.mul_add_mod, Nat.mod_eq_of_lt hg])
     14 le_rfl (by have := hF.L10; omega) (fun _ _ => 0) 0 (fun _ => 0) (fun _ => 0) (fun _ => true) (Fv.zero _ _ _ _) fun g hg => ok2 g (by
       unfold lst; exact List.mem_map.2 ⟨g, List.mem_range.2 hg, by simp⟩)
+  refine ⟨?_, fun g hg => hoS_lt _ _ _ _ _ (by unfold lst; simp; have := hF.L10; omega) (by positivity) (ok2 g (by
+    unfold lst; exact List.mem_map.2 ⟨g, List.mem_range.2 hg, by simp⟩))⟩
   refine fin.congr fun g _ x _ => ?_
   rw [hr_eq]; unfold fnF; simp only [zero_mul, zero_add]
 end

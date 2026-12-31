@@ -79,23 +79,23 @@ structure FR.Ok (F : FR) (zl : List ℕ) (m L J : ℕ) (z : ℕ → ℕ) (a : �
   cf : ∃ Ap An : ℕ → ℕ → ℕ, F.cp = lst J (fun j => ∑ f ∈ range (m * L), Ap f j * (2 ^ 4224) ^ f) ∧ F.cn = lst J (fun j => ∑ f ∈ range (m * L), An f j * (2 ^ 4224) ^ f) ∧
     (∀ f < m * L, ∀ j < J, |2 ^ 44 * a (f / m) (f % m) j - ((Ap f j : ℝ) - An f j)| ≤ 1) ∧ ∀ f < m * L, ∀ j < J, Ap f j + An f j < 2 ^ 1000
 
-lemma hoB2L_eq (BR MK Y m L : ℕ) : ∀ (gs : List ℕ) (k : List ℕ → List ℕ → Bool → β),
-    ∃ o : Bool, hoB2L BR MK Y m L gs k = k (gs.map fun g => (hoS BR (lst L fun k => Nat.land (Nat.shiftRight Y (4224 * (m * k + g))) MK) 14 0 0 true).1)
-      (gs.map fun g => (hoS BR (lst L fun k => Nat.land (Nat.shiftRight Y (4224 * (m * k + g))) MK) 14 0 0 true).2.1) o ∧
+lemma hoB2L_eq (BR MK Y m L : ℕ) : ∀ (gs : List ℕ),
+    ∃ o : Bool, (∀ k : List ℕ → List ℕ → Bool → β, hoB2L BR MK Y m L gs k = k (gs.map fun g => (hoS BR (lst L fun k => Nat.land (Nat.shiftRight Y (4224 * (m * k + g))) MK) 14 0 0 true).1)
+      (gs.map fun g => (hoS BR (lst L fun k => Nat.land (Nat.shiftRight Y (4224 * (m * k + g))) MK) 14 0 0 true).2.1) o) ∧
       (o = true → ∀ g ∈ gs, (hoS BR (lst L fun k => Nat.land (Nat.shiftRight Y (4224 * (m * k + g))) MK) 14 0 0 true).2.2 = true)
-  | [], k => ⟨true, rfl, fun _ g hg => absurd hg (List.not_mem_nil)⟩
-  | g :: gs, k => by
-    have h : hoB2L BR MK Y m L (g :: gs) k = hoB2 BR MK Y (fun b e o => hoB2L BR MK Y m L gs fun bs es o' => frB (and o o') fun o => k (b :: bs) (e :: es) o) (mp (fun k => Nat.mul 4224 (Nat.add (Nat.mul m k) g)) (io L 0)) := rfl
+  | [] => ⟨true, fun _ => rfl, fun _ g hg => absurd hg (List.not_mem_nil)⟩
+  | g :: gs => by
     have e1 : (mp (fun k => Nat.mul 4224 (Nat.add (Nat.mul m k) g)) (io L 0)).map (fun s => Nat.land (Nat.shiftRight Y s) MK) = lst L fun k => Nat.land (Nat.shiftRight Y (4224 * (m * k + g))) MK := by
       rw [io_eq, mp_eq]; unfold lst; rw [List.map_map]
       exact List.map_congr_left fun i _ => by simp only [Function.comp, Nat.zero_add]; rfl
-    rw [h, hoB2_eq, e1]
     set r := hoS BR (lst L fun k => Nat.land (Nat.shiftRight Y (4224 * (m * k + g))) MK) 14 0 0 true with hr
-    obtain ⟨o, h1, h2⟩ := hoB2L_eq BR MK Y m L gs fun bs es o' => frB (and r.2.2 o') fun o => k (r.1 :: bs) (r.2.1 :: es) o
-    refine ⟨and r.2.2 o, by rw [h1, frB_eq]; rfl, fun ho g' hg' => ?_⟩
-    obtain ⟨o1, o2⟩ := (Bool.and_eq_true_iff).1 ho
-    rcases List.mem_cons.1 hg' with q | q
-    · rw [q, ← hr]; exact o1
-    · exact h2 o2 g' q
+    obtain ⟨o, h1, h2⟩ := hoB2L_eq BR MK Y m L gs
+    refine ⟨and r.2.2 o, fun k => ?_, fun ho g' hg' => ?_⟩
+    · have h : hoB2L BR MK Y m L (g :: gs) k = hoB2 BR MK Y (fun b e o => hoB2L BR MK Y m L gs fun bs es o' => frB (and o o') fun o => k (b :: bs) (e :: es) o) (mp (fun k => Nat.mul 4224 (Nat.add (Nat.mul m k) g)) (io L 0)) := rfl
+      rw [h, hoB2_eq, e1, h1, frB_eq]; rfl
+    · obtain ⟨o1, o2⟩ := (Bool.and_eq_true_iff).1 ho
+      rcases List.mem_cons.1 hg' with q | q
+      · rw [q, ← hr]; exact o1
+      · exact h2 o2 g' q
 end
 end PU
