@@ -626,3 +626,17 @@ G. Cert2 fields hO hOh hVe hC hk hD h1 h2; reference energy; src/H3.lean.
   3. exporter kg/kn.py for ch5 data (one grid, literal T0/T1, Cholesky factor, 3 operator lists, ep list); run about 430 distances x sectors (~50 h one core; estimate);
   4. y <= .002; y 5-8; y >= 8 (Astra question sent as ZIP); orientation a+bX+cd; integral over y; Cert2 fields; src/H3.lean; lake build.
 - Quick check: cd lw; ./er.sh NAME. Real: cd lf; ./sync.sh; add name to order.full; ./runall.sh.
+
+## Dec 31, 10:02 AM: Astra v3 reviewed (/home/claude/astra_v3, NEVER on GitHub). FAR REGION SOLVED IN FLOAT
+- Astra's valid point (confirmed by my own exact script): printed data_r.txt/operator.txt has sum of r^-3 coefficients of W0 = -6.4036e-17, not 0 -> r^2 W -> -inf at r=0, literal
+  operator unbounded below; near_ok/NearF.W cannot hold.  EXPORTER MUST: generate W0 from the exact multipole formula (or set the constant r^-3 coefficient = -sum of the others),
+  r^-3 sum exactly 0; r^-1 sum -9 +- fine; tau exactly skew (export upper triangle only; printed symmetric part up to 1.5e-8).
+- Astra's own repair (sigma = M*(r)-W for r<8<=y) breaks small y (Astra says so).  MY VERSION (far3/d.py, f.py):
+  cut of the multiplier at C=8 instead of 20 (both variables), W_y(r) += s(r) for r<C<=y, -= s(y) for y<C<=r,
+  s(r)=clip(W0(inf)+T(C,r)-TG,0,1.2)*(1-smoothstep((r-C+w)/w)).  For y>=C: W does not depend on y => ONE inequality for all y>=C:
+  field al=smoothstep((r-R1)/(R2-R1)), a=min(k al,1); potential W-(1-al)/(2(C-r))-al^2/(8a)-al'/4, kinetic (1-a)/2; radial, waves decouple.
+  Lowest values (d.py | second program g.py): C8 TG.1 w3 R1 1.41 R2 6.5 k.98: .0217 | .0212 ; C8 TG.12 w3 R1 .48 R2 6.62 k.97: .0123 | .0115 (n=1400, rising with n) ; C7 TG.1 w3 .37 5.88 1.42: .0104 | .0092.
+  Near side with the change (check.py, y=1.3..7.5): min .0079 / .0106 / .0069.
+- Cost with the change C8 TG.1 (costf.py, 18 distances, m=0-3): R .018804 C .008677 M .018462 below 4.3 (before .01876/.00864/.01846); limit .02391.
+- 4.4, 5.3, 6.4, 7.8 m=0 PASS with source scale 2 and L = 18, 22, 26, 30 (costg.py), both TG.
+- So 5-8 and >=8 have a passing method.  To do in Lean: field step (HR.field exists), s as sums of r^n e^(-zr) or envelopes, jump of W at r=C (cell border), waves l>=2 local bound.
