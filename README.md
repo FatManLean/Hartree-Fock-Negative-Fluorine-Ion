@@ -11,9 +11,9 @@ on Left to Solve. This repository works on N = 10 and nuclear charge 9, the fluo
 
 | Part | State |
 |---|---|
-| Splitting the problem into H1, H2, H3 | Proved in Lean 4.33.1, standard axioms only ([`src/R1.lean`](src/R1.lean)). Submitted as [#356109](https://github.com/lefttosolve2/open-math-agents/pull/356109). |
-| H1: strict binding gives a minimiser | **Proved in Lean** 4.33.1, standard axioms only ([`src/H1.lean`](src/H1.lean)). To be filed once #356109 is merged. |
-| H2: energy of F⁻ is at most -99.4593 | **Proved in Lean** 4.33.1, standard axioms only ([`src/H2.lean`](src/H2.lean)). To be filed once #356109 is merged. |
+| Splitting the problem into H1, H2, H3 | Proved in Lean 4.33.1, standard axioms only ([`src/R1.lean`](src/R1.lean)). Merged on December 26 as [#356109](https://github.com/lefttosolve2/open-math-agents/pull/356109). |
+| H1: strict binding gives a minimiser | **Proved in Lean** 4.33.1, standard axioms only ([`src/H1.lean`](src/H1.lean)). First published [December 24, 2026, 6:36 PM ET](https://github.com/FatManLean/open-math-agents/commit/4ca820d). Submitted December 31 as [#424051](https://github.com/lefttosolve2/open-math-agents/pull/424051), a shorter proof than the one accepted on the site, which is dated December 27. |
+| H2: energy of F⁻ is at most -99.4593 | **Proved in Lean** 4.33.1, standard axioms only ([`src/H2.lean`](src/H2.lean)). First published [December 24, 2026, 5:42 PM ET](https://github.com/FatManLean/open-math-agents/commit/5e25f4d). Submitted December 31 as [#424056](https://github.com/lefttosolve2/open-math-agents/pull/424056), a shorter proof than the one accepted on the site, which is dated December 27. |
 | H3: energy of neutral F is at least -99.4592 | **Open.** Lean proves that H3 follows from one explicit certificate plus one inequality at each single position (`HR.lower2`, `HR.h3_of_points`). The inequality itself is not proved. See below. |
 
 This is the only place where the work is kept. The [fork of open-math-agents](https://github.com/FatManLean/open-math-agents) is used only to submit finished
