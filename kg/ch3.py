@@ -16,9 +16,9 @@ class Ch(kx.Chain):
     def bounds(s,t,h):
         r=t*s.y;b=s.bd[0 if r*(1-.5/h)>=kx.ch.RLO else -1];B,d=b.exps(r,h);BR=r*(1+1/h)*2.**60;U=2.**-44
         e=lambda k,g:(b.e(k,B,d,BR,g)/2**16+25)*U;w=e('C',0)+e('C',1)*(1+1/r)+80*U;pd=[e('A',0)+30*U,e('A',1)+30*U,e('B',0)+30*U]
-        ea=np.array([e(k,g)/U for k,g in s.ia]+[1.]);c_=lambda k,m:max(8.,2.**math.ceil(math.log2(1.2*b.tails(k,r,h).max())),2.**math.floor(math.log2(m.max()/64)));tA=c_('A',ea[:6] if s.m==0 else ea);tB=c_('B',ea[6:] if s.m==0 else ea)
-        dc=np.array([(e(k,g)+9*(tA if k=='A' else tB)*U)*s.asc[a]+17*U for a,(k,g) in enumerate(s.ia)])
-        w12=[e('C',2),e('C',3)];dD=[e('D',s.D[k]) for _,k,_ in s.sq];s.tt=(tA,tB);return w,pd,dc,w12,dD
+        ta=np.r_[b.tails('A',r,h),b.tails('B',r,h)]*U if s.m==0 else b.tails('B',r,h)*U if s.m==1 else []
+        dc=np.array([(1.6*e(k,g)+3*ta[a])*s.asc[a]+17*U for a,(k,g) in enumerate(s.ia)]);s.tt=(1,1)
+        w12=[e('C',2),e('C',3)];dD=[e('D',s.D[k]) for _,k,_ in s.sq];return w,pd,dc,w12,dD
     def ratio(s,S,A,G,h,mg,er):
         eG,eA=s.eG,s.eA;s.eG=eG*0;s.eA=(0,0);t=s.tcur;r0=super().ratio(S,A,G,h,mg,er);s.eG,s.eA=eG,eA
         N,n,nc,q=s.N,s.n,s.nc,s.q;r=t*s.y;w,pd,dc,w12,dD=s.bounds(t,h);E=np.zeros(N);p0=[abs(kx.op().f['P%d'%i](np.array([r*(1-u/h) for u in (0,.5,1)]))).max()*r for i in range(3)]

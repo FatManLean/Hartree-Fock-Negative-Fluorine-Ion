@@ -1,5 +1,5 @@
 """GF.lean: the generator with forced evaluation"""
-o='''import KF
+o='''import DQ
 set_option linter.unusedVariables false
 set_option maxRecDepth 100000
 noncomputable section
@@ -22,7 +22,7 @@ def gordF (c : GC) (h : Nat) (Kl As Gn : List Nat) (Gq : List (List Nat)) (o : N
   frc (Nat.add (Nat.mul (Nat.add (Nat.add (Nat.sub (Nat.pow 2 116) (Nat.pow 2 110)) (Nat.div (Nat.pow 2 107) rec)) (Nat.add (Nat.mul (Nat.mul o1 (Nat.mul Bi Bi)) c.kap) (Nat.mul (Nat.mul Fs Bi) o))) J1)
          (Nat.add (Nat.mul (Nat.mul Fs Bi) c.J2) (Nat.mul (Nat.mul (Nat.mul o1 c.a) (Nat.mul cg Bi)) J3))) fun kp =>
   frc (Nat.mul (Nat.sub (Nat.mul 256 rec) Bi) J1) fun kd => frc (Nat.add (Nat.mul Bi be) (Nat.mul Bi g1)) fun nb =>
-  frLT o (dl (pl (Nat.add c.n c.a)) 3024 M (app Bk Gn) Vr) fun X =>
+  frLT o (dq (pl (Nat.add c.n c.a)) M (pd (Nat.add c.n c.a) (app Bk Gn)) Vr) fun X =>
   frL (mp (fun G => List.rec (motive := fun _ => Nat) 0 (fun _ _ _ => Nat.add (cf o Jm (dot G Va)) (Nat.mul (Nat.mul (Nat.mul o1 c.a) (Nat.mul cg Bi)) J1)) G) Gq) fun gp =>
   frL (zp (fun G i => List.rec (motive := fun _ => Nat) 0 (fun _ _ _ => Nat.add (Nat.mul (Nat.mul Bi (colN M g1 i)) J1) (Nat.mul cg ze)) G) Gq (io c.N 0)) fun gm =>
   frLT (Nat.succ o) (zp (fun f x => f x) (zp (fun f x => f x) (zp (fun f x => f x) (zp (fun f x => f x) (zp (fun i V => growF Jm J1 J3 M Wn HH cg o o1 rec kp kd nb be ze i (Nat.blt i c.n) V) (io c.N 0) Vr) X) As) gp) gm) k

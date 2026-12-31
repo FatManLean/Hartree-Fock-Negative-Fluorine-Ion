@@ -40,7 +40,7 @@ def b2 (b : Bool) : Nat := Bool.rec (motive := fun _ => Nat) 0 1 b
 def bits (l : List Bool) : Nat := List.rec (motive := fun _ => Nat) 0 (fun a _ ih => Nat.add (b2 a) (Nat.mul 2 ih)) l
 /-- diagnosis: flags and the next start values -/
 def PU.stD (O : OD) (P : SP) (G : GC) (X : KN) (D : CN) (S : List Nat) : Nat :=
-  datN O D.C D.tA D.tB X.MK X.J1 X.nK X.b0 X.nb fun ph gl o1 =>
+  datN O D.C X.MK X.J1 X.nK X.b0 X.nb fun ph gl o1 =>
   ((fun k' : List RW → List (List Nat) → Nat => Bool.rec (motive := fun _ => Nat) (k' X.RF X.EF) (k' X.RT X.ET) D.C.inn) fun Rl RE =>
   rowL P.BI Rl D.bl ph fun As =>
   frL (lstK X.q fun a => tn (ia (im (Int.ofNat (Nat.pow 2 (Nat.mul 3024 (alS P.m a)))) (giS P.m a gl).N) (Int.ofNat P.C2))) fun Gb =>

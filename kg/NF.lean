@@ -29,7 +29,7 @@ def fMN (w1 w2 : MD) (ND : Int) (bs es : List Nat) (b : Nat) : MD := mm MCu (if 
 def wMN (b0 e0 b1 e1 : Nat) (R : MD) (p h : Nat) (ri ep : List Int) (NC : Int) (k : MD → δ) : δ :=
   frM (mpl MCe ri) fun v => frM (mi MCe R v (rlo p h)) fun I => frM (fG 96 b1 e1 1 NC) fun g1 => frM (mm MCe g1 I) fun q => frM (madd (fG 96 b0 e0 0 NC) q) fun s => frM (cvM s) fun s => frM (mn MCu (madd (mpl MCu ep) s)) k
 /-- all functions of a cell with their bounds; `tA`, `tB` = bits lost by the couplings -/
-def datN (O : OD) (C : CI) (tA tB MK J1 nK b0 nb : Nat) (k : List MD → List MD → Bool → δ) : δ :=
+def datN (O : OD) (C : CI) (MK J1 nK b0 nb : Nat) (k : List MD → List MD → Bool → δ) : δ :=
   frM (RM C.p C.h) fun R => frc (Nat.add C.p (Nat.div C.p C.h)) fun BR => ex0F MCd R fun l => exSF MCd O.st l fun xs =>
   famF O.BS BR MK J1 6 44 O.FA xs R.N fun a ba ea oa => frI (rN 176 144 16 a) fun NA => famF O.BS BR MK J1 3 44 O.FB xs R.N fun a bb eb ob => frI (rN 176 72 16 a) fun NB =>
   famF O.BS BR MK J1 4 44 O.FC xs R.N fun NC bc ec oc =>
@@ -39,7 +39,7 @@ def datN (O : OD) (C : CI) (tA tB MK J1 nK b0 nb : Nat) (k : List MD → List MD
   frM (mn MCu (fO 144 (nlt ba 0) (nlt ea 0) 0 NA)) fun P0 => frM (mn MCu (fO 144 (nlt ba 1) (nlt ea 1) 1 NA)) fun P1 => frM (mn MCu (fO 72 (nlt bb 0) (nlt eb 0) 0 NB)) fun P2 =>
   wMN (nlt bc 0) (nlt ec 0) (nlt bc 1) (nlt ec 1) R C.p C.h C.ri C.ep NC fun W =>
   phMF P0 P1 P2 W (appM tl sl) fun ph =>
-  frML (gM O.sc (app2 (mp (fun g => fC 144 (nlt ba g) (nlt ea g) tA g NA) (io 6 0)) (mp (fun g => fC 72 (nlt bb g) (nlt eb g) tB g NB) (io 3 0)))) fun gl => k ph gl (and oa (and ob (and oc od)))
+  frML (zp (fun s m => rnd 112 15 24 s.2 (mz (Int.ofNat s.1) m)) O.sc (app2 (mp (fun g => fO 144 (nlt ba g) (nlt ea g) g NA) (io 6 0)) (mp (fun g => fO 72 (nlt bb g) (nlt eb g) g NB) (io 3 0)))) fun gl => k ph gl (and oa (and ob (and oc od)))
 /-- sum of the digits of the coefficients of a row, for the error -/
 def rerL (M : Nat) (R : RW) : List Nat := zp (fun p n => Nat.add (Nat.mod p M) (Nat.mod n M)) R.cp R.cn
 def allB (f : MD → Bool) (l : List MD) : Bool := List.rec (motive := fun _ => Bool) true (fun a _ ih => and (f a) ih) l
@@ -58,8 +58,6 @@ structure CN where
   mg : List Nat
   BT : Nat
   bm : Nat
-  tA : Nat
-  tB : Nat
 /-- constants of a sector used in every cell, computed once -/
 structure KN where
   K : UK
@@ -86,7 +84,7 @@ def mkKN (P : SP) (k : KN → δ) : δ :=
 def nxF (Jm : Nat) (V : List Nat) : List Nat := mp (fun V => Nat.sub (ev0 112 Jm [0, 2, 4, 6, 8, 10, 12] V) (ev0 112 Jm [1, 3, 5, 7, 9, 11] V)) V
 /-- one cell: data, generator, tests, next cell -/
 def stepN (O : OD) (P : SP) (G : GC) (X : KN) (D : CN) (S : List Nat) (k : List Nat → Bool) : Bool :=
-  datN O D.C D.tA D.tB X.MK X.J1 X.nK X.b0 X.nb fun ph gl o1 =>
+  datN O D.C X.MK X.J1 X.nK X.b0 X.nb fun ph gl o1 =>
   and (and o1 (and (Nat.ble (Nat.add D.C.p (Nat.div D.C.p D.C.h)) O.BR) (and (bnd3 D.BT P.B0 X.nK ph) (and (allB (fun a => and a.ok (Nat.ble a.B P.KG)) gl)
     (and (Nat.ble 2 D.C.h) (and (Nat.ble D.C.h P.H) (and (Nat.ble (lenN D.C.ri) 24) (and (Nat.ble (lenN D.C.ti) 14) (and (Nat.ble (lenN D.C.ep) 24)
     (and (Nat.ble D.BT (Nat.pow 2 111)) (and (Nat.ble (lenN D.bl) P.nc) (and (allN (fun x => Nat.ble x D.bm) D.bl) (and (Nat.ble (2 ^ 34 * P.B0 + P.CM * D.BT + (P.km + D.bm * D.BT)) P.KA) (Nat.beq (lenN D.er) P.N))))))))))))))

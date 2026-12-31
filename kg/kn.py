@@ -77,7 +77,7 @@ def cellsN(c,P):
         r=t*y;inn=t<=1;ri=[round(Q(1<<60)/(Q(r)*Q(h)**k))*(-1)**k for k in range(14)];ti=[round(Q(1<<44)/(Q(t)*Q(h)**k))*(-1)**k for k in range(14)];c.bounds(t,h)
         ci='⟨%d, %d, %d, %s, %s, %s, %s, %d⟩'%(round(Q(r)*(1<<60)),h,round(Q(t)*(1<<44)),'true' if inn else 'false',ll(map(lit,ri)),ll(map(lit,ti)),ll([lit(-round(x*(1<<44))) for x in pc]),math.ceil(y*(1+th)*2**43))
         rc=r*(1+ch.CW/h);pp=max(abs(c.ft(rc*c.O.f['P%d'%i](rc))).sum() for i in range(3));z=t*(1+1/h);BT=int(1.05*max(pp,y/2*max(1.,z**(2*c.L+2) if z>1 else z*z) if inn else max(r/2*(1+1/h),y/2))*2**44)+100;bs=[math.ceil(x*2**34) for x in b]
-        o.append('⟨%s, %s, %s, %s, %d, %d, %d, %d⟩'%(ci,ll(bs),ll([int(x*U) for x in er]),ll([int(x*U) for x in mg]),BT,max(bs),int(math.log2(c.tt[0])),int(math.log2(c.tt[1]))))
+        o.append('⟨%s, %s, %s, %s, %d, %d⟩'%(ci,ll(bs),ll([int(x*U) for x in er]),ll([int(x*U) for x in mg]),BT,max(bs)))
     return o
 def main():
     from ch3 import Ch
@@ -91,7 +91,7 @@ def main():
     o=['import NF','set_option linter.unusedVariables false','set_option maxRecDepth 100000','noncomputable section','namespace PU','open PK']
     o.append('def pkZ (l : List Int) : Int := List.rec (motive := fun _ => Int) (Int.ofNat 0) (fun a _ ih => ia a (im ih (Int.ofNat (Nat.pow 2 4224)))) l\ndef pkL (l : List (List Int)) : List Nat := mp (fun a => tn (pkZ a)) l\ndef pkS (l : List (List Int)) : Nat := Nat.mul (sN (pkL l)) %d'%BS);o.append(Operator(c.O,y,0).text('OP1',sc));o.append(Operator(c.O,y,-1).text('OP0',sc));o.append('def PP : SP := '+P['txt'])
     M=(1<<3024)-1;m112=(1<<112)-1
-    o.append('def GG : GC := ⟨%s⟩'%', '.join(map(str,[n,N,na,sum(Kl),1<<52,J(N),J(n),J(P['q0']) if na else 0,m112*J(N),1<<(3024*n),M,sum(1<<(112*i) for i in range(13)),sum(1<<(112*i+111) for i in range(27*N))])))
+    o.append('def GG : GC := ⟨%s⟩'%', '.join(map(str,[n,N,c.q,sum(Kl),1<<52,J(N),J(n),J(P['q0']) if c.q else 0,m112*J(N),1<<(3024*n),M,sum(1<<(112*i) for i in range(13)),sum(1<<(112*i+111) for i in range(27*N))])))
     o.append('def S00 : List Nat := '+ll([sum((int(round(S0[i,j]*2**34))+(1<<40))<<(3024*j) for j in range(N)) for i in range(N)]))
     cs=cellsN(c,P);low=sum(1 for t,h,*_ in c.cells if t*y*(1-.5/h)>=ch.RLO);o.append('def cells : List CN := ['+',\n '.join(cs)+']');o.append('def nHi : Nat := %d'%low);o.append('end PU\nend')
     open(out,'w').write('\n'.join(o)+'\n');print('y',y,'m',m,'L',L,'N',N,'n',n,'cells',len(cs),'above the cut',low,'size %.1f MB'%(os.path.getsize(out)/1e6),'worst',round(max(x[3] for x in c.cells),3))
