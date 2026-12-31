@@ -650,3 +650,15 @@ G. Cert2 fields hO hOh hVe hC hk hD h1 h2; reference energy; src/H3.lean.
 - C <= R only needed approximately: C-R <= E costs E extra.
 - Reference: E10 -99.157613227247, E9 -99.385695140919, D/2 .049593865846, limit .023910993235 (Astra exact fractions; my far4/eref.py gives E10, E9 to 10 digits).  P1 must be orthogonalised to P0 exactly (coefficient 1.1e-17), all normalised.
 - Cost with operator change C8 TG.12, 8 orientations, 22 distances up to 7.8, source scale 2 (far4/cost8.py, tot8.py): R .018961 C .008824 M .018608; the five others agree with the formula to 5e-13.
+
+## Dec 31, 11:16 AM: Astra v5 reviewed (/home/claude/astra_v5, NEVER on GitHub). SMALL DISTANCES
+- N_A.lean (mine; real library OK; pushed): HR.move: int |f|^2/|x-a| <= int |f|^2/|x-b| + |a-b| * T for every IsH1 f g.  Proof: field F = (z/rho^2 - (w/rho - (w.z) z/rho^3))/2 with a=1 in HR.field; dip, mv_poly.
+  Sharp constant would be .78 (critical dipole), 1 is what the field gives.
+- USE for small y: block |y'-y|<=D: exchange and finite rank part do not change at all (no accumulators, no Tri data); losses: kinetic D/2 T, change of the multiplier, change of the sources.
+  far5/steps.py (one program, homogeneous part, op C8 TG.12): [0,.01195] ONE block (value .0031), 24 blocks up to .095, then widths fall to .0012 at .11 -> use HR.between (dilation) beyond ~.1.
+  Kinetic loss k costs 5.7 k in the lowest value (core state).  So about 430 -> about 300 distances.  Chain needs kinetic factor (1-D)/2 (scale W, exchange, rank, lam by 1/(1-D); check D.lam as charge factor).
+- Astra: central form with kinetic .499, W at y=.012, value >= .02 for l=0,1,>=2: certify.py and chord.py re-run by me: PASS (two integer methods, same input module); my own program (far5/lip.py): .0267 at y=.002, k=.002.
+  cost of 0..002 for all orientations <= .001368 (cost.py re-run; NOT checked by a program of mine; crude: 1/.02 on the whole source.  The true cost there is ~1e-8 by my chain numbers).
+- EXACT DATA REQUIREMENTS for the exporter: (1) W0 = mu -9/r + J - U with J=Y0[2d0+2d1+6d2-eta], U=Y0[d2]+(2/5)Y2[d2], d_i=P_i^2/N_i, mu=.16913394340654786: exact r^-3, r^-2 zero;
+  (2) CUSP: s orbitals need a2=-9 a1 exactly (add delta r^2 e^{-9r}), otherwise the source has 1/r and is not O(r^2) as NearF.s demands; (3) P1 orthogonal to P0 exactly; (4) tau exactly skew; (5) g0,g1 projected off P0,P1; g2=U P2 projected off P2.
+  Reference energy changes only by 1.7e-19.
