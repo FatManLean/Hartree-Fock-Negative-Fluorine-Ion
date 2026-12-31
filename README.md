@@ -77,7 +77,9 @@ parts to the site.
   With a changed multiplier (cut at 8 instead of 20, plus a shift of the potential), one single radial inequality covers every distance from 8 to infinity: its lowest value
   is above 0.01 in two separately written programs.
   The bound is now also certified with whole-number arithmetic and rounding bounds, from exact input data, with the reserve 0.001 (10,240 cells per sector; two elimination methods on
-  the same input; partial waves 0, 1 and one bound for all from 2 on). This is a computer-assisted proof on paper, not a Lean proof. Its programs are not in this repository. With this change the same kind of certificate also passes at 4.4, 5.3, 6.4 and 7.8 (one program), and the total cost
+  the same input; partial waves 0, 1 and one bound for all from 2 on). This is a computer-assisted proof on paper, not a Lean proof. 552 larger cells per sector also suffice, and the 1,659 matrix
+  eliminations of that version pass in Lean's kernel (about 100 seconds on two cores). Not proved in Lean: that these matrices bound the operator, that the steps fit together, and that
+  the inequality follows. The programs and Lean files of this certificate are not in this repository. With this change the same kind of certificate also passes at 4.4, 5.3, 6.4 and 7.8 (one program), and the total cost
   stays near 0.019 (0.0190 up to distance 7.8).
   With `HR.move`, the distances from 0 to 0.0119 pass as one block, and 24 blocks reach 0.095 (one program, without the linear term).
 - **Reference energy:** the energy of the reference with one missing orbital is -99.385695 and the limit for the total cost is 0.023911 (separate programs agree; not yet in Lean).
