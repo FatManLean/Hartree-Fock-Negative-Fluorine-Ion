@@ -23,7 +23,7 @@ def hoFF (w T s sA : Nat) (KS : List (List Nat → Int)) (Es : List Nat) (R : In
 def FLF (w s sA BS : Nat) (F : FL) (l : List MD) (R : Int) (k : Int → β) : β := frL (mp (fun i => ebn BS (nlm l i)) F.ix) fun Es => hoFF w F.T s sA (mp (fun r => rl2 r.P r.M r.cp r.cn) F.rows) Es R (Int.ofNat 0) k
 def pwMF (c : MC) (v : MD) (n : Nat) (u : MD) (k : List MD → β) : β := Nat.rec (motive := fun _ => MD → (List MD → β) → β) (fun _ k => k []) (fun _ ih u k => frM (mm c u v) fun w => ih w fun l => k (u :: l)) n u k
 def tlMF (inn : Bool) (p h yh n : Nat) (ti : List Int) (k : List MD → β) : β :=
-  frM ⟨mR 112 p h, Nat.add p p, 3, true⟩ fun T => Bool.rec (motive := fun _ => β) (frM (mpl MCt ti) fun v => frM (mi MCt T v (rlo p h)) fun I => frM (mr MCt (Int.ofNat yh) 44 T) fun u => pwMF MCt I n u k)
+  frM ⟨mR 112 p h, Nat.add p (Nat.div p h), 3, true⟩ fun T => Bool.rec (motive := fun _ => β) (frM (mpl MCt ti) fun v => frM (mi MCt T v (rlo p h)) fun I => frM (mr MCt (Int.ofNat yh) 44 T) fun u => pwMF MCt I n u k)
     (frM (mm MCt T T) fun T2 => frM (mr MCt (Int.ofNat yh) 44 T2) fun u => pwMF MCt T n u k) inn
 def wMF (b e : Nat) (R : MD) (p h : Nat) (ri ep : List Int) (NC : Int) (k : MD → β) : β :=
   frM (mpl MCe ri) fun v => frM (mi MCe R v (rlo p h)) fun I => frM (fG 96 b e 1 NC) fun g1 => frM (mm MCe g1 I) fun q => frM (madd (fG 96 b e 0 NC) q) fun s => frM (cvM s) fun s => frM (mn MCu (madd (mpl MCu ep) s)) k

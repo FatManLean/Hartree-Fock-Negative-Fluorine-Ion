@@ -867,11 +867,11 @@ end PU
 namespace PU
 open PK
 def tlM (inn : Bool) (p h yh n : Nat) (ti : List Int) : List MD :=
-  (fun T => Bool.rec (motive := fun _ => List MD) (pwM MCt (mi MCt T (mpl MCt ti) (rlo p h)) n (mr MCt (Int.ofNat yh) 44 T)) (pwM MCt T n (mr MCt (Int.ofNat yh) 44 (mm MCt T T))) inn) ⟨mR 112 p h, Nat.add p p, 3, true⟩
+  (fun T => Bool.rec (motive := fun _ => List MD) (pwM MCt (mi MCt T (mpl MCt ti) (rlo p h)) n (mr MCt (Int.ofNat yh) 44 T)) (pwM MCt T n (mr MCt (Int.ofNat yh) 44 (mm MCt T T))) inn) ⟨mR 112 p h, Nat.add p (Nat.div p h), 3, true⟩
 end PU
 namespace PU
 open PK
-def RM (p h : Nat) : MD := ⟨mR 176 p h, Nat.add p p, 3, true⟩
+def RM (p h : Nat) : MD := ⟨mR 176 p h, Nat.add p (Nat.div p h), 3, true⟩
 end PU
 namespace PU
 open PK

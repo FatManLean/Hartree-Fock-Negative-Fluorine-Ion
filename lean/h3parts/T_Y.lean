@@ -83,12 +83,12 @@ lemma nlm_lst : ∀ (n : ℕ) (a : ℕ → MD) (k : ℕ), nlm (lst n a) k = if k
 
 /-- the lists of powers for the point charge -/
 def tlM (inn : Bool) (p h yh n : ℕ) (ti : List ℤ) : List MD :=
-  (fun T => Bool.rec (motive := fun _ => List MD) (pwM MCt (mi MCt T (mpl MCt ti) (rlo p h)) n (mr MCt (Int.ofNat yh) 44 T)) (pwM MCt T n (mr MCt (Int.ofNat yh) 44 (mm MCt T T))) inn) ⟨mR 112 p h, Nat.add p p, 3, true⟩
+  (fun T => Bool.rec (motive := fun _ => List MD) (pwM MCt (mi MCt T (mpl MCt ti) (rlo p h)) n (mr MCt (Int.ofNat yh) 44 T)) (pwM MCt T n (mr MCt (Int.ofNat yh) 44 (mm MCt T T))) inn) ⟨mR 112 p h, Nat.add p (Nat.div p h), 3, true⟩
 /-- the powers -/
 def tlR (inn : Bool) (τ h : ℝ) (yh n : ℕ) (k : ℕ) (x : ℝ) : ℝ := if inn then (yh : ℝ) / 2 ^ 44 * (τ * (1 + x / h)) ^ (k + 2) else (yh : ℝ) / 2 ^ 44 * (τ * (1 + x / h)) * (τ * (1 + x / h))⁻¹ ^ k
 
-lemma rad_is {c : MC} (hc : c.OK) {p h : ℕ} (hh : 0 < h) {ρ : ℝ} (hp : |2 ^ c.s * ρ - p| ≤ 1) : c.Is (fun x => ρ * (1 + x / h)) ⟨mR c.w p h, Nat.add p p, 3, true⟩ := fun _ =>
-  (mR_is (e := 1) hh (by simpa using hp) (Nat.add_le_add_left (Nat.div_le_self p h) p)).widen (by have := hc.q; omega)
+lemma rad_is {c : MC} (hc : c.OK) {p h : ℕ} (hh : 0 < h) {ρ : ℝ} (hp : |2 ^ c.s * ρ - p| ≤ 1) : c.Is (fun x => ρ * (1 + x / h)) ⟨mR c.w p h, Nat.add p (Nat.div p h), 3, true⟩ := fun _ =>
+  (mR_is (e := 1) hh (by simpa using hp) le_rfl).widen (by have := hc.q; omega)
 
 theorem tlM_is {inn : Bool} {p h yh n n2 : ℕ} (hn2 : n2 ≤ 14) {P : ℕ → ℤ} (hh : 0 < h) {τ : ℝ} (t0 : 0 < τ) (hp : |2 ^ 44 * τ - p| ≤ 1) (k : ℕ) :
     MCu.Is (tlR inn τ h yh n k) (nlm (tlM inn p h yh n (lst n2 P)) k) := by
@@ -99,14 +99,14 @@ theorem tlM_is {inn : Bool} {p h yh n n2 : ℕ} (hn2 : n2 ≤ 14) {P : ℕ → �
   · have I := mi_is MCt_ok T (mpl_sh (c := MCt) hn2 P) (r0 := rlo p h) fun x hx => rlo_le hh t0 hp hx
     obtain ⟨a, e, ha⟩ := pwM_is MCt_ok I n _ _ (mr_is MCt_ok (Int.ofNat yh) s44 T)
     show MCt.Is _ (nlm (pwM _ _ _ _) k)
-    rw [show pwM MCt (mi MCt ⟨mR 112 p h, Nat.add p p, 3, true⟩ (mpl MCt (lst n2 P)) (rlo p h)) n (mr MCt (Int.ofNat yh) 44 ⟨mR 112 p h, Nat.add p p, 3, true⟩) = lst n a from e, nlm_lst]
+    rw [show pwM MCt (mi MCt ⟨mR 112 p h, Nat.add p (Nat.div p h), 3, true⟩ (mpl MCt (lst n2 P)) (rlo p h)) n (mr MCt (Int.ofNat yh) 44 ⟨mR 112 p h, Nat.add p (Nat.div p h), 3, true⟩) = lst n a from e, nlm_lst]
     split_ifs with q
     · refine (ha k q).congr fun x _ => ?_
       unfold tlR; rw [if_neg Bool.false_ne_true, Int.ofNat_eq_natCast, Int.cast_natCast]; ring
     · exact fun o => Bool.noConfusion (show false = true from o)
   · obtain ⟨a, e, ha⟩ := pwM_is MCt_ok T n _ _ (mr_is MCt_ok (Int.ofNat yh) s44 (mm_is MCt_ok T T))
     show MCt.Is _ (nlm (pwM _ _ _ _) k)
-    rw [show pwM MCt ⟨mR 112 p h, Nat.add p p, 3, true⟩ n (mr MCt (Int.ofNat yh) 44 (mm MCt ⟨mR 112 p h, Nat.add p p, 3, true⟩ ⟨mR 112 p h, Nat.add p p, 3, true⟩)) = lst n a from e, nlm_lst]
+    rw [show pwM MCt ⟨mR 112 p h, Nat.add p (Nat.div p h), 3, true⟩ n (mr MCt (Int.ofNat yh) 44 (mm MCt ⟨mR 112 p h, Nat.add p (Nat.div p h), 3, true⟩ ⟨mR 112 p h, Nat.add p (Nat.div p h), 3, true⟩)) = lst n a from e, nlm_lst]
     split_ifs with q
     · refine (ha k q).congr fun x _ => ?_
       unfold tlR; rw [if_pos rfl, Int.ofNat_eq_natCast, Int.cast_natCast]; ring

@@ -569,3 +569,16 @@ USER'S ORDER (2:52 PM, supersedes "stop Lean"): same strategy, three tasks: (1) 
 
 - (Dec 30, 8:14 PM ET) Penalty test (penB / nearB) is in the kernel step: PD data from kg/pen.py, exact positions as fractions, K=4096, y = Ych/2^43; y=.3 m=1: all 61 cells pass ALL 18 flags.  ri needs 24 terms when h<12.  LEAN: S_Y (SecC, column sums), S_Z cell_sec2, R_A cell_true2 compile (quick check).
 - NEXT: R_B: soundness of stepN (conclusion like cellB_sound + penB/nearB facts), chain over cells, then sector theorem.
+
+## PLAN "NODE" (Dec 30, 9:00 PM ET) - how the pieces after the kernel chain fit together
+Lean (h3parts, quick check): R_C ucvF_eq, R_D sig_ok, R_E rtl_ok, R_F budF_un, R_G bud_ok, R_H kernel step definitions (stepN, gnF, mkKN...), R_I equalities, R_J stepN_sound, R_K chN/chF_sound + chain_cert2, R_L geoB (exact positions),
+R_M all_low_ae, R_N UCert.front/back (extra cell at either end), S_O sec_low closed.  tlM/RM now use the exact size p+p/h (old 2p made the powers fail at y=.64).
+Kernel chain runs from outside (R=t0*y>=12) to r_end~.001.  Source block of S is 0 at the outer end; at the inner end S_src = -64*r_end*K : K = cost matrix of the sector.  Accumulator block at the outer end = R*(D B D)-1e-6, B = [[b,1],[1,0]] rank terms of C.
+1. Near zone (0,a]: S0(r) = diag(sig_i) + acc/src block (-r K' + om r^2), sig=(l+1)/2(1-eta) waves, (k+1)(1-eta) fields.  Needs only r^2 W >= -c r (W may be bounded below), rows of |r^2 M - kac| <= c r, |sources|,|G/r| bounded.  Boundary term at eps -> 0: -K'(h,h).
+2. Far zone [R,inf): S1(r) = const diag + (r B~ - c/r) on acc/src; r^2(W-eps)-r^2/(2|r-y|) >= value at R; multipole matrix <= sup of the kernel.  Boundary at infinity: B~(acc,acc).
+3. sum over sectors all_low_ae: hden from dens_away/dens_near for a.e. r (cells differ per m; near cells next to y must be THE SAME for all m, same theta) .
+4. Node theorem: for node y_i: int den(D_i) + rank terms + 2 linear >= -sum_m K_m(h,h).
+5. Interpolation: int_interp/form_interp (W_N, W_O) with the loss eps.
+6. y<=.002: Hardy  near(u,y) <= near(u,y1)+4|y-y1| |grad u|^2 : node .002 with a small kinetic loss.  Large y: last node + monotone argument.
+7. h_v(y) and the integral of the cost for all hole orientations; Cert2 (hO,hD,h1,h2,h3 by h3_of_points), reference energy, H3.
+Idea to save kernel time: |m|>=4 without chains if the tail bound with l>=4 suffices.

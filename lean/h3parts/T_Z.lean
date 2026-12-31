@@ -16,7 +16,7 @@ structure FK (L J BA dA BE dE BR : ℕ) (b e : ℕ) : Prop where
   he : hoDL 60 BR 3 (J * (BA * BE) / 2 ^ 44 + 14) (J * (BA * dE + BE * dA + dA * dE) / 2 ^ 44 + 15) L 14 0 0 ≤ e
 
 /-- radius of a cell -/
-def RM (p h : ℕ) : MD := ⟨mR 176 p h, Nat.add p p, 3, true⟩
+def RM (p h : ℕ) : MD := ⟨mR 176 p h, Nat.add p (Nat.div p h), 3, true⟩
 /-- a function of a family, scale 60, as a model with 24 digits of 176 bits -/
 def fG (T b e g : ℕ) (N : ℤ) : MD := ⟨gtN 176 24 T g N, b, e, true⟩
 /-- a function of a family in the format of the test, from the rounded numbers -/
