@@ -7,34 +7,78 @@ open PK
 universe w
 variable {δ : Type w}
 def app2 {α : Type} (l m : List α) : List α := List.rec (motive := fun _ => List α) m (fun a _ ih => a :: ih) l
-/-- function number `g` of a packed number -/
-def dgG (MK g X : Nat) : Nat := Nat.land (Nat.shiftRight X (Nat.mul 4224 g)) MK
-/-- bounds `b`, `e` of one packed function: Horner in the radius with the bounds of every coefficient list -/
-def hoE (BR MK g : Nat) (bk dk0 : List Nat) (k : Nat → Nat → Bool → δ) : δ :=
-  List.rec (motive := fun _ => List Nat → Nat → Nat → Nat → Bool → δ) (fun _ _ B d o => k B d o)
-    (fun x _ ih dk q B d o => List.rec (motive := fun _ => δ) (k B d o) (fun y dk _ => frc (dgG MK g x) fun x => frc (dgG MK g y) fun y =>
+/-- a family of `m` functions with `L` powers of the radius: every exponential has one packed positive and one packed negative coefficient number (all powers and functions together) -/
+structure FR where
+  L : Nat
+  m : Nat
+  gp : List Nat
+  cp : List Nat
+  cn : List Nat
+structure FN where
+  L : Nat
+  m : Nat
+  gp : List Nat
+  cp : List Nat
+  cn : List Nat
+  ab : List Nat
+  P : Nat
+  M : Nat
+  J1 : Nat
+  MT : Nat
+  hT : Nat
+def mkFN (BS : Nat) (F : FR) (k : FN → δ) : δ :=
+  frc F.L fun L => frc F.m fun m => frL F.gp fun gp => frL F.cp fun cp => frL F.cn fun cn => frL (zp Nat.add cp cn) fun ab => frc (Nat.sub (Nat.pow 2 (4224 * m)) 1) fun MT => frc (Nat.pow 2 (4224 * m - 1)) fun hT =>
+  frc (Nat.add (Nat.mul BS (sN cn)) (Nat.mul hT (Nat.div (Nat.sub (Nat.pow 2 (4224 * m * L)) 1) MT))) fun P => frc (Nat.mul BS (sN cp)) fun M => frc (Nat.div (Nat.sub (Nat.pow 2 (4224 * (m * L))) 1) (Nat.sub (Nat.pow 2 4224) 1)) fun J1 => k ⟨L, m, gp, cp, cn, ab, P, M, J1, MT, hT⟩
+/-- the exponentials of a family, in the order of the list -/
+def selG (gp : List Nat) : List MD → List MD := List.rec (motive := fun _ => List MD → List MD) (fun _ => []) (fun g _ ih xs => List.rec (motive := fun _ => List MD) [] (fun h t _ => h :: ih t) (dp g xs)) gp
+/-- Horner in the radius over the packed blocks -/
+def hoN (T MT hT X R : Nat) (k : Int → δ) (sh : List Nat) : Int → δ :=
+  List.rec (motive := fun _ => Int → δ) k (fun s _ ih a => frI (ia (rN 176 T 60 (im a (Int.ofNat R))) (rN 176 T 44 (sn (Nat.land (Nat.shiftRight X s) MT) hT))) ih) sh
+def hoB2 (BR MK Y : Nat) (k : Nat → Nat → Bool → δ) (sh : List Nat) : δ :=
+  List.rec (motive := fun _ => Nat → Nat → Nat → Bool → δ) (fun _ B d o => k B d o)
+    (fun s _ ih q B d o => frc (Nat.land (Nat.shiftRight Y s) MK) fun y => frc (Nat.mod y (Nat.pow 2 2000)) fun x => frc (Nat.shiftRight y 2000) fun y =>
       frB (and o (and (Nat.ble (Nat.succ (Nat.mul B BR)) (Nat.pow 2 175)) (Nat.ble (Nat.succ x) (Nat.pow 2 175)))) fun o =>
       frc (Nat.add (Nat.add (Nat.shiftRight (Nat.mul B BR) 60) (Nat.succ q)) (Nat.add (Nat.shiftRight x 44) 14)) fun B' =>
-      frc (Nat.add (Nat.add (Nat.shiftRight (Nat.add (Nat.mul B 3) (Nat.add (Nat.mul BR d) (Nat.mul d 3))) 60) (Nat.add q 2)) (Nat.add (Nat.shiftRight y 44) 15)) fun d' => ih dk (Nat.succ q) B' d' o) dk) bk dk0 14 0 0 true
-def hoEL (BR MK : Nat) (bk dk : List Nat) (gs : List Nat) (k : List Nat → List Nat → Bool → δ) : δ :=
-  List.rec (motive := fun _ => (List Nat → List Nat → Bool → δ) → δ) (fun k => k [] [] true) (fun g _ ih k => hoE BR MK g bk dk (fun b e o => ih fun bs es o' => frB (and o o') fun o => k (b :: bs) (e :: es) o)) gs k
-/-- a family: packed value and the bounds of its functions -/
-def famF (BS BR MK J1 m sA : Nat) (F : FL) (xs : List MD) (R : Int) (k : Int → List Nat → List Nat → Bool → δ) : δ :=
-  frML (mp (nlm xs) F.ix) fun ms => frL (mp (ebn BS) ms) fun Es => frL (mp (fun m : MD => m.B) ms) fun Bs => frL (mp (fun m : MD => m.d) ms) fun ds => frB (List.rec (motive := fun _ => Bool) true (fun a _ ih => and (and a.ok (Nat.ble a.B (Nat.pow 2 62))) ih) ms) fun o1 =>
-  frc (Nat.mul (Nat.add (sN Bs) (sN ds)) J1) fun s0 =>
-  frL (mp (fun r => dtN r.cp Bs |> Nat.add (dtN r.cn Bs)) F.rows) fun bk => frL (mp (fun r => Nat.add (Nat.add (dtN r.cp ds) (dtN r.cn ds)) s0) F.rows) fun dk =>
-  hoEL BR MK bk dk (io m 0) fun bs es o2 => frB (and o1 o2) fun o =>
-  hoFF 176 F.T 60 sA (mp (fun r => rl2 r.P r.M r.cp r.cn) F.rows) Es R (Int.ofNat 0) fun a => k a bs es o
+      frc (Nat.add (Nat.add (Nat.shiftRight (Nat.add (Nat.mul B 3) (Nat.add (Nat.mul BR d) (Nat.mul d 3))) 60) (Nat.add q 2)) (Nat.add (Nat.shiftRight y 44) 15)) fun d' => ih (Nat.succ q) B' d' o) sh 14 0 0 true
+def hoB2L (BR MK Y m L : Nat) (gs : List Nat) (k : List Nat → List Nat → Bool → δ) : δ :=
+  List.rec (motive := fun _ => (List Nat → List Nat → Bool → δ) → δ) (fun k => k [] [] true) (fun g _ ih k => hoB2 BR MK Y (fun b e o => ih fun bs es o' => frB (and o o') fun o => k (b :: bs) (e :: es) o) (mp (fun k => Nat.mul 4224 (Nat.add (Nat.mul m k) g)) (io L 0))) gs k
+/-- a family at a cell: packed values and the bounds of its functions -/
+def famN (BS BR MK : Nat) (F : FN) (xs : List MD) (R : Nat) (k : Int → List Nat → List Nat → Bool → δ) : δ :=
+  frML (selG F.gp xs) fun ms => frL (mp (ebn BS) ms) fun Es => frB (List.rec (motive := fun _ => Bool) true (fun a _ ih => and (and a.ok (Nat.ble a.B (Nat.pow 2 62))) ih) ms) fun o1 =>
+  frL (mp (fun m : MD => Nat.add m.B (Nat.shiftLeft m.d 2000)) ms) fun Bd => frc (List.rec (motive := fun _ => Nat) 0 (fun a _ ih => Nat.add (Nat.add a.B a.d) ih) ms) fun s0 =>
+  frH (Nat.sub (Nat.add F.P (dtN F.cp Es)) (Nat.add F.M (dtN F.cn Es))) fun X => frH (Nat.add (dtN F.ab Bd) (Nat.mul (Nat.shiftLeft s0 2000) F.J1)) fun Y =>
+  frc F.m fun m => frc F.L fun L => hoB2L BR MK Y m L (io m 0) fun bs es o2 => frB (and o1 o2) fun o =>
+  frH F.MT fun MT => frH F.hT fun hT => hoN (Nat.mul 24 m) MT hT X R (fun a => k a bs es o) (mp (fun k => Nat.mul (Nat.mul 4224 m) k) (io L 0)) (Int.ofNat 0)
+/-- the operator's lists -/
+structure OR0 where
+  FA : FR
+  FB : FR
+  FC : FR
+  FD : FR
+  st : List (Nat × Nat)
+  sc : List (Nat × Nat)
+  BS : Nat
+  BR : Nat
+structure ON where
+  FA : FN
+  FB : FN
+  FC : FN
+  FD : FN
+  st : List (Nat × Nat)
+  sc : List (Nat × Nat)
+  BS : Nat
+  BR : Nat
+def mkON (O : OR0) (k : ON → δ) : δ := frc O.BS fun BS => mkFN BS O.FA fun A => mkFN BS O.FB fun B => mkFN BS O.FC fun C => mkFN BS O.FD fun D => k ⟨A, B, C, D, O.st, O.sc, BS, O.BR⟩
 def fMN (w1 w2 : MD) (ND : Int) (bs es : List Nat) (b : Nat) : MD := mm MCu (if isw1 b then w1 else w2) (mn MCu (fO 336 (nlt bs b) (nlt es b) b ND))
 def wMN (b0 e0 b1 e1 : Nat) (R : MD) (p h : Nat) (ri ep : List Int) (NC : Int) (k : MD → δ) : δ :=
   frM (mpl MCe ri) fun v => frM (mi MCe R v (rlo p h)) fun I => frM (fG 96 b1 e1 1 NC) fun g1 => frM (mm MCe g1 I) fun q => frM (madd (fG 96 b0 e0 0 NC) q) fun s => frM (cvM s) fun s => frM (mn MCu (madd (mpl MCu ep) s)) k
 /-- all functions of a cell with their bounds; `tA`, `tB` = bits lost by the couplings -/
-def datN (O : OD) (C : CI) (MK J1 nK b0 nb : Nat) (k : List MD → List MD → Bool → δ) : δ :=
+def datN (O : ON) (C : CI) (MK nK b0 nb : Nat) (k : List MD → List MD → Bool → δ) : δ :=
   frM (RM C.p C.h) fun R => frc (Nat.add C.p (Nat.div C.p C.h)) fun BR => ex0F MCd R fun l => exSF MCd O.st l fun xs =>
-  famF O.BS BR MK J1 6 44 O.FA xs R.N fun a ba ea oa => frI (rN 176 144 16 a) fun NA => famF O.BS BR MK J1 3 44 O.FB xs R.N fun a bb eb ob => frI (rN 176 72 16 a) fun NB =>
-  famF O.BS BR MK J1 4 44 O.FC xs R.N fun NC bc ec oc =>
+  famN O.BS BR MK O.FA xs (tn R.N) fun a ba ea oa => frI (rN 176 144 16 a) fun NA => famN O.BS BR MK O.FB xs (tn R.N) fun a bb eb ob => frI (rN 176 72 16 a) fun NB =>
+  famN O.BS BR MK O.FC xs (tn R.N) fun NC bc ec oc =>
   tlMF C.inn C.t C.h C.yh nK C.ti fun tl =>
-  (fun k' : List MD → Bool → δ => Nat.rec (motive := fun _ => δ) (k' [] true) (fun _ _ => famF O.BS BR MK J1 14 44 O.FD xs R.N fun a bd ed od => frI (rN 176 336 16 a) fun ND => frI (rN 176 96 16 NC) fun Nw =>
+  (fun k' : List MD → Bool → δ => Nat.rec (motive := fun _ => δ) (k' [] true) (fun _ _ => famN O.BS BR MK O.FD xs (tn R.N) fun a bd ed od => frI (rN 176 336 16 a) fun ND => frI (rN 176 96 16 NC) fun Nw =>
      frM (mn MCu (fO 96 (nlt bc 2) (nlt ec 2) 2 Nw)) fun w1 => frM (mn MCu (fO 96 (nlt bc 3) (nlt ec 3) 3 Nw)) fun w2 => frML (mp (fMN w1 w2 ND bd ed) (io nb b0)) fun sl => k' sl od) nb) fun sl od =>
   frM (mn MCu (fO 144 (nlt ba 0) (nlt ea 0) 0 NA)) fun P0 => frM (mn MCu (fO 144 (nlt ba 1) (nlt ea 1) 1 NA)) fun P1 => frM (mn MCu (fO 72 (nlt bb 0) (nlt eb 0) 0 NB)) fun P2 =>
   wMN (nlt bc 0) (nlt ec 0) (nlt bc 1) (nlt ec 1) R C.p C.h C.ri C.ep NC fun W =>
@@ -83,8 +127,8 @@ def mkKN (P : SP) (k : KN → δ) : δ :=
 /-- start values of the next cell: value at the inner end (`x = -1`) with offset -/
 def nxF (Jm : Nat) (V : List Nat) : List Nat := mp (fun V => Nat.sub (ev0 112 Jm [0, 2, 4, 6, 8, 10, 12] V) (ev0 112 Jm [1, 3, 5, 7, 9, 11] V)) V
 /-- one cell: data, generator, tests, next cell -/
-def stepN (O : OD) (P : SP) (G : GC) (X : KN) (D : CN) (S : List Nat) (k : List Nat → Bool) : Bool :=
-  datN O D.C X.MK X.J1 X.nK X.b0 X.nb fun ph gl o1 =>
+def stepN (O : ON) (P : SP) (G : GC) (X : KN) (D : CN) (S : List Nat) (k : List Nat → Bool) : Bool :=
+  datN O D.C X.MK X.nK X.b0 X.nb fun ph gl o1 =>
   and (and o1 (and (Nat.ble (Nat.add D.C.p (Nat.div D.C.p D.C.h)) O.BR) (and (bnd3 D.BT P.B0 X.nK ph) (and (allB (fun a => and a.ok (Nat.ble a.B P.KG)) gl)
     (and (Nat.ble 2 D.C.h) (and (Nat.ble D.C.h P.H) (and (Nat.ble (lenN D.C.ri) 24) (and (Nat.ble (lenN D.C.ti) 14) (and (Nat.ble (lenN D.C.ep) 24)
     (and (Nat.ble D.BT (Nat.pow 2 111)) (and (Nat.ble (lenN D.bl) P.nc) (and (allN (fun x => Nat.ble x D.bm) D.bl) (and (Nat.ble (2 ^ 34 * P.B0 + P.CM * D.BT + (P.km + D.bm * D.BT)) P.KA) (Nat.beq (lenN D.er) P.N))))))))))))))

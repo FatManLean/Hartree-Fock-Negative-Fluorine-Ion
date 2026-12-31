@@ -60,7 +60,7 @@ def run : CoreM Unit := do
   lg s!"constants of the sector {((← cpu)-c0)/1000} ms"
   let cs ← wh (mkConst ``PU.cells); let S := mkL tN (← fL fN (mkConst ``PU.S00)); let D ← wh cs.appFn!.appArg!
   let c1 ← cpu; let _ ← fN (mkAppN (mkConst ``PU.sx) #[mkConst ``PU.OP1, P, G, X, D, S]); lg s!"exponentials {((← cpu)-c1)/1000}"
-  for n in [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] do
+  for n in [2,3,2,3,3,3,3,3,3,3,3,3] do
     let c1 ← cpu
     let v := natv (← fN (mkAppN (mkConst ``PU.sg) #[mkRawNatLit n, mkConst ``PU.OP1, P, G, X, D, S]))
     lg s!"up to stage {n}: {((← cpu)-c1)/1000} ms ({v.log2})"

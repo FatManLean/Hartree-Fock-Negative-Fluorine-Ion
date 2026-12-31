@@ -6,9 +6,6 @@ namespace PU
 open PK
 universe w
 variable {δ : Type w}
-/-- forced value; the lowest 64 bits hold the remainder modulo a prime, so that different numbers have different marks -/
-def frH (n : Nat) (f : Nat → δ) : δ := frc (Nat.lor (Nat.shiftLeft n 64) (Nat.mod n 18446744073709551557)) fun m => f (Nat.shiftRight m 64)
-def frHL (l : List Nat) (f : List Nat → δ) : δ := List.rec (motive := fun _ => (List Nat → δ) → δ) (fun f => f []) (fun a _ ih f => frH a fun a => ih fun l => f (a :: l)) l f
 /-- constants of a sector -/
 structure UK where
   c : UC

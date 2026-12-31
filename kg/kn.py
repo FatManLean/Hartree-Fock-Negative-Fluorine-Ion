@@ -50,20 +50,19 @@ class Operator:
         s.fam=fam;zs=sorted({int(round(z*128)) for f in fam.values() for T in f for _,_,z in T});assert all(abs(z*128-round(z*128))<1e-9 for f in fam.values() for T in f for _,_,z in T)
         s.st,s.zl=expchain([z for z in zs if z>0]);s.info={}
     def family(s,k):
-        f=s.fam[k];m=len(f);zs=sorted({int(round(z*128)) for T in f for _,_,z in T});nmax=max(n for T in f for _,n,_ in T);rows=[];BA=0
-        for n in range(nmax,-1,-1):
-            cp=[];cn=[]
-            for z in zs:
-                p=q=0
+        f=s.fam[k];m=len(f);zs=sorted({int(round(z*128)) for T in f for _,_,z in T},key=s.zl.index);nmax=max(n for T in f for _,n,_ in T);BA=0;cp=[];cn=[];L=nmax+1
+        for z in zs:
+            p=q=0
+            for n in range(nmax,-1,-1):
                 for g,T in enumerate(f):
-                    a=round(Q(sum(Q(a_) for a_,n_,z_ in T if n_==n and int(round(z_*128))==z))*(1<<SA));BA=max(BA,abs(a))
-                    if a>0: p+=a<<(WD*DD*g)
-                    else: q+=(-a)<<(WD*DD*g)
-                cp.append(p);cn.append(q)
-            rows.append('⟨pkS [%s], pkS [%s], pkL [%s], pkL [%s]⟩'%(sp(sum(cn),m),sp(sum(cp),m),', '.join(sp(x,m) for x in cp),', '.join(sp(x,m) for x in cn)))
-        s.info[k]=(len(rows),len(zs),BA);return '⟨%d, %s, %s⟩'%(DD*m,ll([s.zl.index(z) for z in zs]),ll(rows))
-    def text(s,nm,sc,b=(74,68,74,76)):
-        fs=[s.family(k) for k in 'ABCD'];return 'def %s : OD := ⟨%s, %s, %s, %d, %d, %d, %d, %s, %d, %d⟩'%(nm,',\n  '.join(fs),ll(['(%d, %d)'%p for p in s.st]),ll(['(%d, %d)'%p for p in sc]),BS,1<<62,1<<24,15<<60,', '.join('%d, %d'%(1<<x,1<<40) for x in b),40,40)
+                    a=round(Q(sum(Q(a_) for a_,n_,z_ in T if n_==n and int(round(z_*128))==z))*(1<<SA));BA=max(BA,abs(a));e=WD*DD*(g+m*(nmax-n))
+                    if a>0: p+=a<<e
+                    else: q+=(-a)<<e
+            cp.append(p);cn.append(q)
+        ix=[s.zl.index(z) for z in zs];gp=[ix[0]]+[b-a-1 for a,b in zip(ix,ix[1:])]
+        s.info[k]=(L,len(zs),BA);return '⟨%d, %d, %s, pkL [%s], pkL [%s]⟩'%(L,m,ll(gp),', '.join(sp(x,m) for x in cp),', '.join(sp(x,m) for x in cn))
+    def text(s,nm,sc):
+        fs=[s.family(k) for k in 'ABCD'];return 'def %s : OR0 := ⟨%s, %s, %s, %d, %d⟩'%(nm,',\n  '.join(fs),ll(['(%d, %d)'%p for p in s.st]),ll(['(%d, %d)'%p for p in sc]),BS,15<<60)
 def sector(c,bg,KG,DG,BT,B0,bm=1<<34):
     m,L,n,N,nc=c.m,c.L,c.n,c.N,c.nc;s=math.ceil(math.log2(3)+3*L*math.log2(6))+1
     aq=[math.isqrt((((k+1)**2-m*m)<<(2*s))//((2*k+1)*(2*k+3))) for k in range(m,m+nc+2*L+2)];q0=n and max([a+1 for a in c.al]+[1])
