@@ -590,3 +590,13 @@ Idea to save kernel time: |m|>=4 without chains if the tail bound with l>=4 suff
   Then L1 and L2 are not needed any more (m=0: P0,P1,g0,g1,L0,A0; m=1: P2,g2).  Needs delta .0045 at y=.17, .013-.015 elsewhere with operator s.  Optimiser with the complete loss runs: fyo_w (log hfion/wide/fyo_w.txt), rule nd(y) in fy.py.
 - DESIGN for Lean: W_i(r) = W0 + tau_y_i - delta_i^2 E_c(r), E_c = sum of r^k e^(-z r) for a few classes of y (kg/env.py), one 2D check of the loss for all nodes; nodes exactly at y=.012 and y=20 (kinks of the cut multiplier).
 - PHYSICAL FORM of the interpolation: psi(s)=u(y s); E_y(u)/y: kinetic const, charge linear in y, y^2 W(ys), Exq(y^2 R(ys) psi) convex, rank q(l), l=y^(5/2) int p(ys) psi.
+
+## MASTER PLAN for the rest of H3 (Dec 30, 11 PM ET)
+A. Node inequality (standard nodes y_i): node_low generalised: true density dn(r) >= sum of sector densities a.e. (chain cells: dens_away/dens_near; ZONES WITH lam=0: near zone r<rho_M: W-(1/(2a)+1/r), b_l=a l(l+1)/(2r^2) (angular kinetic share a, HR.sph bound); far zone r>rho_0: W-1/(2(r-y)), b=0).
+B. Interpolation in physical form (psi fixed, s=y_i/y): T const, N linear, s^2 W(rs), Exq(s^2 A(s x)) convex + local loss with Y0[f]=4pi int f r dr, rank q(l) with l=s^(5/2) int p(sx)u: loss as rank one terms L0,A0,P0 + local potential, linear terms: same h at both nodes, error absorbed by nu|u|^2.
+   e(y) <= max of the two node costs with h(y) + tiny |h|^2.
+C. y in (0,y0]: one chain with data of y0, loss |y-y0|/((r-y)(r-y0)) for r>rho_M>=2 y0 inside W, near zone as in A for every y<=y0.
+D. y in [Y1,Y2] (about 5..26): chain on [0,R1], R1=.6 y, start value -R1/4 for the waves: outside, 1/2|grad u + n u/2|^2 >= 0 gives int_{r>R1} >= -1/8|u|^2 - (1/4) boundary; W-1/8 >= 0 there.  y>=Y2: one chain with R1=12, charge bounded by 1/(2(Y2-r)).
+E. Cost: h_k(y), three orientations (R, C, M; formula a+bX+cd), integral over y by intervals.
+F. Rotation to general direction of y, spinor components, density of C1_c in H1 (HR.dens).
+G. Cert2 fields hO hOh hVe hC hk hD h1 h2; reference energy; src/H3.lean.
