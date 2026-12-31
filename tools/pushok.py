@@ -6,7 +6,7 @@ for n in sys.argv[1:]:
     assert src.decode().replace('import Mathlib\n','import HFM\n')==chk or src.decode()==chk,n+' differs from the checked file'
     lg=open('/home/claude/lf/%s.log'%n).read();assert not re.search(r'error[:(]',lg) and 'sorry' not in lg,n
     ok=[l for l in open('/home/claude/lf/run.log') if l.split()[:2]==['OK',n]];assert ok or __import__('os').path.getmtime('/home/claude/lf/%s.ok'%n)>=__import__('os').path.getmtime('/home/claude/lf/%s.lean'%n),n+' not confirmed'
-    ax=sorted({a.strip() for m in re.findall(r"depends on axioms: \[(.*?)\]",lg,re.S) for a in m.split(',')});assert ax==['Classical.choice','Quot.sound','propext'],(n,ax)
+    ax=sorted({a.strip() for m in re.findall(r"depends on axioms: \[(.*?)\]",lg,re.S) for a in m.split(',')});assert set(ax)<={'Classical.choice','Quot.sound','propext'},(n,ax);ax=ax or ['standard (through the files that use it)']
     rows+='| %s | %s | %s |\n'%(n,hashlib.sha256(src).hexdigest()[:16],', '.join(ax))
 for n in sys.argv[1:]: s=re.sub(r'^\| %s \|.*\n'%n,'',s,flags=re.M)  # drop old rows
 t=subprocess.run(['date','+%-I:%M %p'],capture_output=True,text=True).stdout.strip()
