@@ -6,6 +6,7 @@ import sys,os,math,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import opdata
 from scipy.special import lpmv
+SRCF={'P2':4.};SRCD=8.   # factors of the source functions in the tables
 RLO,RHI=.012,20.;P=12;W14=math.factorial(14);CW=np.exp(2j*np.pi*np.arange(64)/64);PW=(-1.)**np.arange(P+1)
 class T_:   # sum a r^n exp(-z r)
     def __init__(s,l): s.a,s.n,s.z=(np.array([x[i] for x in l],float) for i in range(3))
@@ -44,7 +45,7 @@ class Chain:
         s.nc,s.ne=L+1-m,len(s.fl);s.n=s.nc+s.ne;s.q=len(s.nm);s.nb=0;s.N=s.n+s.q;s.K=np.array([2.]*s.nc+[1.]*s.ne);s.e=np.array([1]*s.n+[0]*s.q);s.ls=np.arange(m,L+1);s.u=2.**-sb
         yc=min(20,max(.012,y));s.ci=s.O.tau@np.exp(-s.O.tz*yc);s.C=ckm(m,L);s.ee=epsf(y);s.eps=lambda r:dl**2*s.ee(r)
         s.sq=[(l,k,o) for l,k,o in ((0,'P0',-1),(0,'P1',-1),(0,'H0',1),(0,'H1',1),(0,'K0',1),(0,'K1',1),(1,'P2',-1),(1,'H2',1),(1,'Y2',1),(2,'J0',1),(2,'J1',1),(2,'K0f',1),(2,'K1f',1),(3,'Y2f',1)) if l>=m] if src else []
-        s.Om=s.O.F['Om'];s.ext=bool(src=='ext')
+        s.Om=s.O.F['Om'];s.ext=bool(src=='ext');s.sbv=np.array([SRCF.get(k,SRCD) for _,k,_ in s.sq])
         if s.ext: s.nb=len(s.sq);s.N=s.n+s.q+s.nb;s.e=np.array([1]*s.n+[0]*(s.q+s.nb))
         s.cw=1/(1+s.ls*(s.ls+1)/KP);kk=np.arange(4100);s.kk=2/(2*kk+1)
     def tau(s,r): return (s.ci*np.exp(-s.O.tz*np.asarray(r)[...,None])).sum(-1)
@@ -83,14 +84,14 @@ class Chain:
             i=nc+k;A[i,i,0]+=k_*(k_+1);A[i,l_-m]-=w_*p[p_];A[l_-m,i]-=w_*p[p_]
         for a in range(s.q): G[a,s.al[a]]=s.asc[a]*s.ft(rc*f[s.nm[a]](rc))
         if s.nb:
-            for j_,(i,v) in enumerate(s.srcs(rc)): f_=s.SB*s.ft(rc*rc*v);A[i,s.n+s.q+j_]+=f_;A[s.n+s.q+j_,i]+=f_
+            for j_,(i,v) in enumerate(s.srcs(rc)): f_=s.sbv[j_]*s.ft(rc*rc*v);A[i,s.n+s.q+j_]+=f_;A[s.n+s.q+j_,i]+=f_
         s.eG=np.array([s.asc[a]*f[s.nm[a]].tail(r,h,1)+np.abs(G[a,s.al[a],15:]).sum() for a in range(s.q)]);G[:,:,15:]=0;s.eA=(f['W0'].tail(r,h,2),max(f['P%d'%i].tail(r,h,1) for i in range(3)));s.th=th
         return A,G,b,pc
     def mg(s,t,h,near):
         r=t*s.y;rl=r*(1-1/h);nz=1/(1+(r/.15)**4);x=5e-8*h;mw=(5e-5*rl*rl+1e-5+5e-5*nz)*.9*s.ms+x;mf=2.7e-5*s.ms+x;ma=rl*(5e-5/(1+r)**1.5+1e-3/(r+.001)*nz)*.9*s.ms+x*min(rl,1)
         return np.array([mw]*s.nc+[mf]*s.ne+[ma]*s.q+list(s.mb(r,rl,x)))
-    def mb(s,r,rl,x): return [s.MB*s.SB**2*rl/(1+r)**2+s.MB0+x]*s.nb if s.nb else []
-    MB=1e-5;MB0=0.;SB=8.
+    def mb(s,r,rl,x): return [s.MB*b*b*rl/(1+r)**2+s.MB0+x for b in s.sbv] if s.nb else []
+    MB=1e-5;MB0=0.
     def gen(s,S0,A,G,h,mg):
         N,n=s.N,s.n;S=np.zeros((N,N,P+1));S[:,:,0]=S0;ee=s.e[:,None]+s.e[None,:]-1
         for o in range(P):
@@ -182,7 +183,7 @@ class Chain:
                 g=1-t;h=max(4,math.ceil(1/(1-(1-GF*g)/t))) if GF*g<.35 else 4
                 t=go(t,h,False)
                 if t is None: return False
-        s.S=S;s.end=np.linalg.eigvalsh(S[:s.n,:s.n]);s.Kb=-S[s.n+s.q:,s.n+s.q:]/(s.SB**2*t*y) if s.nb else None;return True
+        s.S=S;s.end=np.linalg.eigvalsh(S[:s.n,:s.n]);s.Kb=-S[s.n+s.q:,s.n+s.q:]/(np.outer(s.sbv,s.sbv)*t*y) if s.nb else None;return True
 if __name__=='__main__':
     kw=dict(a.split('=') for a in sys.argv[4:]);import time;L_=int(kw.pop('L',0));kw={k:float(v) for k,v in kw.items()}
     for y in map(float,sys.argv[1].split(',')):

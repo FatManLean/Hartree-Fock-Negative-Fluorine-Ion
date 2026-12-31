@@ -54,10 +54,13 @@ parts to the site.
   - the zones next to the nucleus and far away (`HU.zone_pt`, `PU.sec_zone`), and the limits at both ends (`PU.lim_zero`, `PU.lim_top`);
   - at one distance, the certificates of all sectors together bound the whole one-electron energy with its linear term (`PU.node_low`);
   - this bound follows directly from the kernel tests of the chains, the penalties and the two end zones, with one common set of cells for all sectors (`PU.node_grid`).
+  - from this bound, stated with auxiliary fields and radial integrals, follows the inequality in space for the wave function alone, with the true exchange
+    energies of all five orbitals (`HR.den_phys`).
 - **Tested in Lean's kernel:** a copy of this program passes all its checks on every cell at distance 0.3 for the sectors m = 0, 1, 2, 4, and at 0.64 and 1.3 for
   m = 0 (56 to 65 cells each, 20 to 130 seconds per sector). The other distances and sectors, and the assembly for every distance, are still to be done.
-- **Floating point only, not a proof:** with a better choice of the free weights, one program finds the one-electron inequality satisfied with a larger
-  reserve at the distances tried below 4.3. The total cost, for one orientation of the missing orbital, is 0.0182 against a limit of 0.0208.
+- **Floating point only, not a proof:** one program finds a certificate in every sector m = 0 to 3 at all 18 distances below 4.3. The total cost is 0.0188
+  with the missing orbital along an axis and 0.0185 for the second extreme orientation, against a limit of 0.0239. For this kind of cost every other orientation lies
+  below the larger of the two (tested numerically, not yet proved in Lean). An earlier choice of the operator had 0.0182 against 0.0208.
 - **Tried and failed:** several shorter ways to verify the two-electron inequality. One used an inequality that is false in general, the others
   miss numerically. A simpler version of the operator with purely local couplings also misses.
 - **Missing:** the certificates for all distances and sectors, the numbers for the two end zones, the step between neighbouring distances, very small and
@@ -66,7 +69,7 @@ parts to the site.
 ## What is in this repository
 
 - [`src/`](src): the site's Lean statement (`S.lean`), the reduction (`R1.lean`), and the proofs of H1 and H2. The workflow in `.github/` compiles them with Mathlib
-- [`wip/`](wip): the Lean files for H3 so far. The 177 files listed in [`wip/VERIFIED.md`](wip/VERIFIED.md) were checked on December 30 with the official Lean 4.33.1 and
+- [`wip/`](wip): the Lean files for H3 so far. The 181 files listed in [`wip/VERIFIED.md`](wip/VERIFIED.md) were checked on December 30 with the official Lean 4.33.1 and
   the real Mathlib modules they use, with no proofs skipped: no errors, no `sorry`, standard axioms only. `wip/order` gives the compile order
 - [`cert/`](cert): the programs that search for the H3 certificate, and their data (floating point, not a proof). `cert/kernel/` holds the newest version, which writes the
   whole numbers for the test in Lean's kernel. In `cert/kernel/`, `opdata.py`, `eps.py`, `chain.py`, `cost.py` and `scan_far.py` run from any folder;
