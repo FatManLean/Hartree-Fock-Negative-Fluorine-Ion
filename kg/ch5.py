@@ -22,7 +22,8 @@ class C5(Ch):
     LACC=1;LAM={0:[.5,1,2,2,64,64,1,2,64],1:[1,2,64]}
     def mg(s,t,h,near):
         v=super().mg(t,h,near);f=1+(t*s.y/8)**4;v[s.nc:s.n]*=f;v[s.n:s.n+s.q]*=1+(t*s.y/9)**6
-        if s.m==0: v[s.n]*=16
+        q=(t*s.y/9)**6
+        if s.m==0: v[s.n]*=1+15*q/(1+q)
         return v
     def __init__(s,y,m,L,D,**k):
         s.ck=0.;s.LAM={k_:[(16 if D>.024 else 32 if D>.012 else 64) if q==64 else q for q in v] for k_,v in C5.LAM.items()};super().__init__(y,m,L,D,**k);s.dy=D;s.eps=lambda r:s.ck/np.asarray(r)**2;s.memo={};b=z*y;eb=np.exp(-b);s.cut=.012<=y<=20
