@@ -39,7 +39,7 @@ class Ch(kx.Chain):
         for k,(l_,k_,p_,w_) in enumerate(s.fl): E[nc+k]+=w_*pd[p_]+2**-34*p0[p_];E[l_-s.m]+=w_*pd[p_]+2**-34*p0[p_]
         x=np.array(r*(1-np.array([0,.5,1])/h));Ex=np.exp(-s.O.tz*x[:,None]);ey=np.exp(-s.O.tz*s.y);W1=abs(1-Ex@(ey@s.Om)).max();W2=abs(1+Ex@(s.Om@ey)).max()
         for j,(l,k,o) in enumerate(s.sq):
-            f=abs(s.O.f[k](x)*x*x).max();e=s.SB*((W1 if o<0 else W2)*dD[j]/8+f*(w12[0] if o<0 else w12[1])+60*2**-44)
+            f=abs(s.O.f[k](x)*x*x).max();e=(W1 if o<0 else W2)*dD[j]+s.sbv[j]*(f*(w12[0] if o<0 else w12[1])+60*2**-44)
             E[l-s.m]+=e;E[n+q+j]+=e
         if q:
             aS=np.abs(S).sum(2);sg=aS[n:n+q].sum(1);c=(sg*dc)

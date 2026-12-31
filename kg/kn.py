@@ -46,7 +46,7 @@ class Operator:
         e=np.exp(-np.array(tz)*y);Om=F['Om'];o1=e@Om;o2=Om@e;sh=lambda T,k,c=1.:[(a*c,n+k,z) for a,n,z in T]
         fam=dict(A=[sh(F[k],1) for k in ('P0','P1','g0','g1','L0','L1')],B=[sh(F[k],1) for k in ('P2','g2','L2')],
           C=[sh(W,2),sh([t for t in F['W0'] if t[1]==-3],3),[(1.,0,0.)]+[(-float(o1[i]),0,tz[i]) for i in range(18)],[(1.,0,0.)]+[(float(o2[i]),0,tz[i]) for i in range(18)]],
-          D=[sh(F[k],2,8.) for k in ('P0','P1','H0','H1','K0','K1','P2','H2','Y2','J0','J1','K0f','K1f','Y2f')])
+          D=[sh(F[k],2,ch.SRCF.get(k,ch.SRCD)) for k in ('P0','P1','H0','H1','K0','K1','P2','H2','Y2','J0','J1','K0f','K1f','Y2f')])
         s.fam=fam;zs=sorted({int(round(z*128)) for f in fam.values() for T in f for _,_,z in T});assert all(abs(z*128-round(z*128))<1e-9 for f in fam.values() for T in f for _,_,z in T)
         s.st,s.zl=expchain([z for z in zs if z>0]);s.info={}
     def family(s,k):
