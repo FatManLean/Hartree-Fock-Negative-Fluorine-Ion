@@ -60,6 +60,10 @@ parts to the site.
     are checked as whole-number matrices (`PU.end_ok`, `PU.beg_ok`);
   - **one distance is complete:** if the kernel test `PU.secB` passes for every sector and a few explicit numbers fit, the one-electron inequality with its linear
     term holds at that distance for every continuously differentiable wave function with bounded support (`PU.node_fin`).
+- **Also proved in Lean** (added December 31):
+  - **the step between neighbouring distances:** if the inequality holds at two distances, it holds at every distance between them, provided the potential there covers
+    an explicit list of local losses (`HR.between`). The losses of the exchange energy, of the finite-rank part and of the linear term are each proved separately
+    (`HR.exq_step`, `HR.rank0_step`, `HR.rank1_step`, `HR.lin_step`). The numbers that satisfy these conditions for real pairs of distances are not checked in Lean yet.
 - **Tested in Lean's kernel:** a copy of this program passes all its checks on every cell at distance 0.3 for the sectors m = 0, 1, 2, 4, and at 0.64 and 1.3 for
   m = 0 (56 to 65 cells each, 20 to 130 seconds per sector). The other distances and sectors, and the assembly for every distance, are still to be done.
 - **Floating point only, not a proof:** one program finds a certificate in every sector m = 0 to 3 at all 18 distances below 4.3. The total cost is 0.0188
@@ -67,14 +71,14 @@ parts to the site.
   below the larger of the two (tested numerically, not yet proved in Lean). An earlier choice of the operator had 0.0182 against 0.0208.
 - **Tried and failed:** several shorter ways to verify the two-electron inequality. One used an inequality that is false in general, the others
   miss numerically. A simpler version of the operator with purely local couplings also misses.
-- **Missing:** the certificates for all distances and sectors, the step between neighbouring distances (the loss of this step, including terms that an earlier
-  estimate left out, is worked out on paper and passes in floating point with distances 0.5 to 1.5 percent apart), very small and very large distances, the total cost
-  for every orientation of the missing orbital, the reference energy, and the final assembly.
+- **Missing:** the certificates for all distances and sectors (about 430 distances, an estimate from floating-point runs), the kernel check of the numbers in the step between
+  neighbouring distances (they pass in floating point with distances 0.5 to 1.5 percent apart where tested), the link between the forms used in `PU.node_fin` and
+  `HR.between`, very small and very large distances, the total cost for every orientation of the missing orbital, the reference energy, and the final assembly.
 
 ## What is in this repository
 
 - [`src/`](src): the site's Lean statement (`S.lean`), the reduction (`R1.lean`), and the proofs of H1 and H2. The workflow in `.github/` compiles them with Mathlib
-- [`wip/`](wip): the Lean files for H3 so far. The 190 files listed in [`wip/VERIFIED.md`](wip/VERIFIED.md) were checked on December 30 with the official Lean 4.33.1 and
+- [`wip/`](wip): the Lean files for H3 so far. The 197 files listed in [`wip/VERIFIED.md`](wip/VERIFIED.md) were checked on December 30 and 31 with the official Lean 4.33.1 and
   the real Mathlib modules they use, with no proofs skipped: no errors, no `sorry`, standard axioms only. `wip/order` gives the compile order
 - [`cert/`](cert): the programs that search for the H3 certificate, and their data (floating point, not a proof). `cert/kernel/` holds the newest version, which writes the
   whole numbers for the test in Lean's kernel. In `cert/kernel/`, `opdata.py`, `eps.py`, `chain.py`, `cost.py` and `scan_far.py` run from any folder;
