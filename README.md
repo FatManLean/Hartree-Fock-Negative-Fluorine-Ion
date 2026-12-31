@@ -582,3 +582,11 @@ Kernel chain runs from outside (R=t0*y>=12) to r_end~.001.  Source block of S is
 6. y<=.002: Hardy  near(u,y) <= near(u,y1)+4|y-y1| |grad u|^2 : node .002 with a small kinetic loss.  Large y: last node + monotone argument.
 7. h_v(y) and the integral of the cost for all hole orientations; Cert2 (hO,hD,h1,h2,h3 by h3_of_points), reference energy, H3.
 Idea to save kernel time: |m|>=4 without chains if the tail bound with l>=4 suffices.
+
+## 10:55 PM ET Dec 30: Astra review done; interpolation loss CORRECTED
+- Astra ZIP (/home/claude/astra_v2): taken over: orientation formula (cost = a+bX+cd, checked numerically two ways: only R and M matter when R>=C), start-entry cap 62, L~3y+4 with KP=100 for y>5.  Never on GitHub.
+- Source scale per function (chain.SRCF: P2 factor 4) fixed y=2.15,2.6,3.7.  Total cost (operator s, y<4.3, all m, kg/total.py cost_o.log cost_p.log): R .01876 C .00864 M .01846, limit .02391.
+- The old loss table missed the cross terms 2 q(l,l'') of the rank part.  Complete loss: kg/loss.py: rank one terms L0 (P0'+g0'/b00) and A0 (b00 P0''+b01 P1''+g0''), b00 lowered by delta^2 AL/8 (AL=2000), everything else as a local potential v0,v1.
+  Then L1 and L2 are not needed any more (m=0: P0,P1,g0,g1,L0,A0; m=1: P2,g2).  Needs delta .0045 at y=.17, .013-.015 elsewhere with operator s.  Optimiser with the complete loss runs: fyo_w (log hfion/wide/fyo_w.txt), rule nd(y) in fy.py.
+- DESIGN for Lean: W_i(r) = W0 + tau_y_i - delta_i^2 E_c(r), E_c = sum of r^k e^(-z r) for a few classes of y (kg/env.py), one 2D check of the loss for all nodes; nodes exactly at y=.012 and y=20 (kinks of the cut multiplier).
+- PHYSICAL FORM of the interpolation: psi(s)=u(y s); E_y(u)/y: kinetic const, charge linear in y, y^2 W(ys), Exq(y^2 R(ys) psi) convex, rank q(l), l=y^(5/2) int p(ys) psi.

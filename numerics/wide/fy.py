@@ -34,10 +34,12 @@ def _fldy(y):
     if y in FLD or y<4.6: return FLD.get(y)
     K=np.array(sorted(FLD));P=np.array([FLD[k] for k in K]);return tuple(float(np.interp(np.log(max(y,K[0])),np.log(K),P[:,i])) for i in range(8))
 NODE=float(os.environ.get('NODE','0'));_NT={}
-def nd(y): return .06 if y<.07 else .04 if y<.1 else .02 if y<.143 else .01 if y<.21 else .02 if y<2.5 else .04 if y<12 else .02 if y<20 else 0.
+def nd(y):
+    if os.environ.get('LOSSD'): return .06 if y<.07 else .04 if y<.1 else .02 if y<.143 else .01 if y<.21 else .02 if y<2.5 else .03 if y<12 else .02 if y<20 else 0.
+    return .06 if y<.07 else .04 if y<.1 else .02 if y<.143 else .01 if y<.21 else .02 if y<2.5 else .04 if y<12 else .02 if y<20 else 0.
 def nodeloss(s):
     if not hasattr(s,'nls'):
-        import pickle as pk;fun,ll=pk.load(open('/home/claude/certp/rankL.pkl','rb'));r=s.r;T=np.loadtxt('/home/claude/certp/loss/eps_%g'%s.y,skiprows=1)
+        import pickle as pk;fun,ll=pk.load(open(os.environ.get('RANKL','/home/claude/certp/rankL.pkl'),'rb'));r=s.r;T=np.loadtxt(os.environ.get('LOSSD','/home/claude/certp/loss')+'/eps_%g'%s.y,skiprows=1)
         ND=nd(s.y) if NODE<0 else NODE if s.y<20 else 0.;s.nls=ND**2*np.interp(np.log(np.maximum(r,1e-6)),np.log(T[:,0]),T[:,1])+1.2e-4+1.2e-5/np.maximum(r,1e-3)**2*np.exp(-(r/.2)**2)
         ev_=lambda T_:sum(a*np.maximum(r,1e-9)**n*np.exp(-z*r) for a,n,z in T_);s.nrk=[0.,0.]
         for l,L_ in ll: v=s.U@(s.w*ev_(L_));s.nrk[l]=s.nrk[l]+ND**2*np.outer(v,v)
