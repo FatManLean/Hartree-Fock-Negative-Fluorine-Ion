@@ -1,6 +1,6 @@
 # H3 files checked with the real library (no proofs skipped)
 
-Date: December 30, 2026 (last file finished before 10:44 AM ET). Lean 4.33.1, official release binary. Every Mathlib module the files use was built from source
+Dates: December 30 and 31, 2026 (last file finished 12:17 AM ET, December 31). Lean 4.33.1, official release binary. Every Mathlib module the files use was built from source
 (about 3,590 modules, `mathlib` version of `lean-toolchain`/`lakefile.toml` here), then every file below in this order. No errors, no `sorry`.
 
 The line `import Mathlib` was replaced by the list of modules in `HFM.lean`, so that the rest of Mathlib did not have to be built.
