@@ -612,3 +612,8 @@ G. Cert2 fields hO hOh hVe hC hk hD h1 h2; reference energy; src/H3.lean.
 - multiplier: sum|tau_ab| = 3e9 (cancellation!) so derivatives cannot be bounded by absolute sums.  Taylor of g(lambda)=lambda^2 H(r lambda, y_i lambda) to order 7 at the node, d_k = k-th derivative (family in r, coefficients from e^(-z y_i)), remainder |tau|_1 (1.05 Delta)^8 ~ 1e-6.
   c_k >= rho_k^2 sup_cell { Delta^2/4 [ (d2/2)_+ + sum_{k=3..7} Delta^(k-2)(k-1)/k! |d_k| ] + Delta^2 V(r) }, V = positive exponentials >= (exchange + rest of rank + crumbs)/8.
 - cut of the multiplier at r=.012, 20 (kinks): cells touching them get an extra constant; nodes exactly at y=.012 and y=20.
+
+## 11:55 PM ET Dec 30: FAR REGION (user asked for the hardest question for Astra; ZIP H3-question-far-distances.zip, sources /home/claude/astra_q; NOT on GitHub)
+- y=4.4 and 7.8 m=0 PASS with source scale 2 instead of 8 (the "failures" were the 62 limit of a P1 source, not negativity).  Independent program astra_q/check.py: lowest value positive for all y (min .0068 at y=20, state near r=1.3).
+- My plan D (cut at R1, boundary -1/4) FAILS (kg/far_try.py: -.46..-.08).  Open: method for y>=8..infinity.
+- P_A.lean (dilation) compiles in the quick check.  Next in Lean: Newton potential of radial functions, Schur bound for exchange, P_B interpolation.
